@@ -100,6 +100,7 @@ a:hover{text-decoration-thickness:2px}
 .jsonly{display:none}
 .js .jsonly{display:block}
 .js .jsonly-flex{display:flex}
+.js .jsonly-grid{display:grid}
 
 /* Header and navigation (EV-PAGE-59: every control >= 44px tall) */
 .top{position:sticky;top:0;z-index:30;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -212,3 +213,9 @@ table.data th{background:var(--surface-sunk);font-weight:600}
 .fact-label{color:var(--muted);font-weight:600;margin-bottom:0.25rem}
 .list-clean{list-style:none;padding:0;margin:0;display:grid;gap:0.75rem}
 .src-item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0.875rem 1rem}
+.question-btn{width:100%;min-height:44px;text-align:left;padding:0.875rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:1rem;font-weight:600;line-height:1.4;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:0.75rem}
+.question-btn:hover{border-color:var(--link)}
+.question-btn[aria-pressed="true"]{border-color:var(--link);background:var(--surface-sunk)}
+.question-result{background:var(--surface);border:2px solid var(--link);border-radius:10px;padding:1.25rem;margin-top:1rem}
+.question-detail{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+.cta-bar{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}

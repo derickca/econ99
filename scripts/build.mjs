@@ -74,6 +74,7 @@ const rawCss = fs.readFileSync(path.join(repo, 'site-src/site.css'), 'utf8')
   .replace(/\/fonts\/[\w-]+\.woff2/g, u => fontUrl[u] || u);
 const cssHref = writeHashed('site', 'css', rawCss);
 const themeSrc = writeHashed('theme', 'js', fs.readFileSync(path.join(repo, 'site-src/theme.js'), 'utf8'));
+const startSrc = writeHashed('start', 'js', fs.readFileSync(path.join(repo, 'site-src/start.js'), 'utf8'));
 const homeSrc = writeHashed('home', 'js', fs.readFileSync(path.join(repo, 'site-src/home.js'), 'utf8'));
 const casesSrc = writeHashed('cases', 'js', fs.readFileSync(path.join(repo, 'site-src/cases.js'), 'utf8'));
 const mapSrc = writeHashed('map', 'js', fs.readFileSync(path.join(repo, 'site-src/map.js'), 'utf8'));
@@ -124,11 +125,11 @@ fs.writeFileSync(path.join(out, 'og/splash.png'), splashPng());
 
 const HEADER_MARK = `<span class="mark"><span class="on-light">${markSvgString('light')}</span><span class="on-dark">${markSvgString('dark')}</span></span>`;
 const TABS = [
-  ['/', 'Models'],
+  ['/', 'Start'],
+  ['/models/', 'Models'],
   ['/cases/', 'Cases'],
   ['/debates/', 'Debates'],
   ['/map/', 'Map'],
-  ['/about/', 'About'],
 ];
 
 const urls = [];
@@ -227,8 +228,146 @@ ${script ? `<script src="${script}"></script>` : ''}
 `;
 }
 
-// 1. HOME PAGE (/ — Models)
-function buildHome() {
+// 1. START HERE FRONT DOOR (/)
+const START_QUESTIONS = [
+  {
+    label: 'How can cities keep housing and healthcare affordable?',
+    picks: ['basic-services', 'land-wealth'],
+    note: 'Compare Vienna municipal apartments and Stockholm waiting lists with Singapore 99-year public land leases and Burlington land trusts.',
+  },
+  {
+    label: 'What happens when employees own their workplace?',
+    picks: ['worker-owned', 'mission-firms'],
+    note: 'Compare Mondragon cooperatives (including its 2013 Fagor bankruptcy) and Yugoslavia with foundation-owned firms like Bosch, Zeiss, and Patagonia.',
+  },
+  {
+    label: 'How can an economy stay within ecological limits?',
+    picks: ['ecological-limits', 'shared-commons'],
+    note: 'Look at Amsterdam Doughnut budgets and New Zealand’s 2024 Wellbeing Budget repeal alongside 500-year village pastures in Switzerland.',
+  },
+  {
+    label: 'Why did 20th-century planned economies run into shortages?',
+    picks: ['democratic-planning', 'worker-owned'],
+    note: 'Compare Soviet Gosplan and Tanzania’s Ujamaa against France’s postwar indicative planning, Kerala’s local budgets, and Yugoslavia.',
+  },
+  {
+    label: 'How can societies support childcare and eldercare?',
+    picks: ['care-centered', 'basic-services'],
+    note: 'See Bogotá walkable Care Blocks, Japan’s eldercare time credits, and Buurtzorg self-managed Dutch nursing teams.',
+  },
+  {
+    label: 'How do local currencies and mutual credit perform?',
+    picks: ['community-finance', 'worker-owned'],
+    note: 'Compare Switzerland’s 90-year-old WIR mutual-credit bank and Brazil’s Banco Palmas against the Bristol Pound closure (2021) and Wörgl’s 1933 ban.',
+  },
+];
+
+function buildStart() {
+  const startPayload = {
+    questions: START_QUESTIONS,
+    families: data.families.map(f => ({
+      id: f.id,
+      title: f.title,
+      short: f.short,
+      oneLine: f.oneLine,
+      example: f.example,
+      modelCount: modelsByFamily[f.id].length,
+      caseCount: casesByFamily[f.id].length,
+    })),
+  };
+
+  const qButtons = START_QUESTIONS.map((q, idx) =>
+    `<button type="button" class="question-btn" data-question-idx="${idx}" aria-pressed="false"><span>${esc(q.label)}</span><span aria-hidden="true">→</span></button>`
+  ).join('');
+
+  const noScriptLinks = START_QUESTIONS.map(q =>
+    `<li class="src-item"><strong>${esc(q.label)}</strong><br>${q.picks.map(fid => `<a href="/family/${fid}/">${esc(familyById[fid].title)}</a>`).join(' · ')}</li>`
+  ).join('');
+
+  const body = `<div class="col">
+    <h1>Start here</h1>
+    <p class="lede">Capitalism and state communism are two ways to run an economy. Societies have built and tested dozens more—all trying to build an economy that works for everyone.</p>
+    <p>An economy is the set of rules a society uses to grow food, build housing, make goods, and care for its people. Before browsing ${data.models.length} alternative models, here is what modern capitalism actually combines—and where non-market rules already run in everyday life.</p>
+  </div>
+
+  <section class="group-block col">
+    <h2>Four arrangements inside modern capitalism</h2>
+    <div class="facts-dl">
+      <div class="fact-box">
+        <div class="fact-label">1 · Ownership</div>
+        <p>Land, factories, and firms belong to private owners and shareholders, who advance capital, bear financial risk, and claim residual profits or losses.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">2 · Decisions</div>
+        <p>Competitive prices and expected profit steer investment without central committees deciding what gets built.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">3 · Work</div>
+        <p>Most adults work for contracted wages paid before goods sell, while owners absorb swings in revenue.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">4 · Growth</div>
+        <p>Loans, pensions, and public budgets assume steady expansion in economic output over time.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Why market economies became dominant</h3>
+      <p>${esc(data.baseline.whyDominant)}</p>
+      <p class="muted">${esc(data.baseline.limits)}</p>
+    </div>
+  </section>
+
+  <section class="group-block col">
+    <h2>Non-market rules you already use every day</h2>
+    <p class="muted">Even inside market economies, huge parts of daily life run on obligation, shared access, or direct coordination instead of auctions.</p>
+    <div class="facts-dl">
+      <div class="fact-box">
+        <div class="fact-label">Household care</div>
+        <p>Families divide meals, childcare, and elder support by obligation rather than price—estimated at more than $10 trillion a year worldwide outside GDP.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Public libraries</div>
+        <p>Funded through local taxes and free at the counter, circulating one copy of a book or tool across dozens of households.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Wikipedia and open software</div>
+        <p>Wikipedia, Linux, and the internet's TCP/IP rules operate under open licenses—though commercial tech firms fund over 80% of Linux kernel development.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Inside big companies</div>
+        <p>Inside Walmart and Amazon, software ships stock directly from warehouses to low shelves without internal auctions—yet still relies on outside market prices for supplier contracts, wages, and checkout sales (Ronald Coase; Friedrich Hayek).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="group-block col">
+    <h2>Pick one question to start</h2>
+    <p class="muted">Select a question to see which economic families tackle it, then click a family inside the box to read its summary.</p>
+    <div class="grid-2 jsonly jsonly-grid">${qButtons}</div>
+    <div id="question-result" class="question-result hidden" aria-live="polite"></div>
+    <noscript>
+      <ul class="list-clean">${noScriptLinks}</ul>
+    </noscript>
+  </section>
+
+  <div class="cta-bar col">
+    <p class="muted">Ready for the full catalog? Explore ${data.families.length} families, ${data.models.length} distinct models, ${sortedCases.length} real-world cases, and ${data.debates.length} open debates.</p>
+    <a class="btn primary" href="/models/">Browse all ${data.families.length} families →</a>
+  </div>
+  <script type="application/json" id="start-data">${JSON.stringify(startPayload).replace(/<\/script/gi, '<\\/script')}</script>`;
+
+  writePage('/', layout({
+    title: 'Start here',
+    desc: `${data.siteName} — a plain-English starting guide to capitalism, everyday non-market rules, and ${data.models.length} economic models for building an economy that works for everyone.`,
+    url: '/',
+    body,
+    current: '/',
+    script: startSrc,
+  }));
+}
+
+// 1B. MODELS DIRECTORY (/models/)
+function buildModelsDirectory() {
   const groupHtml = data.groups.map(g => {
     const fams = data.families.filter(f => f.group === g.id);
     const cards = fams.map(f => {
@@ -259,22 +398,22 @@ function buildHome() {
 
   const body = `<div class="col">
     <h1>Models</h1>
-    <p class="lede">${esc(data.siteName)} catalogs ${data.families.length} economic families, ${data.models.length} distinct models, and ${sortedCases.length} real-world cases exploring how an economy can work for everyone—from Vienna public apartments to Soviet Gosplan. As of ${esc(data.asOf)}.</p>
+    <p class="lede">${data.families.length} economic families covering ${data.models.length} distinct models and ${sortedCases.length} real-world cases—ordered from targeted market changes to non-market networks. As of ${esc(data.asOf)}.</p>
   </div>
   <div class="search-bar jsonly-flex">
     <label class="sr" for="home-search">Filter families and models</label>
-    <input class="input" id="home-search" type="search" placeholder="Filter families or models (e.g. Georgism, WIR Bank, Mondragon, AI)..." autocomplete="off">
+    <input class="input" id="home-search" type="search" placeholder="Filter families or models (e.g. housing, worker co-ops, WIR Bank, AI)..." autocomplete="off">
     <span class="muted" id="home-search-status" aria-live="polite"></span>
   </div>
   <p id="home-search-empty" class="panel hidden">No families or models match that search. Clear the filter to view all ${data.families.length} families.</p>
   ${groupHtml}`;
 
-  writePage('/', layout({
+  writePage('/models/', layout({
     title: 'Models',
     desc: `${data.siteName} catalogs ${data.families.length} families, ${data.models.length} economic models, and ${sortedCases.length} real-world cases exploring how an economy can work for everyone.`,
-    url: '/',
+    url: '/models/',
     body,
-    current: '/',
+    current: '/models/',
     script: homeSrc,
   }));
 }
@@ -309,7 +448,7 @@ function buildFamilies() {
       </div>
     </article>`).join('');
 
-    const body = `${breadcrumbs([{ label: 'Models', href: '/' }, { label: f.title }])}
+    const body = `${breadcrumbs([{ label: 'Models', href: '/models/' }, { label: f.title }])}
     <div class="col">
       <p class="meta-line">${esc(group.title)} · ${ms.length} models · ${cs.length} cases</p>
       <h1>${esc(f.title)}</h1>
@@ -364,7 +503,7 @@ function buildFamilies() {
       desc: f.oneLine,
       url: `/family/${f.id}/`,
       body,
-      current: '/',
+      current: '/models/',
     }));
   }
 }
@@ -377,7 +516,7 @@ function buildModels() {
     const peers = modelsByFamily[f.id].filter(o => o.slug !== m.slug);
 
     const body = `${breadcrumbs([
-      { label: 'Models', href: '/' },
+      { label: 'Models', href: '/models/' },
       { label: f.title, href: `/family/${f.id}/` },
       { label: m.title },
     ])}
@@ -421,7 +560,7 @@ function buildModels() {
       desc: `${m.mechanism} (${f.title}).`,
       url: `/model/${m.slug}/`,
       body,
-      current: '/',
+      current: '/models/',
     }));
   }
 }
@@ -754,30 +893,15 @@ function buildAbout() {
   const body = `<div class="col">
     <h1>About</h1>
     <p class="lede">${esc(data.siteName)} — ${esc(data.tagline)}</p>
-    <p>This reference catalogs ${data.families.length} broad economic families containing ${data.models.length} distinct systems, ${sortedCases.length} empirical real-world cases (covering working institutions alongside historical collapses and repeals), and ${data.debates.length} unresolved debates among economists and historians. Every entry separates how a mechanism works from the strongest objections against it.</p>
-
-    <section class="group-block" id="capitalism-baseline">
-      <h2>Four arrangements inside modern capitalism</h2>
-      <div class="facts-dl">
-        <div class="fact-box"><div class="fact-label">1 · Ownership</div><p>Land, factories, and firms belong to private owners and shareholders, who bear financial risk and claim residual profits or losses.</p></div>
-        <div class="fact-box"><div class="fact-label">2 · Decisions</div><p>Competitive prices and expected profit steer investment without central committees deciding what gets built.</p></div>
-        <div class="fact-box"><div class="fact-label">3 · Work</div><p>Most adults sell their labor for a wage under contracts while owners advance capital before revenue arrives.</p></div>
-        <div class="fact-box"><div class="fact-label">4 · Growth</div><p>Loans, pensions, and public budgets assume steady expansion in economic output over time.</p></div>
-      </div>
-      <div class="panel">
-        <h3>Why market economies became dominant</h3>
-        <p>${esc(data.baseline.whyDominant)}</p>
-        <p class="muted">${esc(data.baseline.limits)}</p>
-      </div>
-    </section>
+    <p>This reference catalogs ${data.families.length} broad economic families containing ${data.models.length} distinct systems, ${sortedCases.length} empirical real-world cases (covering working institutions alongside historical collapses and repeals), and ${data.debates.length} unresolved debates among economists and historians.</p>
 
     <section class="group-block">
-      <h2>Non-market rules already running alongside markets</h2>
+      <h2>How this guide stays balanced</h2>
       <div class="facts-dl">
-        <div class="fact-box"><div class="fact-label">Household care</div><p>Families divide meals, childcare, and elder support by obligation rather than price—estimated at more than $10 trillion a year worldwide outside GDP.</p></div>
-        <div class="fact-box"><div class="fact-label">Public libraries</div><p>Funded through local taxes and free at the counter, circulating one copy of a book or tool across dozens of households.</p></div>
-        <div class="fact-box"><div class="fact-label">Open software and protocols</div><p>Wikipedia, Linux, and the internet's TCP/IP rules operate under open licenses—though commercial tech firms fund over 80% of Linux kernel development.</p></div>
-        <div class="fact-box"><div class="fact-label">Corporate supply chains</div><p>Inside firms such as Walmart and Amazon, software allocates inventory between warehouses and stores without internal auctions—yet still depends on outside market prices for supplier contracts, wages, and checkout sales (Ronald Coase; Friedrich Hayek).</p></div>
+        <div class="fact-box"><div class="fact-label">Steel-manned baseline</div><p>Standard capitalism appears directly on the <a href="/">Start page</a> and the <a href="/map/">comparison map</a>, alongside why market economies spread globally.</p></div>
+        <div class="fact-box"><div class="fact-label">Failures shown up front</div><p>The <a href="/cases/">cases directory</a> sorts worst-to-best (Failed → Ended → Mixed → Active) so breakdowns and waitlists sit beside successes.</p></div>
+        <div class="fact-box"><div class="fact-label">Named scholars and sources</div><p>Every empirical case cites a public reference in the <a href="/sources/">sources registry</a>, and debates attribute arguments to named economists and historians.</p></div>
+        <div class="fact-box"><div class="fact-label">Fiction separated from evidence</div><p>Speculative systems are labeled as conceptual models inside their family pages and never mixed into the empirical cases registry.</p></div>
       </div>
     </section>
 
@@ -786,15 +910,15 @@ function buildAbout() {
       <p>Each page view records the page address, the referring site's host name, the time, and a coarse location so the owner can see what is read. The counter sets no cookies and stores no visitor internet addresses.</p>
     </section>
 
-    <p><a href="/">Browse all ${data.families.length} families</a> · <a href="/cases/">Explore ${sortedCases.length} empirical cases</a> · <a href="/sources/">Inspect all sources</a></p>
+    <p><a href="/">Start here</a> · <a href="/models/">Browse all ${data.families.length} families</a> · <a href="/cases/">Explore ${sortedCases.length} empirical cases</a> · <a href="/sources/">Inspect all sources</a></p>
   </div>`;
 
   writePage('/about/', layout({
     title: 'About',
-    desc: `What ${data.siteName} covers, why market capitalism became dominant, and how models and cases are verified.`,
+    desc: `What ${data.siteName} covers, how it stays balanced, and how models and cases are verified.`,
     url: '/about/',
     body,
-    current: '/about/',
+    current: null,
   }));
 }
 
@@ -803,11 +927,11 @@ function buildNotFound() {
   const body = `<div class="col">
     <h1>Not found</h1>
     <p class="lede">There is no page at this address.</p>
-    <p><a class="btn primary" href="/">Return to Models</a></p>
+    <p><a class="btn primary" href="/">Return to Start here</a></p>
   </div>`;
   writePage('/404.html', layout({
     title: 'Not found',
-    desc: 'There is no page at this address. Return to the models directory.',
+    desc: 'There is no page at this address. Return to the Start page.',
     url: null,
     body,
     current: null,
@@ -815,7 +939,8 @@ function buildNotFound() {
   }), { sitemap: false });
 }
 
-buildHome();
+buildStart();
+buildModelsDirectory();
 buildFamilies();
 buildModels();
 buildCases();
@@ -830,7 +955,7 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 
 // Static _headers (EV-PAGE-46..48, no /assets/* splat rule!)
 const pageRule = 'Cache-Control: max-age=0, must-revalidate, public';
-const pageRoutes = ['/', '/family/*', '/model/*', '/cases/*', '/case/*', '/debates/*', '/map/*', '/sources/*', '/about/*', '/404.html'];
+const pageRoutes = ['/', '/models/*', '/family/*', '/model/*', '/cases/*', '/case/*', '/debates/*', '/map/*', '/sources/*', '/about/*', '/404.html'];
 const assetFiles = fs.readdirSync(path.join(out, 'assets')).sort();
 const iconRoutes = ['/icons/*', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest'];
 fs.writeFileSync(

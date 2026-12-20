@@ -5,6 +5,7 @@ import { retryFetch } from './retry.mjs';
 const base = (process.argv[2] || 'https://econ99.certifiable.media').replace(/\/$/, '');
 const checks = [
   ['/', 200, '<title>'],
+  ['/models/', 200, '<title>'],
   ['/family/basic-services/', 200, '<title>'],
   ['/model/community-land-trusts/', 200, '<title>'],
   ['/cases/', 200, '<title>'],
