@@ -285,63 +285,12 @@ function buildStart() {
   const body = `<div class="narrow">
   <div class="col">
     <h1>How can an economy work for everyone?</h1>
-    <p class="lede">Capitalism and state communism are two ways to run an economy. Societies have built and tested dozens more. Start with the four everyday rules of modern capitalism, then pick a question that interests you.</p>
-    <p>An economy is the set of rules a society uses to grow food, build housing, make goods, and care for its people. Before browsing ${data.models.length} alternative models, here is what modern capitalism actually combines—and where non-market rules already run in everyday life.</p>
+    <p class="lede">Capitalism and state communism are only two options. Explore ${data.models.length} ways societies organize ownership, work, housing, and care—with ${sortedCases.length} real-world cases and honest critiques.</p>
   </div>
 
-  <section class="group-block col" id="capitalism-baseline">
-    <h2>Four arrangements inside modern capitalism</h2>
-    <div class="facts-dl">
-      <div class="fact-box">
-        <div class="fact-head"><span class="step-num">01</span><span class="fact-label">Ownership</span></div>
-        <p>Land, factories, and firms belong to private owners and shareholders, who advance capital, bear financial risk, and claim residual profits or losses.</p>
-      </div>
-      <div class="fact-box">
-        <div class="fact-head"><span class="step-num">02</span><span class="fact-label">Decisions</span></div>
-        <p>Competitive prices and expected profit steer investment without central committees deciding what gets built.</p>
-      </div>
-      <div class="fact-box">
-        <div class="fact-head"><span class="step-num">03</span><span class="fact-label">Work</span></div>
-        <p>Most adults work for contracted wages paid before goods sell, while owners absorb swings in revenue.</p>
-      </div>
-      <div class="fact-box">
-        <div class="fact-head"><span class="step-num">04</span><span class="fact-label">Growth</span></div>
-        <p>Loans, pensions, and public budgets assume steady expansion in economic output over time.</p>
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Why market economies became dominant</h3>
-      <p>${esc(data.baseline.whyDominant)}</p>
-      <p class="muted">${esc(data.baseline.limits)}</p>
-    </div>
-  </section>
-
   <section class="group-block col">
-    <h2>Non-market rules you already use every day</h2>
-    <p class="muted">Even inside market economies, huge parts of daily life run on obligation, shared access, or direct coordination instead of auctions.</p>
-    <div class="facts-dl">
-      <div class="fact-box">
-        <div class="fact-label">Household care</div>
-        <p>Families divide meals, childcare, and elder support by obligation rather than price—estimated at more than $10 trillion a year worldwide outside GDP.</p>
-      </div>
-      <div class="fact-box">
-        <div class="fact-label">Public libraries</div>
-        <p>Funded through local taxes and free at the counter, circulating one copy of a book or tool across dozens of households.</p>
-      </div>
-      <div class="fact-box">
-        <div class="fact-label">Wikipedia and open software</div>
-        <p>Wikipedia, Linux, and the internet's TCP/IP rules operate under open licenses—though commercial tech firms fund over 80% of Linux kernel development.</p>
-      </div>
-      <div class="fact-box">
-        <div class="fact-label">Inside big companies</div>
-        <p>Inside Walmart and Amazon, software ships stock directly from warehouses to low shelves without internal auctions—yet still relies on outside market prices for supplier contracts, wages, and checkout sales (Ronald Coase; Friedrich Hayek).</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="group-block col">
-    <h2>Pick one question to start</h2>
-    <p class="muted">Select a question to see which economic families tackle it, then click a family inside the box to read its summary.</p>
+    <h2>Pick a question to start</h2>
+    <p class="muted">Click any question to see matching models, then select one to preview it inline.</p>
     <div class="grid-2 jsonly jsonly-grid">${qButtons}</div>
     <div id="question-result" class="question-result hidden" aria-live="polite"></div>
     <noscript>
@@ -349,9 +298,33 @@ function buildStart() {
     </noscript>
   </section>
 
+  <section class="group-block col" id="capitalism-baseline">
+    <h2>What standard capitalism combines</h2>
+    <p class="muted">Every model on ${esc(data.siteName)} changes one or more of these four rules.</p>
+    <div class="facts-dl">
+      <div class="fact-box">
+        <div class="fact-head"><span class="step-num">01</span><span class="fact-label">Ownership</span></div>
+        <p>Private owners and shareholders hold land, factories, and firms.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-head"><span class="step-num">02</span><span class="fact-label">Decisions</span></div>
+        <p>Competitive prices and expected profit steer what gets built.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-head"><span class="step-num">03</span><span class="fact-label">Work</span></div>
+        <p>Most adults work for a wage paid before goods are sold.</p>
+      </div>
+      <div class="fact-box">
+        <div class="fact-head"><span class="step-num">04</span><span class="fact-label">Growth</span></div>
+        <p>Loans, pensions, and public budgets assume steady expansion.</p>
+      </div>
+    </div>
+    <p class="muted"><a href="/about/#capitalism-baseline">Why market economies spread—and non-market rules already running beside them →</a></p>
+  </section>
+
   <div class="cta-bar col">
-    <p class="muted">Ready for the full catalog? Explore ${data.families.length} families, ${data.models.length} distinct models, ${sortedCases.length} real-world cases, and ${data.debates.length} open debates.</p>
-    <a class="btn primary" href="/models/">Browse all ${data.families.length} families →</a>
+    <a class="btn primary" href="/models/">Browse all ${data.families.length} families (${data.models.length} models) →</a>
+    <a class="btn" href="/cases/">Explore ${sortedCases.length} real-world cases →</a>
   </div>
   </div>
   <script type="application/json" id="start-data">${JSON.stringify(startPayload).replace(/<\/script/gi, '<\\/script')}</script>`;
@@ -890,10 +863,25 @@ function buildSources() {
 
 // 8. ABOUT PAGE (/about/ — EV-PAGE-1..3)
 function buildAbout() {
-  const body = `<div class="col">
+  const body = `<div class="narrow">
     <h1>About</h1>
     <p class="lede">${esc(data.siteName)} — ${esc(data.tagline)}</p>
     <p>This reference catalogs ${data.families.length} broad economic families containing ${data.models.length} distinct systems, ${sortedCases.length} empirical real-world cases (covering working institutions alongside historical collapses and repeals), and ${data.debates.length} unresolved debates among economists and historians.</p>
+
+    <section class="group-block" id="capitalism-baseline">
+      <h2>Why market economies became dominant</h2>
+      <div class="panel">
+        <p>${esc(data.baseline.whyDominant)}</p>
+        <p class="muted">${esc(data.baseline.limits)}</p>
+      </div>
+      <h3>Non-market rules already running alongside markets</h3>
+      <div class="facts-dl">
+        <div class="fact-box"><div class="fact-label">Household care</div><p>Families divide meals, childcare, and elder support by obligation rather than price—estimated at more than $10 trillion a year worldwide outside GDP.</p></div>
+        <div class="fact-box"><div class="fact-label">Public libraries</div><p>Funded through local taxes and free at the counter, circulating one copy of a book or tool across dozens of households.</p></div>
+        <div class="fact-box"><div class="fact-label">Wikipedia and open software</div><p>Wikipedia, Linux, and the internet's TCP/IP rules operate under open licenses—though commercial tech firms fund over 80% of Linux kernel development.</p></div>
+        <div class="fact-box"><div class="fact-label">Inside big companies</div><p>Inside Walmart and Amazon, software ships stock directly from warehouses to low shelves without internal auctions—yet still relies on outside market prices for supplier contracts, wages, and checkout sales (Ronald Coase; Friedrich Hayek).</p></div>
+      </div>
+    </section>
 
     <section class="group-block">
       <h2>How this guide stays balanced</h2>
