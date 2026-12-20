@@ -146,11 +146,9 @@ a:hover{text-decoration-thickness:2px}
   .tabs a{padding:0 0.3rem}
 }
 
-/* Main container & balanced editorial measures — identical margins to header & footer */
+/* Main container — identical margins to header & footer, full container width for text */
 .wrap{flex:1;width:100%;max-width:var(--container);margin:0 auto;padding:2rem var(--gutter) 3.5rem}
-.col{max-width:48rem}
-.lede{color:var(--muted);font-size:1.125rem;line-height:1.6;max-width:46rem}
-.panel>p,.question-result>p,.question-detail>p{max-width:48rem}
+.lede{color:var(--muted);font-size:1.125rem;line-height:1.6}
 .muted{color:var(--muted)}
 .meta-line{color:var(--muted);margin-bottom:0.65rem}
 

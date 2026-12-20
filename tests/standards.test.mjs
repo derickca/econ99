@@ -164,3 +164,24 @@ test('docs/words.md lists the product vocabulary (EV-PAGE-99)', () => {
     assert.match(w, new RegExp(`^- \\*\\*${word}\\*\\*`, 'm'), word);
   }
 });
+
+test('header, main, and footer share identical container margins with zero inner max-width prose caps', () => {
+  const css = fs.readFileSync(walk(path.join(site, 'assets')).find(f => f.endsWith('.css')), 'utf8');
+  // Header, main, and footer must all share --container and --gutter
+  assert.match(css, /\.top-inner\{[^}]*max-width:var\(--container\)[^}]*padding:[^;]*var\(--gutter\)/);
+  assert.match(css, /\.wrap\{[^}]*max-width:var\(--container\)[^}]*padding:[^;]*var\(--gutter\)/);
+  assert.match(css, /\.closing-inner\{[^}]*max-width:var\(--container\)[^}]*padding:[^;]*var\(--gutter\)/);
+
+  // Strip @media (...) headers so only declaration-level max-width properties remain
+  const withoutMediaConditions = css.replace(/@media\s*\([^)]*\)/g, '');
+  const innerCaps = [...withoutMediaConditions.matchAll(/max-width\s*:\s*([^;}\n]+)/g)]
+    .map(m => m[1].trim())
+    .filter(val => val !== 'var(--container)');
+  assert.deepEqual(innerCaps, [], `Unexpected inner max-width caps causing short wrapping: ${innerCaps.join(', ')}`);
+
+  // No page may re-introduce a .narrow centered wrapper
+  for (const f of pageFiles()) {
+    const h = fs.readFileSync(f, 'utf8');
+    assert.doesNotMatch(h, /class="[^"]*\bnarrow\b/, `${rel(f)} uses .narrow wrapper`);
+  }
+});
