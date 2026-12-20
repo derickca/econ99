@@ -127,3 +127,130 @@ test('no silent catch {} exists in repo source files (TBR-5)', () => {
   }
   assert.deepEqual(bad, [], `Silent catch blocks found: ${bad.join(', ')}`);
 });
+
+// Readability & structure helpers (docs/editorial-rules.md)
+function splitSentences(text) {
+  return String(text)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function wordCount(text) {
+  return String(text).trim().split(/\s+/).filter(Boolean).length;
+}
+
+function countSyllables(word) {
+  const w = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (!w) return 0;
+  if (w.length <= 3) return 1;
+  const cleaned = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  const groups = cleaned.match(/[aeiouy]{1,2}/g);
+  return Math.max(1, groups ? groups.length : 1);
+}
+
+function fkGrade(texts) {
+  const sents = texts.flatMap(splitSentences);
+  const words = sents.flatMap(s => s.split(/\s+/).filter(Boolean));
+  const syllables = words.reduce((sum, w) => sum + countSyllables(w), 0);
+  return 0.39 * (words.length / sents.length) + 11.8 * (syllables / words.length) - 15.59;
+}
+
+test('Start page stays short, plain (Grade <= 8.5), semicolon-free, and place-free in questions', () => {
+  const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] || '';
+  const dataJson = html.match(/<script type="application\/json" id="start-data">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(dataJson, 'missing start-data JSON on Start page');
+  const startData = JSON.parse(dataJson);
+
+  const PLACE_NAMES = /\b(?:Vienna|Singapore|Stockholm|Mondragon|Chile|Japan|Bogotá|Bogota|Alaska|Switzerland|Swiss|Sweden|Soviet|New Zealand|Valencia|Amsterdam|China|France|Brazil|Catalonia|Tanzania|Yugoslavia|Israel|Rojava|Bristol|Wörgl|Kerala|Preston|Emilia)\b/i;
+
+  const badQuestions = [];
+  const badStartSents = [];
+  const badStartParas = [];
+  const startProse = [];
+
+  // Check visible <p> elements inside main (excluding noscript)
+  const mainNoScript = main.replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+  for (const m of mainNoScript.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
+    const text = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const sents = splitSentences(text);
+    if (sents.length > 2) badStartParas.push(`Start <p> has ${sents.length} sentences: "${text}"`);
+    for (const s of sents) {
+      if (wordCount(s) > 22) badStartSents.push(`${wordCount(s)}w: "${s}"`);
+      if (s.includes(';')) badStartSents.push(`semicolon in Start prose: "${s}"`);
+    }
+    startProse.push(text);
+  }
+
+  // Check starter questions and multi-paragraph answers
+  for (const q of startData.questions) {
+    if (PLACE_NAMES.test(q.label)) badQuestions.push(`Place name in Start question: "${q.label}"`);
+    assert.ok(Array.isArray(q.paragraphs) && q.paragraphs.length >= 2, `Start question "${q.label}" should split distinct ideas into separate paragraphs`);
+    for (const para of q.paragraphs) {
+      const sents = splitSentences(para);
+      if (sents.length > 2) badStartParas.push(`Question "${q.label}" paragraph has ${sents.length} sentences: "${para}"`);
+      for (const s of sents) {
+        if (wordCount(s) > 22) badStartSents.push(`${wordCount(s)}w in "${q.label}": "${s}"`);
+        if (s.includes(';')) badStartSents.push(`semicolon in "${q.label}": "${s}"`);
+      }
+      startProse.push(para);
+    }
+  }
+
+  assert.deepEqual(badQuestions, [], badQuestions.join('\n'));
+  assert.deepEqual(badStartParas, [], badStartParas.join('\n'));
+  assert.deepEqual(badStartSents, [], badStartSents.join('\n'));
+
+  const grade = fkGrade(startProse);
+  assert.ok(grade <= 8.5, `Start prose Flesch-Kincaid grade ${grade.toFixed(2)} exceeds 8.5 ceiling`);
+});
+
+test('catalog.json respects max 25 words per sentence and <=2 sentences per dailyLife paragraph', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(repo, 'data/catalog.json'), 'utf8'));
+  const tooLong = [];
+  const badParas = [];
+
+  const check = (loc, text) => {
+    if (typeof text !== 'string') return;
+    for (const s of splitSentences(text)) {
+      const wc = wordCount(s);
+      if (wc > 25) tooLong.push(`${wc}w | ${loc}: "${s}"`);
+    }
+  };
+
+  for (const f of raw.families) {
+    check(`family.${f.id}.oneLine`, f.oneLine);
+    check(`family.${f.id}.dailyLife`, f.dailyLife);
+    check(`family.${f.id}.works`, f.works);
+    check(`family.${f.id}.breaks`, f.breaks);
+    for (const [k, v] of Object.entries(f.rulesChanged)) check(`family.${f.id}.rules.${k}`, v);
+
+    const paras = f.dailyLife.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    assert.ok(paras.length >= 2, `family.${f.id}.dailyLife should split distinct ideas into paragraphs`);
+    for (const p of paras) {
+      const sc = splitSentences(p).length;
+      if (sc > 2) badParas.push(`family.${f.id}.dailyLife paragraph has ${sc} sentences: "${p}"`);
+    }
+  }
+  for (const m of raw.models) {
+    check(`model.${m.slug}.mechanism`, m.mechanism);
+    check(`model.${m.slug}.limits`, m.limits);
+  }
+  for (const c of raw.cases) {
+    check(`case.${c.slug}.summary`, c.summary);
+    check(`case.${c.slug}.worked`, c.worked);
+    check(`case.${c.slug}.catch`, c.catch);
+  }
+  for (const d of raw.debates) {
+    check(`debate.${d.slug}.sideA`, d.sideA.text);
+    check(`debate.${d.slug}.sideB`, d.sideB.text);
+    check(`debate.${d.slug}.open`, d.openQuestion);
+  }
+
+  assert.deepEqual(tooLong, [], `Sentences over 25 words:\n${tooLong.join('\n')}`);
+  assert.deepEqual(badParas, [], `Overstuffed paragraphs:\n${badParas.join('\n')}`);
+});

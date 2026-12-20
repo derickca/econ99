@@ -88,7 +88,7 @@
       "shape": "diamond",
       "oneLine": "Housing, transit, healthcare, and tools run at cost instead of for investor profit.",
       "example": "Vienna houses nearly half its people in cost-capped public and nonprofit apartments.",
-      "dailyLife": "You still buy coffee at a private café and shoes at a regular shop. The big monthly bills change. Your apartment, clinic visit, train pass, and school run at cost through the city or a nonprofit, so less of your paycheck vanishes on rent day.",
+      "dailyLife": "You still buy coffee at a private café and shoes at a regular shop.\n\nThe big monthly bills change. Your apartment, clinic visit, train pass, and school run at cost through the city or a nonprofit.\n\nLess of your paycheck disappears on rent day.",
       "rulesChanged": {
         "ownership": "Municipal agencies, public utilities, or nonprofits hold essential infrastructure.",
         "decisions": "Public plans set supply for essentials; commercial markets handle discretionary goods.",
@@ -115,7 +115,7 @@
       "shape": "diamond",
       "oneLine": "Companies compete in regular markets, but charters block owners from cashing out.",
       "example": "Zeiss, Bosch, Novo Nordisk, and Patagonia lock voting control inside trusts or foundations.",
-      "dailyLife": "These firms sell tools, medicines, and jackets and pay normal salaries. Voting power stays with active stewards instead of outside speculators. Profits fund research, staff, or charities instead of hostile buyouts.",
+      "dailyLife": "These firms sell tools, medicines, and jackets and pay normal salaries.\n\nVoting power stays with active stewards instead of outside speculators. Profits fund research, staff, or charities instead of hostile buyouts.",
       "rulesChanged": {
         "ownership": "A foundation or purpose trust holds the shares; the company cannot be sold for private windfalls.",
         "decisions": "Ordinary competition in commercial product markets.",
@@ -142,7 +142,7 @@
       "shape": "diamond",
       "oneLine": "Wages and business profits stay private, while rising land and mineral wealth funds the public.",
       "example": "Alaska pays residents a yearly oil dividend. Singapore leases public land to fund housing.",
-      "dailyLife": "Public transit and geology create the value of downtown lots and oil fields, not individual landlords. Public leases, sovereign funds, or land taxes capture that windfall. Cities use the money to cut income taxes, build housing, or mail residents an annual dividend.",
+      "dailyLife": "Public transit and geology create the value of downtown lots and oil fields, not individual landlords.\n\nPublic leases, sovereign funds, or land taxes capture that windfall. Cities use the money to cut income taxes, build housing, or send residents yearly checks.",
       "rulesChanged": {
         "ownership": "Private buildings and firms sit on public land leases or share natural-resource revenues.",
         "decisions": "Commercial markets govern labor, construction, and consumer goods.",
@@ -169,7 +169,7 @@
       "shape": "circle",
       "oneLine": "Employees, farmers, or customers own the company and vote on how it runs.",
       "example": "Spain’s Mondragon federation employs roughly 80,000 people across factories, stores, and a bank.",
-      "dailyLife": "Shoppers still pay with normal money and staff still earn wages. The shift happens inside the firm. Workers elect leadership, cap top pay, and share profits. During slumps, sister co-ops help retrain and relocate laid-off members.",
+      "dailyLife": "Shoppers still pay with normal money and staff still earn wages.\n\nThe shift happens inside the firm. Workers elect leadership, cap top pay, and share profits.\n\nDuring slow years, sister co-ops help retrain and relocate laid-off members.",
       "rulesChanged": {
         "ownership": "Workers, farmers, or member households own the firm on a one-member, one-vote basis.",
         "decisions": "Competitive markets for goods; democratic assemblies choose strategy and leadership.",
@@ -196,7 +196,7 @@
       "shape": "circle",
       "oneLine": "Neighbors manage shared water, forests, or pastures together under local rules.",
       "example": "Farmers in Valencia have settled canal disputes outside the cathedral every Thursday for 1,000 years.",
-      "dailyLife": "Nobody can sell the village pasture or irrigation canal to an outside developer. Each household gets a clear share of water or firewood and helps maintain it. Break a rule and neighbors settle it face to face with a small first-offense fine.",
+      "dailyLife": "Nobody can sell the village pasture or canal to an outside developer.\n\nEach household gets a clear share of water or firewood and helps maintain it. Break a rule and neighbors settle it face to face with a small fine.",
       "rulesChanged": {
         "ownership": "Held collectively by a defined user community; off-limits to speculative sale.",
         "decisions": "Local assemblies, seasonal calendars, and peer dispute courts.",
@@ -223,7 +223,7 @@
       "shape": "circle",
       "oneLine": "Childcare, eldercare, and nursing are funded directly as core public work.",
       "example": "Bogotá runs walkable Care Blocks with free laundry, classes, and care for family caregivers.",
-      "dailyLife": "Unpaid household care is worth over $10 trillion a year worldwide, yet GDP ignores it. Care-centered economies put that work into public budgets. Cities build free care hubs, self-managed nurse teams run home care, and volunteers bank eldercare hours for aging parents.",
+      "dailyLife": "Unpaid household care is worth over $10 trillion a year worldwide, yet GDP ignores it.\n\nCare-centered economies put that work into public budgets. Cities build free care hubs, nurse teams run home care without middle bosses, and volunteers bank eldercare hours.",
       "rulesChanged": {
         "ownership": "Municipal care hubs, public services, and nurse-run neighborhood teams.",
         "decisions": "Budgets track unpaid care hours alongside commercial sales.",
@@ -250,7 +250,7 @@
       "shape": "circle",
       "oneLine": "Public budgets chase health and stable ecosystems instead of endless GDP growth.",
       "example": "Amsterdam uses Kate Raworth’s Doughnut targets to guide construction and city purchasing.",
-      "dailyLife": "Policy aims for two guardrails: everyone has housing, food, and healthcare, and pollution stays inside planetary limits. Cities favor repairable goods, rail transit, circular building codes, shorter workweeks, and hard caps on carbon.",
+      "dailyLife": "Policy aims for two guardrails: everyone has housing, food, and healthcare, and pollution stays inside planetary limits.\n\nCities favor repairable goods, rail transit, circular building codes, shorter workweeks, and hard caps on carbon.",
       "rulesChanged": {
         "ownership": "Mix of public utilities, cooperatives, and mission-locked enterprises.",
         "decisions": "Ecological caps and wellbeing dashboards steer public budgets and procurement.",
@@ -277,7 +277,7 @@
       "shape": "circle",
       "oneLine": "Public assemblies or live supply software decide what gets built instead of markets.",
       "example": "Neighborhood assemblies in Kerala direct 35%–40% of local development funds.",
-      "dailyLife": "At the mild end, national boards bring unions, banks, and firms together around multi-year targets for power grids or housing. At the deep end, worker and neighborhood councils set priorities while live inventory software tracks parts and flags shortages without stock markets.",
+      "dailyLife": "At the mild end, national boards bring unions, banks, and firms together around multi-year targets for power grids or housing.\n\nAt the deep end, worker and neighborhood councils set priorities while live inventory software tracks parts and flags shortages without stock markets.",
       "rulesChanged": {
         "ownership": "Spans private firms under public targets to socially owned utilities and factories.",
         "decisions": "Assemblies, planning commissions, or live inventory data steer allocation.",
@@ -304,7 +304,7 @@
       "shape": "circle",
       "oneLine": "Digital knowledge, code, and standards stay free to share under open licenses.",
       "example": "Wikipedia, Linux, and the internet’s TCP/IP rules run openly across the globe.",
-      "dailyLife": "No company owns the rules moving internet packets or the encyclopedia millions read every day. Volunteers, foundations, and paid engineers review changes in public. Open licenses keep improvements shared, while data co-ops let people govern their own pooled records.",
+      "dailyLife": "No company owns the rules moving internet packets or the encyclopedia millions read every day.\n\nVolunteers, foundations, and paid engineers review changes in public. Open licenses keep improvements shared, while data co-ops let people govern pooled records.",
       "rulesChanged": {
         "ownership": "Public domain, share-alike licenses, or member-governed data trusts.",
         "decisions": "Open peer review, rough-consensus standards groups, or cooperative member votes.",
@@ -331,7 +331,7 @@
       "shape": "circle",
       "oneLine": "Local banks, clearing circles, and savings clubs circulate credit without Wall Street.",
       "example": "Switzerland’s WIR Bank has linked tens of thousands of small businesses in mutual credit since 1934.",
-      "dailyLife": "Credit runs on local trust and shared risk instead of distant banks. Small businesses clear invoices through mutual credit networks, neighbors pool interest-free savings pots, and Islamic finance pairs business loans with shared profit and loss.",
+      "dailyLife": "Credit runs on local trust and shared risk instead of distant banks.\n\nSmall businesses clear invoices through mutual credit networks, and neighbors pool interest-free savings pots. Islamic finance pairs business loans with shared profit and loss.",
       "rulesChanged": {
         "ownership": "Mutual clearinghouses, community banks, perpetual endowments, and Indigenous trusts.",
         "decisions": "Social accountability, local spending rules, and explicit ethical limits.",
@@ -358,7 +358,7 @@
       "shape": "speculative",
       "oneLine": "Ideas for sharing AI profits broadly, plus math that matches needs without cash.",
       "example": "Alvin Roth’s algorithms chain multi-family kidney swaps with zero money changing hands.",
-      "dailyLife": "If software and robots take most routine jobs, hourly wages stop covering rent. One idea puts public shares in automated companies into a trust that pays every resident a dividend. Another replaces cash with matching math, like algorithms that chain multi-family kidney swaps.",
+      "dailyLife": "If software and robots take most routine jobs, hourly wages stop covering rent.\n\nOne idea puts public shares in automated companies into a trust that sends every resident a yearly check.\n\nAnother replaces cash with matching math, like algorithms that chain multi-family kidney swaps.",
       "rulesChanged": {
         "ownership": "Public equity trusts holding stakes in automated capital, or self-priced community leases.",
         "decisions": "Automated production paired with algorithmic matching and quadratic voting.",
@@ -410,7 +410,7 @@
       "slug": "library-socialism",
       "family": "basic-services",
       "title": "Library socialism",
-      "mechanism": "Extends public libraries to tools, appliances, gear, and workshops: residents hold the right to borrow idle shared items and return them cleanly beside a guaranteed basic floor.",
+      "mechanism": "Extends public libraries to tools, appliances, gear, and workshops. Residents borrow idle shared items and return them cleanly alongside a basic living floor.",
       "originators": "Public tool libraries (Berkeley, Toronto, Edinburgh); Murray Bookchin.",
       "maturity": "Local lending hubs active; whole-system model proposed",
       "limits": "Works best for infrequently used durable goods; everyday consumables and custom tools face wear and scheduling friction."
@@ -509,7 +509,7 @@
       "slug": "distributism",
       "family": "worker-owned",
       "title": "Distributism",
-      "mechanism": "Spreads shops, farms, tools, and trades widely among families and local guilds, keeping decisions at the smallest capable local level instead of centralizing in big corporations or ministries.",
+      "mechanism": "Spreads shops, farms, tools, and trades widely among families and local guilds. Decisions stay as local as possible instead of moving to big firms or ministries.",
       "originators": "G.K. Chesterton, Hilaire Belloc, Dorothy Day.",
       "maturity": "Intellectual tradition; partial regional overlap",
       "limits": "Struggles to explain how small family workshops can finance capital-heavy infrastructure such as semiconductor fabs or passenger rail."
@@ -581,7 +581,7 @@
       "slug": "public-job-guarantee",
       "family": "care-centered",
       "title": "Public job guarantee",
-      "mechanism": "A currency-issuing national government funds locally run public-service and care jobs at a fixed wage floor for anyone seeking work, expanding in recessions and shrinking as private hiring rebounds.",
+      "mechanism": "A national government funds local public-service and care jobs at a fixed wage floor for anyone seeking work. Hiring expands in recessions and shrinks as private jobs return.",
       "originators": "Pavlina Tcherneva, L. Randall Wray, Bill Mitchell; partial parallels in India's MGNREGA.",
       "maturity": "Pilot-tested; national macro model debated",
       "limits": "Thomas Palley and Malcolm Sawyer warn that managing millions of productive local jobs without administrative waste or inflation pressure is untested at national scale."
@@ -815,7 +815,7 @@
         "cybernetic-planning"
       ],
       "worked": "Mobilized raw steel, electricity, and heavy wartime industry rapidly across a largely rural country.",
-      "catch": "Physical output quotas rewarded weight over quality, guaranteed bailouts bred hoarding and retail queues, informal favors filled daily gaps, and cotton targets drained the Aral Sea."
+      "catch": "Physical output quotas rewarded weight over quality, and guaranteed bailouts bred hoarding and retail queues. Informal favors filled daily gaps, and cotton targets drained the Aral Sea."
     },
     {
       "slug": "tanzania-ujamaa",
@@ -836,7 +836,7 @@
         "participatory-budgeting"
       ],
       "worked": "Expanded primary schooling and rural literacy campaigns during the 1970s.",
-      "catch": "Voluntary village plans turned coercive in 1973, forcibly moving 5 to 9 million people off familiar soils and cutting farm output until the policy ended in the mid-1980s."
+      "catch": "Voluntary village plans turned coercive in 1973, forcibly moving 5 to 9 million people off familiar soils. Ignoring local farming calendars cut crop output until the mid-1980s."
     },
     {
       "slug": "ampled-coop",
@@ -899,7 +899,7 @@
         "local-social-currencies"
       ],
       "worked": "Ran in both paper and digital form across hundreds of local shops and was even accepted for city taxes.",
-      "catch": "Paper notes closed in September 2021 after contactless bank cards and phone apps made a separate local currency too inconvenient to cover printing and admin costs."
+      "catch": "Paper notes closed in September 2021. Contactless bank cards and phone apps made a separate local currency too inconvenient to cover printing and admin costs."
     },
     {
       "slug": "nz-wellbeing-budget",
@@ -1168,7 +1168,7 @@
       "families": [
         "community-finance"
       ],
-      "summary": "Neighborhood councils and women-led farm cooperatives such as the village of Jinwar sustain local food and livelihoods under ongoing war, trade embargoes, and regional military threat.",
+      "summary": "Neighborhood councils and women-led farm cooperatives like the village of Jinwar sustain local food and livelihoods. They operate under ongoing war, trade embargoes, and regional military threat.",
       "sourceName": "Commons Network — Rojava social economy",
       "sourceUrl": "https://www.commonsnetwork.org/en/2020/11/18/a-syrian-democratic-social-economy-in-the-making/",
       "models": [
@@ -1275,7 +1275,7 @@
       "families": [
         "basic-services"
       ],
-      "summary": "Member-funded tool libraries lend drills, saws, ladders, and kitchen gear on small annual dues so one tool serves dozens of households instead of sitting idle in garages.",
+      "summary": "Member-funded tool libraries lend drills, saws, ladders, and kitchen gear for small annual dues. One shared tool serves dozens of homes instead of sitting idle in garages.",
       "sourceName": "LocalTools directory",
       "sourceUrl": "https://localtools.org/find/",
       "models": [
@@ -1317,7 +1317,7 @@
       "families": [
         "mission-firms"
       ],
-      "summary": "In 2022, Patagonia placed all voting shares into a purpose trust locked to its mission and transferred non-voting economic shares to a nonprofit channeling profits into climate work.",
+      "summary": "In 2022, Patagonia placed all voting shares into a purpose trust locked to its mission. Non-voting shares went to a nonprofit that directs profits into climate work.",
       "sourceName": "Purpose Foundation — Patagonia overview",
       "sourceUrl": "https://purpose-economy.org/en/steward-ownership/",
       "models": [
@@ -1447,7 +1447,7 @@
       "families": [
         "worker-owned"
       ],
-      "summary": "More than 300,000 households co-design and pre-order food directly from partner farms, reuse over 77% of glass bottles, and have launched over 700 local worker collectives.",
+      "summary": "Over 300,000 households co-design and pre-order food directly from partner farms. Members reuse over 77% of glass bottles and have launched over 700 local worker collectives.",
       "sourceName": "Socioeco — Seikatsu Club study",
       "sourceUrl": "https://www.socioeco.org/bdf_fiche-document-1663_en.html",
       "models": [
@@ -1468,7 +1468,7 @@
       "families": [
         "worker-owned"
       ],
-      "summary": "Driver-owned ride-hailing cooperative operating in New York City and Colorado, keeping driver take-home shares higher than investor-owned apps while focusing on regulated municipal and paratransit contracts.",
+      "summary": "A driver-owned ride-hailing cooperative operating in New York City and Colorado. It gives drivers a higher share of fares while focusing on regulated city and paratransit contracts.",
       "sourceName": "Platform Cooperativism Consortium — 2024 review",
       "sourceUrl": "https://platform.coop/blog/what-2024-built-together/",
       "models": [
@@ -1555,13 +1555,13 @@
       "families": [
         "shared-commons"
       ],
-      "summary": "A mountain village of roughly 480 residents has managed shared grazing meadows and irrigation channels since 1483 through annual village votes, winter-fodder grazing caps, and shared upkeep.",
+      "summary": "A Swiss mountain village of ~480 people has managed shared pastures and canals since 1483. Residents govern them through annual votes, grazing caps, and shared upkeep.",
       "sourceName": "House of Switzerland — Törbel commons",
       "sourceUrl": "https://houseofswitzerland.org/swiss-stories-archives/swiss-village-changed-ecology-twice",
       "models": [
         "common-pool-governance"
       ],
-      "worked": "A Swiss mountain village has kept shared grazing meadows healthy since 1483 by tying summer herd limits strictly to what each family can feed over winter.",
+      "worked": "A Swiss village has kept shared grazing meadows healthy since 1483. Rules strictly cap summer herds at what each family can feed over winter.",
       "catch": "Depends on tight village membership and face-to-face oversight; outsiders cannot easily join the commons."
     },
     {
@@ -1683,7 +1683,7 @@
       "families": [
         "care-centered"
       ],
-      "summary": "Roughly 14,000 home-care nurses operate in autonomous neighborhood teams of ten to twelve with almost no middle management, combining medical nursing and personal care inside one team.",
+      "summary": "Roughly 14,000 home-care nurses work in self-managed neighborhood teams of ten to twelve. They run with almost no middle managers, combining nursing and personal care in one team.",
       "sourceName": "Buurtzorg — Organizational overview",
       "sourceUrl": "https://www.buurtzorg.com/our-story",
       "models": [
@@ -1725,7 +1725,7 @@
       "families": [
         "democratic-planning"
       ],
-      "summary": "Walmart and Amazon route millions of items between warehouses and stores using central software instead of internal auctions—yet rely on external market prices for supplier contracts, wages, and checkout sales.",
+      "summary": "Walmart and Amazon move millions of items between warehouses and stores with central software, not internal auctions. They still rely on market prices for supplier deals, wages, and checkout sales.",
       "sourceName": "Quarterly Journal of Austrian Economics — Walmart critique",
       "sourceUrl": "https://www.researchgate.net/publication/341567781_Planned_Economy_and_Economic_Planning_What_The_People's_Republic_of_Walmart_Got_Wrong_about_the_Nature_of_Economic_Planning",
       "models": [
@@ -1746,7 +1746,7 @@
       "families": [
         "open-collaboration"
       ],
-      "summary": "Openly governed knowledge and operating-system software kept free to read and copy under share-alike licenses—with over 80% of Linux kernel development funded by salaried engineers at commercial tech firms.",
+      "summary": "Openly governed knowledge and operating-system software kept free to read and copy under open licenses. Paid engineers at commercial tech firms still fund over 80% of Linux kernel work.",
       "sourceName": "Yochai Benkler — Commons-based peer production",
       "sourceUrl": "https://en.wikipedia.org/wiki/Commons-based_peer_production",
       "models": [
@@ -1809,7 +1809,7 @@
       "families": [
         "community-finance"
       ],
-      "summary": "Founded during the Great Depression, WIR connects more than 70,000 small and medium Swiss firms through a mutual-credit clearing network that expands during recessions when national bank lending tightens.",
+      "summary": "Founded during the Great Depression, WIR connects over 70,000 small Swiss firms in a mutual-credit network. Lending expands during recessions when normal bank credit tightens.",
       "sourceName": "James Stodder — WIR Bank countercyclical study",
       "sourceUrl": "https://en.wikipedia.org/wiki/WIR_Bank",
       "models": [
@@ -1830,7 +1830,7 @@
       "families": [
         "community-finance"
       ],
-      "summary": "Residents of a low-income district built a community bank and local currency (Palmas) accepted only at neighborhood merchants; the model inspired more than 100 community banks across Brazil.",
+      "summary": "Residents of a low-income district built a community bank and local currency (Palmas) spent only at neighborhood shops. The model inspired over 100 community banks across Brazil.",
       "sourceName": "Participedia — Banco Palmas case",
       "sourceUrl": "https://participedia.net/case/6662",
       "models": [
@@ -1894,7 +1894,7 @@
         "community-finance",
         "shared-commons"
       ],
-      "summary": "Māori tribal enterprises manage collective fisheries and forests across generations, while a 2017 New Zealand statute recognizes the Whanganui River as a legal person represented by guardians.",
+      "summary": "Māori tribal enterprises manage collective fisheries and forests across generations. A 2017 New Zealand law also recognizes the Whanganui River as a legal person represented by guardians.",
       "sourceName": "Te Awa Tupua & Māori economic review",
       "sourceUrl": "https://static1.squarespace.com/static/6673515bfba9392e2fb0c7ab/t/6876bcb327c70b71e8f011d8/1752612081843/Amplifying+Maori+approaches.pdf",
       "models": [

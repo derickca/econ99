@@ -23,6 +23,7 @@ npm run smoke       # Read-back check against live production URL after deploy
 
 ## Policy records
 
+- Editorial & readability rules: [`docs/editorial-rules.md`](docs/editorial-rules.md)
 - Word list: [`docs/words.md`](docs/words.md)
 - Testing and screenshot gate: [`docs/E2E.md`](docs/E2E.md)
 - Cloudflare meter budget: [`docs/cloudflare-budget.md`](docs/cloudflare-budget.md)

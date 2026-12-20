@@ -277,40 +277,61 @@ const START_QUESTIONS = [
   {
     label: 'How do we keep housing affordable?',
     picks: ['basic-services', 'land-wealth'],
-    cases: ['vienna-public-housing', 'stockholm-housing-queue', 'singapore-public-land'],
-    note: 'Vienna’s public apartments and Singapore’s land leases cut rents, while Stockholm shows the risk of long queues.',
+    paragraphs: [
+      'Build homes at cost so rent only pays for building and repairs.',
+      'Keeping land public also stops buyers from flipping homes for quick profit.',
+    ],
   },
   {
     label: 'What if workers owned their workplace?',
     picks: ['worker-owned', 'mission-firms'],
-    cases: ['mondragon-federation', 'fagor-mondragon', 'patagonia-purpose-trust'],
-    note: 'Compare Mondragon’s worker cooperatives with steward-owned companies like Zeiss, Bosch, and Patagonia.',
+    paragraphs: [
+      'Workers pick their own bosses and share the profits instead of paying outside owners.',
+      'They can also keep top pay fair and protect jobs during slow years.',
+    ],
   },
   {
     label: 'Can an economy protect the planet?',
     picks: ['ecological-limits', 'shared-commons'],
-    cases: ['valencia-water-court', 'amsterdam-doughnut', 'nz-wellbeing-budget'],
-    note: 'See city Doughnut budgets and century-old shared commons beside New Zealand’s repealed Wellbeing Budget.',
+    paragraphs: [
+      'Yes, by setting strict limits on pollution instead of chasing nonstop growth.',
+      'Local towns can also guard shared forests, rivers, and farmland.',
+    ],
   },
   {
-    label: 'Could data replace market prices?',
+    label: 'Could an economy work without prices?',
     picks: ['democratic-planning', 'open-collaboration'],
-    cases: ['soviet-gosplan', 'project-cybersyn', 'wikipedia-linux'],
-    note: 'Compare Soviet factory quotas and Chile’s telex control room against Wikipedia and open-source software.',
+    paragraphs: [
+      'Parts of it already do, like public libraries and Wikipedia.',
+      'Even giant companies move goods between their own stores without prices.',
+    ],
   },
   {
     label: 'Who pays for childcare and eldercare?',
     picks: ['care-centered', 'basic-services'],
-    cases: ['bogota-care-blocks', 'buurtzorg-nursing', 'fureai-kippu'],
-    note: 'Look at Bogotá’s free Care Blocks, self-managed Dutch nurses, and Japan’s eldercare time credits.',
+    paragraphs: [
+      'Today, families do most of this care for free or pay steep bills.',
+      'Cities can fund local care centers, or neighbors can trade hours of help.',
+    ],
   },
   {
     label: 'Who shares the profits from AI?',
     picks: ['automated-dividends', 'community-finance'],
-    cases: ['alaska-permanent-fund', 'blood-kidney-matching', 'swiss-wir-bank'],
-    note: 'Explore Alaska’s oil dividend, cashless kidney-swap math, and community mutual-credit banks.',
+    paragraphs: [
+      'Right now, those profits go mostly to the owners of big AI companies.',
+      'Instead, a public fund could own a slice of them and send everyone yearly checks.',
+    ],
   },
 ];
+
+function renderParagraphs(text) {
+  return String(text)
+    .split(/\n\s*\n/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => `<p>${esc(p)}</p>`)
+    .join('');
+}
 
 function buildStart() {
   const startPayload = {
@@ -323,7 +344,6 @@ function buildStart() {
       example: f.example,
       scores: f.scores,
     })),
-    cases: sortedCases.map(c => ({ slug: c.slug, title: c.title })),
   };
 
   const qButtons = START_QUESTIONS.map((q, idx) =>
@@ -331,7 +351,7 @@ function buildStart() {
   ).join('');
 
   const noScriptLinks = START_QUESTIONS.map(q =>
-    `<li class="src-item"><strong>${esc(q.label)}</strong><br>${q.picks.map(fid => `<a href="/family/${fid}/">${esc(familyById[fid].title)}</a>`).join(' · ')}</li>`
+    `<li class="src-item"><strong>${esc(q.label)}</strong>${q.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}<p>${q.picks.map(fid => `<a href="/family/${fid}/">${esc(familyById[fid].title)}</a>`).join(' · ')}</p></li>`
   ).join('');
 
   const body = `<div class="narrow">
@@ -376,7 +396,7 @@ function buildStart() {
 
   <div class="cta-bar col">
     <a class="btn primary" href="/models/">Explore all systems →</a>
-    <a class="btn" href="/cases/">Read real stories →</a>
+    <a class="btn" href="/map/">Compare systems →</a>
     <button type="button" class="btn jsonly" id="start-surprise">Surprise me ↻</button>
   </div>
   </div>
@@ -517,7 +537,7 @@ function buildFamilies() {
       </div>
       <div class="panel">
         <h2>How daily life works</h2>
-        <p>${esc(f.dailyLife)}</p>
+        ${renderParagraphs(f.dailyLife)}
       </div>
     </div>
 
@@ -1024,7 +1044,8 @@ function buildAbout() {
   const body = `<div class="narrow">
     <h1>About ${esc(data.siteName)}</h1>
     <p class="lede">${esc(data.tagline)}</p>
-    <p>${esc(data.siteName)} maps ways societies organize ownership, work, housing, and care. Every system links to real places that tried it and the arguments economists still debate.</p>
+    <p>${esc(data.siteName)} maps ways societies organize ownership, work, housing, and care.</p>
+    <p>Every system links to real places that tried it and the debates economists still argue over.</p>
 
     <section class="group-block" id="capitalism-baseline">
       <h2>Why capitalism won the room</h2>

@@ -1,7 +1,7 @@
 // Progressive enhancement on Start (/):
-// 1. Starter questions (pre-opens Question 1, shows matching families + real-world stories inline).
-// 2. Interactive "Flip the rules of standard capitalism" explorer.
-// 3. "Surprise me" story launcher.
+// 1. Starter questions (pre-opens Question 1, shows direct answer paragraphs + matching systems inline).
+// 2. Interactive "Flip the rules of capitalism" explorer.
+// 3. "Surprise me" system launcher.
 (function () {
   var dataEl = document.getElementById('start-data');
   if (!dataEl) return;
@@ -16,8 +16,6 @@
 
   var famById = {};
   payload.families.forEach(function (f) { famById[f.id] = f; });
-  var caseBySlug = {};
-  payload.cases.forEach(function (c) { caseBySlug[c.slug] = c; });
 
   function esc(s) {
     return String(s)
@@ -47,17 +45,15 @@
     }
 
     var q = payload.questions[activeQ];
+    var answerHtml = (q.paragraphs || []).map(function (para) {
+      return '<p>' + esc(para) + '</p>';
+    }).join('');
+
     var pills = q.picks.map(function (fid) {
       var f = famById[fid];
       if (!f) return '';
       var pressed = activeFam === fid ? 'true' : 'false';
       return '<button type="button" class="chip" data-pick-fam="' + esc(fid) + '" aria-pressed="' + pressed + '">' + esc(f.title) + '</button>';
-    }).join('');
-
-    var storyLinks = (q.cases || []).map(function (slug) {
-      var c = caseBySlug[slug];
-      if (!c) return '';
-      return '<a class="story-pill" href="/case/' + esc(c.slug) + '/">' + esc(c.title) + '</a>';
     }).join('');
 
     var detailHtml = '';
@@ -77,8 +73,7 @@
 
     resultBox.innerHTML =
       '<p class="fact-label">' + esc(q.label) + '</p>' +
-      '<p>' + esc(q.note) + '</p>' +
-      (storyLinks ? '<div class="story-row"><span class="muted">Real-world stories:</span> ' + storyLinks + '</div>' : '') +
+      answerHtml +
       '<p class="muted">Pick a system:</p>' +
       '<div class="chips" role="group" aria-label="Matching systems">' + pills + '</div>' +
       detailHtml;
@@ -108,7 +103,7 @@
 
   renderQuestion();
 
-  // 2. Interactive "Flip the rules of standard capitalism"
+  // 2. Interactive "Flip the rules of capitalism"
   var ruleBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rule-flip]'));
   var ruleResult = document.getElementById('rule-flip-result');
   var flipped = {};
@@ -148,7 +143,8 @@
     if (!matches.length) {
       ruleResult.innerHTML =
         '<p class="fact-label">Changed: ' + esc(chosen) + '</p>' +
-        '<p>No single system flips all of those at once. Real societies mix and match. Uncheck one rule or open <a href="/map/">Compare</a>.</p>';
+        '<p>No single system flips all of those at once. Real societies mix and match.</p>' +
+        '<p>Uncheck one rule or open <a href="/map/">Compare</a>.</p>';
     } else {
       ruleResult.innerHTML =
         '<p class="fact-label">Systems that change ' + esc(chosen) + ' (' + matches.length + ' matching)</p>' +
@@ -169,12 +165,12 @@
     });
   });
 
-  // 3. Surprise me story button
+  // 3. Surprise me system button
   var surpriseBtn = document.getElementById('start-surprise');
-  if (surpriseBtn && payload.cases.length) {
+  if (surpriseBtn && payload.families.length) {
     surpriseBtn.addEventListener('click', function () {
-      var pick = payload.cases[Math.floor(Math.random() * payload.cases.length)];
-      if (pick) window.location.href = '/case/' + pick.slug + '/';
+      var pick = payload.families[Math.floor(Math.random() * payload.families.length)];
+      if (pick) window.location.href = '/family/' + pick.id + '/';
     });
   }
 })();
