@@ -79,8 +79,8 @@
       '<p class="fact-label">' + esc(q.label) + '</p>' +
       '<p>' + esc(q.note) + '</p>' +
       (storyLinks ? '<div class="story-row"><span class="muted">Real-world stories:</span> ' + storyLinks + '</div>' : '') +
-      '<p class="muted">Tap a family to peek inside:</p>' +
-      '<div class="chips" role="group" aria-label="Matching families">' + pills + '</div>' +
+      '<p class="muted">Pick a system:</p>' +
+      '<div class="chips" role="group" aria-label="Matching systems">' + pills + '</div>' +
       detailHtml;
 
     resultBox.classList.remove('hidden');
@@ -148,7 +148,7 @@
     if (!matches.length) {
       ruleResult.innerHTML =
         '<p class="fact-label">Changed: ' + esc(chosen) + '</p>' +
-        '<p>No single family flips all of those at once—real societies usually combine pieces from different families. Try unchecking one rule or open <a href="/map/">Compare</a>.</p>';
+        '<p>No single system flips all of those at once. Real societies mix and match. Uncheck one rule or open <a href="/map/">Compare</a>.</p>';
     } else {
       ruleResult.innerHTML =
         '<p class="fact-label">Systems that change ' + esc(chosen) + ' (' + matches.length + ' matching)</p>' +

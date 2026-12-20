@@ -20,17 +20,17 @@
     markets_owners: {
       x: 'markets',
       y: 'owners',
-      note: 'Notice the wide middle ground: mission-locked firms, worker co-ops, and land-value capture keep everyday markets while changing who owns the business or land.',
+      note: 'Many alternatives keep everyday markets while changing who owns the business or land.',
     },
     local_proven: {
       x: 'local',
       y: 'proven',
-      note: 'Notice what has lasted at scale: local commons, co-ops, and city housing have decades-to-centuries of track record, while whole-economy planning models are mostly untested or historical.',
+      note: 'Local commons, co-ops, and city housing have long track records. Whole-economy plans are mostly untested.',
     },
     growth_tech: {
       x: 'limits',
       y: 'tech',
-      note: 'Notice two distinct bets on the future: ecological and commons systems rely on human agreements and material caps, while automated models lean heavily on software and matching math.',
+      note: 'Ecological systems rely on shared rules and caps, while automated models lean on software.',
     },
   };
 

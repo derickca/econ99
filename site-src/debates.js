@@ -89,10 +89,10 @@
     summaryBox.innerHTML =
       '<div class="debate-summary-head">' +
         '<div>' +
-          '<p class="muted">Based on your choices (' + answered.length + ' of ' + payload.total + ' answered, stored only in this browser tab)</p>' +
-          '<h2>Closest families to your instincts</h2>' +
+          '<p class="muted">Your picks (' + answered.length + ' of ' + payload.total + ', private to this tab)</p>' +
+          '<h2>Systems that match your picks</h2>' +
         '</div>' +
-        '<button type="button" class="btn" id="debate-reset">Reset choices</button>' +
+        '<button type="button" class="btn" id="debate-reset">Reset picks</button>' +
       '</div>' +
       '<div class="grid-2">' +
         top.map(function (f) {
@@ -100,8 +100,8 @@
             '<h3><a href="/family/' + esc(f.id) + '/">' + esc(f.title) + '</a></h3>' +
             '<p>' + esc(f.oneLine) + '</p>' +
             '<div class="action-row">' +
-              '<a class="btn" href="/family/' + esc(f.id) + '/">Explore family →</a>' +
-              '<a class="card-link" href="/map/?pick=' + esc(f.id) + '">Plot on Compare →</a>' +
+              '<a class="btn" href="/family/' + esc(f.id) + '/">Open system →</a>' +
+              '<a class="card-link" href="/map/?pick=' + esc(f.id) + '">Compare →</a>' +
             '</div>' +
           '</div>';
         }).join('') +

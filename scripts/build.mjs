@@ -275,40 +275,40 @@ ${script ? `<script src="${script}"></script>` : ''}
 // 1. START PAGE (/)
 const START_QUESTIONS = [
   {
-    label: 'Why is Vienna’s rent so much lower—and why does Stockholm have a long waitlist?',
+    label: 'How do we keep housing affordable?',
     picks: ['basic-services', 'land-wealth'],
     cases: ['vienna-public-housing', 'stockholm-housing-queue', 'singapore-public-land'],
-    note: 'Put Vienna’s municipal apartments and Singapore’s public land leases beside Stockholm’s rental queues and Burlington’s community land trusts.',
+    note: 'Vienna’s public apartments and Singapore’s land leases cut rents, while Stockholm shows the risk of long queues.',
   },
   {
-    label: 'What happens when employees own the shop instead of outside investors?',
+    label: 'What if workers owned their workplace?',
     picks: ['worker-owned', 'mission-firms'],
     cases: ['mondragon-federation', 'fagor-mondragon', 'patagonia-purpose-trust'],
-    note: 'Compare Spain’s Mondragon cooperatives (including its Fagor bankruptcy) with foundation-owned companies like Zeiss, Bosch, and Patagonia.',
+    note: 'Compare Mondragon’s worker cooperatives with steward-owned companies like Zeiss, Bosch, and Patagonia.',
   },
   {
-    label: 'How can an economy live within nature’s limits?',
+    label: 'Can an economy protect the planet?',
     picks: ['ecological-limits', 'shared-commons'],
     cases: ['valencia-water-court', 'amsterdam-doughnut', 'nz-wellbeing-budget'],
-    note: 'Look at Amsterdam’s city targets and New Zealand’s repealed Wellbeing Budget next to century-old Swiss pastures and Spain’s water court.',
+    note: 'See city Doughnut budgets and century-old shared commons beside New Zealand’s repealed Wellbeing Budget.',
   },
   {
-    label: 'Why did Soviet planning run out of shoes—and can live data do better?',
+    label: 'Could data replace market prices?',
     picks: ['democratic-planning', 'open-collaboration'],
     cases: ['soviet-gosplan', 'project-cybersyn', 'wikipedia-linux'],
-    note: 'Compare Soviet factory quotas and Chile’s telex control room against Wikipedia, Linux, and participatory local budgets.',
+    note: 'Compare Soviet factory quotas and Chile’s telex control room against Wikipedia and open-source software.',
   },
   {
-    label: 'Who pays for childcare, eldercare, and nursing when markets skip them?',
+    label: 'Who pays for childcare and eldercare?',
     picks: ['care-centered', 'basic-services'],
     cases: ['bogota-care-blocks', 'buurtzorg-nursing', 'fureai-kippu'],
-    note: 'Explore Bogotá’s walkable Care Blocks, self-managed Dutch nursing teams, and Japan’s eldercare time credits.',
+    note: 'Look at Bogotá’s free Care Blocks, self-managed Dutch nurses, and Japan’s eldercare time credits.',
   },
   {
-    label: 'Can a town print its own money—or share profits if AI does the work?',
-    picks: ['community-finance', 'automated-dividends'],
-    cases: ['worgl-scrip', 'swiss-wir-bank', 'alaska-permanent-fund'],
-    note: 'Compare Depression-era melting money in Austria and Switzerland’s business clearing bank with Alaska’s oil dividend and AI-trust proposals.',
+    label: 'Who shares the profits from AI?',
+    picks: ['automated-dividends', 'community-finance'],
+    cases: ['alaska-permanent-fund', 'blood-kidney-matching', 'swiss-wir-bank'],
+    note: 'Explore Alaska’s oil dividend, cashless kidney-swap math, and community mutual-credit banks.',
   },
 ];
 
@@ -336,13 +336,12 @@ function buildStart() {
 
   const body = `<div class="narrow">
   <div class="col">
-    <h1>There are more than two ways to run an economy</h1>
-    <p class="lede">Most arguments get stuck on capitalism versus state communism. Explore how societies organize ownership, work, housing, and care—paired with real places that tried them, including the ones that broke.</p>
+    <h1>How should we run our economy?</h1>
+    <p class="lede">Don’t get stuck on capitalism versus communism, when the real choices are more exciting! Explore how societies can organize ownership, work, housing and care.</p>
   </div>
 
   <section class="group-block col">
-    <h2>Start with a question you care about</h2>
-    <p class="muted">Pick any question below to see which families tackle it and which real places put it to the test.</p>
+    <h2>Start with a question</h2>
     <div class="grid-2 jsonly jsonly-grid">${qButtons}</div>
     <div id="question-result" class="question-result hidden" aria-live="polite"></div>
     <noscript>
@@ -351,33 +350,33 @@ function buildStart() {
   </section>
 
   <section class="group-block col" id="capitalism-baseline">
-    <h2>Flip the rules of standard capitalism</h2>
-    <p class="muted">Every system here tweaks—or replaces—at least one of these everyday rules. Tap any rule to flip it and see which families change it.</p>
+    <h2>Flip the rules of capitalism</h2>
+    <p class="muted">Tap any rule to see systems that change it.</p>
     <div class="facts-dl">
       <button type="button" class="rule-btn" data-rule-flip="ownership" aria-pressed="false">
         <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">01</span><span class="fact-label">Ownership</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Private owners and shareholders hold land, factories, and firms.</span>
+        <span>Private owners hold land and companies.</span>
       </button>
       <button type="button" class="rule-btn" data-rule-flip="decisions" aria-pressed="false">
         <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">02</span><span class="fact-label">Decisions</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Competitive prices and expected profit steer what gets built.</span>
+        <span>Prices and profit guide what gets built.</span>
       </button>
       <button type="button" class="rule-btn" data-rule-flip="work" aria-pressed="false">
         <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">03</span><span class="fact-label">Work</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Most adults work for a wage paid before goods are sold.</span>
+        <span>Most people work for a wage.</span>
       </button>
       <button type="button" class="rule-btn" data-rule-flip="growth" aria-pressed="false">
         <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">04</span><span class="fact-label">Growth</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Loans, pensions, and public budgets assume steady expansion.</span>
+        <span>Banks and budgets expect constant growth.</span>
       </button>
     </div>
     <div id="rule-flip-result" class="question-result hidden" aria-live="polite"></div>
-    <p class="muted" style="margin-top:0.85rem"><a href="/about/#capitalism-baseline">Why capitalism spread so far—and the shared rules already hiding inside everyday life →</a></p>
+    <p class="muted" style="margin-top:0.85rem"><a href="/about/#capitalism-baseline">Why capitalism spread (and where we already break its rules) →</a></p>
   </section>
 
   <div class="cta-bar col">
     <a class="btn primary" href="/models/">Explore all systems →</a>
-    <a class="btn" href="/cases/">Browse real-world stories →</a>
+    <a class="btn" href="/cases/">Read real stories →</a>
     <button type="button" class="btn jsonly" id="start-surprise">Surprise me ↻</button>
   </div>
   </div>
@@ -385,7 +384,7 @@ function buildStart() {
 
   writePage('/', layout({
     title: 'Start',
-    desc: `${data.siteName} — a plain-English field guide to economic systems, real-world experiments, and open debates alongside standard capitalism.`,
+    desc: `${data.siteName} — explore how societies organize ownership, work, housing, and care beyond capitalism versus communism.`,
     url: '/',
     body,
     current: '/',
@@ -442,7 +441,7 @@ function buildModelsDirectory() {
 
   const body = `<div class="col">
     <h1>Systems</h1>
-    <p class="lede">Ways societies organize work, land, money, and care—arranged from small tweaks inside everyday markets to systems that move beyond prices.</p>
+    <p class="lede">How societies organize work, land, money, and care—from market tweaks to life beyond prices.</p>
   </div>
   <div class="search-bar jsonly jsonly-flex">
     <div class="seg" role="group" aria-label="Browse view">
@@ -450,7 +449,7 @@ function buildModelsDirectory() {
       <button type="button" data-systems-view="models" aria-pressed="false">All models</button>
     </div>
     <label class="sr" for="home-search">Search systems or models</label>
-    <input class="input" id="home-search" type="search" placeholder="Search systems, models, or places (try housing, Patagonia, WIR Bank, kidneys)..." autocomplete="off">
+    <input class="input" id="home-search" type="search" placeholder="Search systems or models..." autocomplete="off">
     <button type="button" class="btn" id="systems-surprise">Surprise me ↻</button>
     <span class="muted" id="home-search-status" aria-live="polite"></span>
   </div>
@@ -514,7 +513,7 @@ function buildFamilies() {
       <p class="lede">${esc(f.oneLine)}</p>
       <div class="action-row">
         <a class="btn" href="/map/?pick=${f.id}">Plot on Compare →</a>
-        <a class="btn" href="/cases/?family=${f.id}">Filter Real World stories →</a>
+        <a class="btn" href="/cases/?family=${f.id}">Filter Stories →</a>
       </div>
       <div class="panel">
         <h2>How daily life works</h2>
@@ -668,7 +667,7 @@ function buildCases() {
 
   const body = `<div class="col">
     <h1>Stories</h1>
-    <p class="lede">Ideas look tidy on paper. See what actually happened when cities, villages, and countries tried them—from centuries-old commons to modern collapses and waitlists.</p>
+    <p class="lede">What happened when cities, villages, and countries actually tried these ideas.</p>
   </div>
   <div class="panel jsonly">
     <div class="chips" role="group" aria-label="Filter by outcome (worst to best)">
@@ -680,7 +679,7 @@ function buildCases() {
     </div>
     <div class="search-bar" style="margin:0.75rem 0 0">
       <label class="sr" for="cases-search">Search stories</label>
-      <input class="input" id="cases-search" type="search" placeholder="Search places or stories (e.g. Vienna, Gosplan, WIR, Valencia)..." autocomplete="off">
+      <input class="input" id="cases-search" type="search" placeholder="Search places or stories..." autocomplete="off">
       <label class="sr" for="cases-family">Filter by family</label>
       <select class="select" id="cases-family">
         <option value="all">All families</option>
@@ -836,7 +835,7 @@ function buildDebates() {
 
   const body = `<div class="narrow">
     <h1>Debates</h1>
-    <p class="lede">Big economic arguments with real evidence on both sides and no neat referee’s verdict. Tap where you lean on any debate to see which systems fit your instincts.</p>
+    <p class="lede">Big questions with real evidence on both sides. Tap where you lean.</p>
     <div id="debate-summary" class="question-result hidden" aria-live="polite" style="margin-bottom:1.5rem"></div>
     ${blocks}
   </div>
@@ -916,14 +915,14 @@ function buildMap() {
 
   const body = `<div class="col">
     <h1>Compare</h1>
-    <p class="lede">Every dot is a rough 0–10 judgment call, not a lab measurement. Pick a question preset, swap the axes, or click any dot—including standard capitalism—to compare two systems side by side.</p>
+    <p class="lede">See how each system compares to standard capitalism. Click any dot to compare two side by side.</p>
   </div>
 
   <div class="panel jsonly">
     <div class="chips" role="group" aria-label="Comparison presets">
-      <button class="chip" type="button" data-preset="markets_owners" aria-pressed="true">Who owns it vs. markets or shared rules</button>
-      <button class="chip" type="button" data-preset="local_proven" aria-pressed="false">Local vs. national—and has it worked?</button>
-      <button class="chip" type="button" data-preset="growth_tech" aria-pressed="false">Ecological limits vs. reliance on tech</button>
+      <button class="chip" type="button" data-preset="markets_owners" aria-pressed="true">Ownership vs. markets</button>
+      <button class="chip" type="button" data-preset="local_proven" aria-pressed="false">Scale vs. track record</button>
+      <button class="chip" type="button" data-preset="growth_tech" aria-pressed="false">Planet vs. tech</button>
     </div>
     <div class="search-bar" style="margin:0.75rem 0 0">
       <label for="axis-x">Horizontal</label>
@@ -947,7 +946,7 @@ function buildMap() {
           ${famPoints}
         </svg>
       </div>
-      <p id="map-takeaway" class="map-takeaway">Notice the wide middle ground: mission-locked firms, worker co-ops, and land-value capture keep everyday markets while changing who owns the business or land.</p>
+      <p id="map-takeaway" class="map-takeaway">Many alternatives keep everyday markets while changing who owns the business or land.</p>
     </div>
     <aside class="panel" id="map-inspector" aria-live="polite">
       <p class="muted">Selected family</p>
@@ -1025,7 +1024,7 @@ function buildAbout() {
   const body = `<div class="narrow">
     <h1>About ${esc(data.siteName)}</h1>
     <p class="lede">${esc(data.tagline)}</p>
-    <p>${esc(data.siteName)} groups economic alternatives into approachable families, pairs each system with real places that tested it (from centuries-old water courts to modern closures and repeals), and lays out the arguments economists still fight over.</p>
+    <p>${esc(data.siteName)} maps ways societies organize ownership, work, housing, and care. Every system links to real places that tried it and the arguments economists still debate.</p>
 
     <section class="group-block" id="capitalism-baseline">
       <h2>Why capitalism won the room</h2>
@@ -1033,31 +1032,31 @@ function buildAbout() {
         <p>${esc(data.baseline.whyDominant)}</p>
         <p class="muted">${esc(data.baseline.limits)}</p>
       </div>
-      <h3>Shared, non-market economies you already use</h3>
+      <h3>Non-market rules you already use</h3>
       <div class="facts-dl">
-        <div class="fact-box"><div class="fact-label">Household care</div><p>Families divide meals, childcare, and elder support by obligation rather than price—estimated at more than $10 trillion a year worldwide outside GDP.</p></div>
-        <div class="fact-box"><div class="fact-label">Public libraries</div><p>Funded through local taxes and free at the counter, circulating one copy of a book or tool across dozens of households.</p></div>
-        <div class="fact-box"><div class="fact-label">Wikipedia and open software</div><p>Wikipedia, Linux, and the internet's TCP/IP rules operate under open licenses—though commercial tech firms fund over 80% of Linux kernel development.</p></div>
-        <div class="fact-box"><div class="fact-label">Inside big companies</div><p>Inside Walmart and Amazon, software ships stock directly from warehouses to low shelves without internal auctions—yet still relies on outside market prices for supplier contracts, wages, and checkout sales (Ronald Coase; Friedrich Hayek).</p></div>
+        <div class="fact-box"><div class="fact-label">Household care</div><p>Families share meals, childcare, and eldercare out of love and duty, not price. That unpaid work is worth over $10 trillion a year worldwide.</p></div>
+        <div class="fact-box"><div class="fact-label">Public libraries</div><p>Local taxes pay for books and tools once, then everyone borrows them free at the counter.</p></div>
+        <div class="fact-box"><div class="fact-label">Wikipedia and open software</div><p>Open licenses run Wikipedia, Linux, and the internet’s core plumbing. Tech firms still fund over 80% of Linux kernel work.</p></div>
+        <div class="fact-box"><div class="fact-label">Inside big companies</div><p>Walmart and Amazon move stock between warehouses by software, not internal auctions. They still rely on outside market prices for wages and sales (Ronald Coase; Friedrich Hayek).</p></div>
       </div>
     </section>
 
     <section class="group-block">
       <h2>How we keep this honest</h2>
       <div class="facts-dl">
-        <div class="fact-box"><div class="fact-label">Fair market baseline</div><p>Standard capitalism appears directly on <a href="/">Start</a> and <a href="/map/">Compare</a>, alongside concrete reasons market economies spread worldwide.</p></div>
-        <div class="fact-box"><div class="fact-label">Failures shown up front</div><p>Every story in <a href="/cases/">Real World</a> names what worked beside the catch—including collapses, waitlists, and repealed laws.</p></div>
-        <div class="fact-box"><div class="fact-label">Named scholars and sources</div><p>Every story cites a public reference in <a href="/sources/">Sources</a>, and <a href="/debates/">Debates</a> credits arguments to named economists and historians.</p></div>
-        <div class="fact-box"><div class="fact-label">Fiction kept separate</div><p>Speculative futures stay labeled as conceptual models inside Systems and never appear in Real World.</p></div>
+        <div class="fact-box"><div class="fact-label">Fair market baseline</div><p>Standard capitalism sits right on <a href="/">Start</a> and <a href="/map/">Compare</a>, including why it spread so widely.</p></div>
+        <div class="fact-box"><div class="fact-label">Failures up front</div><p>Every story in <a href="/cases/">Stories</a> pairs what worked with what broke—closures, waitlists, and repealed laws included.</p></div>
+        <div class="fact-box"><div class="fact-label">Named sources</div><p>Every story cites a public source in <a href="/sources/">Sources</a>. Every side in <a href="/debates/">Debates</a> names real scholars.</p></div>
+        <div class="fact-box"><div class="fact-label">Fiction kept separate</div><p>Speculative blueprints stay labeled inside <a href="/models/">Systems</a> and never appear in <a href="/cases/">Stories</a>.</p></div>
       </div>
     </section>
 
     <section class="group-block">
       <h2>What we count</h2>
-      <p>Each page view records the page address, the referring site's host name, the time, and a coarse location so the owner can see what is read. The counter sets no cookies and stores no visitor internet addresses.</p>
+      <p>Each page view logs the page URL, referring host, time, and rough region so we know what people read. We set no cookies and never store IP addresses.</p>
     </section>
 
-    <p><a href="/">Start</a> · <a href="/models/">Systems</a> · <a href="/cases/">Real World</a> · <a href="/sources/">Sources</a></p>
+    <p><a href="/">Start</a> · <a href="/models/">Systems</a> · <a href="/cases/">Stories</a> · <a href="/sources/">Sources</a></p>
   </div>`;
 
   writePage('/about/', layout({
