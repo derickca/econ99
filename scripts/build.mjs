@@ -190,11 +190,11 @@ ${url ? `<meta property="og:type" content="website">
 <meta property="og:image" content="${BASE}/og/splash.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Econ99 emblem and comparison coordinate chart on warm paper">
+<meta property="og:image:alt" content="Econ99 emblem and comparison coordinate chart">
 <meta name="twitter:card" content="summary_large_image">
 ` : ''}<script src="${themeSrc}"></script>
-<link rel="preload" href="${fontUrl['/fonts/ibm-plex-sans-400.woff2']}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${fontUrl['/fonts/IMFellEnglish-Regular.woff2']}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${fontUrl['/fonts/plus-jakarta-sans-400.woff2']}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${fontUrl['/fonts/fraunces-600.woff2']}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${cssHref}">
 <script async src="/c/c.js"></script>
 </head>
@@ -202,12 +202,10 @@ ${url ? `<meta property="og:type" content="website">
 <header class="top">
   <div class="top-inner">
     <a class="brand" href="/">${HEADER_MARK}<span>${esc(data.siteName)}</span></a>
+    <nav class="tabs" aria-label="Main">${tabsHtml}</nav>
     <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">&#9680;</button>
   </div>
 </header>
-<nav class="tabs" aria-label="Main">
-  <div class="tabs-inner">${tabsHtml}</div>
-</nav>
 <main class="wrap">
 ${body}
 </main>
@@ -277,36 +275,37 @@ function buildStart() {
   };
 
   const qButtons = START_QUESTIONS.map((q, idx) =>
-    `<button type="button" class="question-btn" data-question-idx="${idx}" aria-pressed="false"><span>${esc(q.label)}</span><span aria-hidden="true">→</span></button>`
+    `<button type="button" class="question-btn" data-question-idx="${idx}" aria-pressed="false"><span>${esc(q.label)}</span><span class="question-arrow" aria-hidden="true">→</span></button>`
   ).join('');
 
   const noScriptLinks = START_QUESTIONS.map(q =>
     `<li class="src-item"><strong>${esc(q.label)}</strong><br>${q.picks.map(fid => `<a href="/family/${fid}/">${esc(familyById[fid].title)}</a>`).join(' · ')}</li>`
   ).join('');
 
-  const body = `<div class="col">
-    <h1>Start here</h1>
-    <p class="lede">Capitalism and state communism are two ways to run an economy. Societies have built and tested dozens more—all trying to build an economy that works for everyone.</p>
+  const body = `<div class="narrow">
+  <div class="col">
+    <h1>How can an economy work for everyone?</h1>
+    <p class="lede">Capitalism and state communism are two ways to run an economy. Societies have built and tested dozens more. Start with the four everyday rules of modern capitalism, then pick a question that interests you.</p>
     <p>An economy is the set of rules a society uses to grow food, build housing, make goods, and care for its people. Before browsing ${data.models.length} alternative models, here is what modern capitalism actually combines—and where non-market rules already run in everyday life.</p>
   </div>
 
-  <section class="group-block col">
+  <section class="group-block col" id="capitalism-baseline">
     <h2>Four arrangements inside modern capitalism</h2>
     <div class="facts-dl">
       <div class="fact-box">
-        <div class="fact-label">1 · Ownership</div>
+        <div class="fact-head"><span class="step-num">01</span><span class="fact-label">Ownership</span></div>
         <p>Land, factories, and firms belong to private owners and shareholders, who advance capital, bear financial risk, and claim residual profits or losses.</p>
       </div>
       <div class="fact-box">
-        <div class="fact-label">2 · Decisions</div>
+        <div class="fact-head"><span class="step-num">02</span><span class="fact-label">Decisions</span></div>
         <p>Competitive prices and expected profit steer investment without central committees deciding what gets built.</p>
       </div>
       <div class="fact-box">
-        <div class="fact-label">3 · Work</div>
+        <div class="fact-head"><span class="step-num">03</span><span class="fact-label">Work</span></div>
         <p>Most adults work for contracted wages paid before goods sell, while owners absorb swings in revenue.</p>
       </div>
       <div class="fact-box">
-        <div class="fact-label">4 · Growth</div>
+        <div class="fact-head"><span class="step-num">04</span><span class="fact-label">Growth</span></div>
         <p>Loans, pensions, and public budgets assume steady expansion in economic output over time.</p>
       </div>
     </div>
@@ -353,6 +352,7 @@ function buildStart() {
   <div class="cta-bar col">
     <p class="muted">Ready for the full catalog? Explore ${data.families.length} families, ${data.models.length} distinct models, ${sortedCases.length} real-world cases, and ${data.debates.length} open debates.</p>
     <a class="btn primary" href="/models/">Browse all ${data.families.length} families →</a>
+  </div>
   </div>
   <script type="application/json" id="start-data">${JSON.stringify(startPayload).replace(/<\/script/gi, '<\\/script')}</script>`;
 

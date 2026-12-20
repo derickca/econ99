@@ -82,9 +82,9 @@
       inspector.appendChild(lim);
 
       var link = document.createElement('a');
-      link.href = '/about/#capitalism-baseline';
+      link.href = '/#capitalism-baseline';
       link.className = 'btn';
-      link.textContent = 'Read capitalism baseline on About';
+      link.textContent = 'Read capitalism baseline on Start';
       inspector.appendChild(link);
     } else {
       var link2 = document.createElement('a');
