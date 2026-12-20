@@ -1,0 +1,52 @@
+// Production read-back check after a deploy (Test, Build and Release Standard §4).
+// Usage: node scripts/smoke.mjs [base-url]
+import { retryFetch } from './retry.mjs';
+
+const base = (process.argv[2] || 'https://economic-alternatives.certifiable.media').replace(/\/$/, '');
+const checks = [
+  ['/', 200, '<title>'],
+  ['/family/basic-services/', 200, '<title>'],
+  ['/model/community-land-trusts/', 200, '<title>'],
+  ['/cases/', 200, '<title>'],
+  ['/case/soviet-gosplan/', 200, '<title>'],
+  ['/debates/', 200, '<title>'],
+  ['/map/', 200, '<title>'],
+  ['/about/', 200, '<title>'],
+  ['/sitemap.xml', 200, '<urlset'],
+  ['/robots.txt', 200, 'Sitemap:'],
+  ['/c/c.js', 200, null],
+  [`/no-such-page-${Date.now()}/`, 404, null],
+];
+
+let failed = 0;
+const report = (ok, text) => {
+  if (!ok) failed++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${text}`);
+};
+
+for (const [p, status, needle] of checks) {
+  const { res, body, error } = await retryFetch(base + p);
+  const ok = Boolean(res && res.status === status && (!needle || body.includes(needle)));
+  report(ok, `${p} expected ${status}, got ${res ? res.status : error || 'no response'}`);
+}
+
+const home = await retryFetch(base + '/');
+const cssPath = home.body.match(/href="(\/assets\/site\.[0-9a-f]{8}\.css)"/)?.[1];
+report(Boolean(cssPath), 'home links a fingerprinted stylesheet');
+
+if (cssPath) {
+  const headerChecks = [
+    ['/', /max-age=0, must-revalidate/, /^W\//],
+    [cssPath, /max-age=31536000, immutable/, null],
+    ['/icons/icon-192.png', /max-age=0, must-revalidate/, null],
+  ];
+  for (const [p, cc, etag] of headerChecks) {
+    const { res } = await retryFetch(base + p);
+    const c = res?.headers.get('cache-control') || '';
+    const e = res?.headers.get('etag') || '';
+    console.log(`     ${p} cache-control: ${c} etag: ${e}`);
+    report(Boolean(res && res.status === 200 && cc.test(c) && (!etag || etag.test(e))), `${p} freshness headers`);
+  }
+}
+
+process.exit(failed ? 1 : 0);

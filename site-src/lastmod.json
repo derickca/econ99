@@ -1,0 +1,470 @@
+{
+  "/": {
+    "hash": "43763a77b5f0",
+    "date": "2026-12-20"
+  },
+  "/family/basic-services/": {
+    "hash": "5c6777d6c5fd",
+    "date": "2026-12-20"
+  },
+  "/family/mission-firms/": {
+    "hash": "dc06517aef5b",
+    "date": "2026-12-20"
+  },
+  "/family/land-wealth/": {
+    "hash": "24ad98b290e1",
+    "date": "2026-12-20"
+  },
+  "/family/worker-owned/": {
+    "hash": "fe3f8cde011b",
+    "date": "2026-12-20"
+  },
+  "/family/shared-commons/": {
+    "hash": "52649a42354c",
+    "date": "2026-12-20"
+  },
+  "/family/care-centered/": {
+    "hash": "222dfb5f1cb3",
+    "date": "2026-12-20"
+  },
+  "/family/ecological-limits/": {
+    "hash": "9d8e8f8cb3f7",
+    "date": "2026-12-20"
+  },
+  "/family/democratic-planning/": {
+    "hash": "daf289be6b08",
+    "date": "2026-12-20"
+  },
+  "/family/open-collaboration/": {
+    "hash": "ea2d29d95e4d",
+    "date": "2026-12-20"
+  },
+  "/family/community-finance/": {
+    "hash": "12537d04860d",
+    "date": "2026-12-20"
+  },
+  "/family/automated-dividends/": {
+    "hash": "dd3ca76eb988",
+    "date": "2026-12-20"
+  },
+  "/model/universal-basic-services/": {
+    "hash": "f4e8608112be",
+    "date": "2026-12-20"
+  },
+  "/model/municipal-housing/": {
+    "hash": "a0301e9e4f1a",
+    "date": "2026-12-20"
+  },
+  "/model/community-land-trusts/": {
+    "hash": "e5f91184c16c",
+    "date": "2026-12-20"
+  },
+  "/model/library-socialism/": {
+    "hash": "71f78ae70074",
+    "date": "2026-12-20"
+  },
+  "/model/foundation-owned-firms/": {
+    "hash": "2dc7ab42fc77",
+    "date": "2026-12-20"
+  },
+  "/model/steward-ownership/": {
+    "hash": "394daa09061b",
+    "date": "2026-12-20"
+  },
+  "/model/georgism/": {
+    "hash": "a26376504339",
+    "date": "2026-12-20"
+  },
+  "/model/public-land-leases/": {
+    "hash": "12ada6a910e4",
+    "date": "2026-12-20"
+  },
+  "/model/social-wealth-funds/": {
+    "hash": "eed0a8a4b832",
+    "date": "2026-12-20"
+  },
+  "/model/wage-earner-funds/": {
+    "hash": "8adb20ca2990",
+    "date": "2026-12-20"
+  },
+  "/model/federated-worker-coops/": {
+    "hash": "33f0a0b4708b",
+    "date": "2026-12-20"
+  },
+  "/model/consumer-producer-coops/": {
+    "hash": "3f332aef76ba",
+    "date": "2026-12-20"
+  },
+  "/model/platform-cooperativism/": {
+    "hash": "92068079cfe1",
+    "date": "2026-12-20"
+  },
+  "/model/market-socialism/": {
+    "hash": "28f8b6d13fa0",
+    "date": "2026-12-20"
+  },
+  "/model/distributism/": {
+    "hash": "ea6aa303743d",
+    "date": "2026-12-20"
+  },
+  "/model/common-pool-governance/": {
+    "hash": "e670f0fac0eb",
+    "date": "2026-12-20"
+  },
+  "/model/bioregional-stewardship/": {
+    "hash": "82412c7a71fb",
+    "date": "2026-12-20"
+  },
+  "/model/urban-civic-commons/": {
+    "hash": "4533bc2e90f8",
+    "date": "2026-12-20"
+  },
+  "/model/mutualism/": {
+    "hash": "825b588ac007",
+    "date": "2026-12-20"
+  },
+  "/model/public-care-infrastructure/": {
+    "hash": "f397bc5567c4",
+    "date": "2026-12-20"
+  },
+  "/model/self-managed-care-teams/": {
+    "hash": "eaca8ba2bee8",
+    "date": "2026-12-20"
+  },
+  "/model/eldercare-time-banking/": {
+    "hash": "1adecff0081f",
+    "date": "2026-12-20"
+  },
+  "/model/public-job-guarantee/": {
+    "hash": "edae301fa6e4",
+    "date": "2026-12-20"
+  },
+  "/model/steady-state-economics/": {
+    "hash": "6d9e00daea3f",
+    "date": "2026-12-20"
+  },
+  "/model/doughnut-economics/": {
+    "hash": "21bf94c864cd",
+    "date": "2026-12-20"
+  },
+  "/model/degrowth/": {
+    "hash": "b88c8f9b6737",
+    "date": "2026-12-20"
+  },
+  "/model/wellbeing-circular/": {
+    "hash": "3606d8719b08",
+    "date": "2026-12-20"
+  },
+  "/model/indicative-planning/": {
+    "hash": "0d6c1732157a",
+    "date": "2026-12-20"
+  },
+  "/model/participatory-budgeting/": {
+    "hash": "93beca8fda44",
+    "date": "2026-12-20"
+  },
+  "/model/parecon/": {
+    "hash": "d7a1a94aebbf",
+    "date": "2026-12-20"
+  },
+  "/model/cybernetic-planning/": {
+    "hash": "9f9df435d805",
+    "date": "2026-12-20"
+  },
+  "/model/labor-time-planning/": {
+    "hash": "c8f52cd595f3",
+    "date": "2026-12-20"
+  },
+  "/model/anarcho-syndicalism/": {
+    "hash": "eae231362580",
+    "date": "2026-12-20"
+  },
+  "/model/energy-accounting/": {
+    "hash": "446934563728",
+    "date": "2026-12-20"
+  },
+  "/model/peer-production/": {
+    "hash": "c2dde3c86233",
+    "date": "2026-12-20"
+  },
+  "/model/open-standards/": {
+    "hash": "426d808360ac",
+    "date": "2026-12-20"
+  },
+  "/model/design-global-local/": {
+    "hash": "49b922480565",
+    "date": "2026-12-20"
+  },
+  "/model/data-cooperatives/": {
+    "hash": "acdaf28aea15",
+    "date": "2026-12-20"
+  },
+  "/model/mutual-credit/": {
+    "hash": "f9934dc76a33",
+    "date": "2026-12-20"
+  },
+  "/model/demurrage-money/": {
+    "hash": "54a239960e5b",
+    "date": "2026-12-20"
+  },
+  "/model/local-social-currencies/": {
+    "hash": "9f6482a55e8a",
+    "date": "2026-12-20"
+  },
+  "/model/rotating-ethical-finance/": {
+    "hash": "bbcce48c69fb",
+    "date": "2026-12-20"
+  },
+  "/model/reciprocal-redistribution/": {
+    "hash": "bd6ecbe94321",
+    "date": "2026-12-20"
+  },
+  "/model/universal-ai-dividends/": {
+    "hash": "2a66e4a45455",
+    "date": "2026-12-20"
+  },
+  "/model/quadratic-matching/": {
+    "hash": "f00d57c979df",
+    "date": "2026-12-20"
+  },
+  "/model/post-scarcity-models/": {
+    "hash": "48ccc331174e",
+    "date": "2026-12-20"
+  },
+  "/cases/": {
+    "hash": "1545ef76dc1f",
+    "date": "2026-12-20"
+  },
+  "/case/ampled-coop/": {
+    "hash": "98d9ef737bcb",
+    "date": "2026-12-20"
+  },
+  "/case/soviet-gosplan/": {
+    "hash": "ab10106459c5",
+    "date": "2026-12-20"
+  },
+  "/case/tanzania-ujamaa/": {
+    "hash": "04e32538408d",
+    "date": "2026-12-20"
+  },
+  "/case/yugoslav-market-socialism/": {
+    "hash": "1111726b922c",
+    "date": "2026-12-20"
+  },
+  "/case/bristol-pound/": {
+    "hash": "28292dc82dcf",
+    "date": "2026-12-20"
+  },
+  "/case/catalonia-collectives/": {
+    "hash": "6a136be55715",
+    "date": "2026-12-20"
+  },
+  "/case/project-cybersyn/": {
+    "hash": "008146c9285f",
+    "date": "2026-12-20"
+  },
+  "/case/inca-redistributive-state/": {
+    "hash": "f78aa9c29e82",
+    "date": "2026-12-20"
+  },
+  "/case/nz-wellbeing-budget/": {
+    "hash": "8c490db2cdc0",
+    "date": "2026-12-20"
+  },
+  "/case/sweden-meidner-plan/": {
+    "hash": "260e3a2c09de",
+    "date": "2026-12-20"
+  },
+  "/case/worgl-scrip/": {
+    "hash": "0abcdef70d7a",
+    "date": "2026-12-20"
+  },
+  "/case/bhutan-gnh/": {
+    "hash": "94d887274791",
+    "date": "2026-12-20"
+  },
+  "/case/china-tves/": {
+    "hash": "636d3e651def",
+    "date": "2026-12-20"
+  },
+  "/case/france-indicative-plan/": {
+    "hash": "5812d19c5c12",
+    "date": "2026-12-20"
+  },
+  "/case/israeli-kibbutzim/": {
+    "hash": "742ef1e7d6e4",
+    "date": "2026-12-20"
+  },
+  "/case/fureai-kippu/": {
+    "hash": "779376713b69",
+    "date": "2026-12-20"
+  },
+  "/case/fagor-mondragon/": {
+    "hash": "cc4c06b326ad",
+    "date": "2026-12-20"
+  },
+  "/case/rojava-communes/": {
+    "hash": "267444097540",
+    "date": "2026-12-20"
+  },
+  "/case/stockholm-housing-queue/": {
+    "hash": "c3e1e20708e4",
+    "date": "2026-12-20"
+  },
+  "/case/oss-burnout-relicensing/": {
+    "hash": "65abfa75084a",
+    "date": "2026-12-20"
+  },
+  "/case/african-stokvels/": {
+    "hash": "b018a0cb32f8",
+    "date": "2026-12-20"
+  },
+  "/case/alaska-permanent-fund/": {
+    "hash": "9aa33d75c018",
+    "date": "2026-12-20"
+  },
+  "/case/amsterdam-doughnut/": {
+    "hash": "46544c0347bb",
+    "date": "2026-12-20"
+  },
+  "/case/bali-subak/": {
+    "hash": "9cc2e441fe3d",
+    "date": "2026-12-20"
+  },
+  "/case/banco-palmas/": {
+    "hash": "f435e5e400e6",
+    "date": "2026-12-20"
+  },
+  "/case/bogota-care-blocks/": {
+    "hash": "d1ba9fa0aa1c",
+    "date": "2026-12-20"
+  },
+  "/case/buurtzorg-nursing/": {
+    "hash": "361908a89312",
+    "date": "2026-12-20"
+  },
+  "/case/champlain-housing-trust/": {
+    "hash": "5a8ff8323243",
+    "date": "2026-12-20"
+  },
+  "/case/drivers-coop-nyc/": {
+    "hash": "bf2e99411e62",
+    "date": "2026-12-20"
+  },
+  "/case/emilia-romagna-coops/": {
+    "hash": "731a157bdb70",
+    "date": "2026-12-20"
+  },
+  "/case/haida-stewardship/": {
+    "hash": "3e89f18a9b56",
+    "date": "2026-12-20"
+  },
+  "/case/hansalim-korea/": {
+    "hash": "dd5a0516b47f",
+    "date": "2026-12-20"
+  },
+  "/case/ietf-standards/": {
+    "hash": "1ac95f1eeb56",
+    "date": "2026-12-20"
+  },
+  "/case/islamic-waqf-finance/": {
+    "hash": "f188074469d6",
+    "date": "2026-12-20"
+  },
+  "/case/japan-iriai-forests/": {
+    "hash": "6c57ef01f2e4",
+    "date": "2026-12-20"
+  },
+  "/case/kerala-local-planning/": {
+    "hash": "114ab3d0f763",
+    "date": "2026-12-20"
+  },
+  "/case/maori-whanganui-river/": {
+    "hash": "0ac145a134ec",
+    "date": "2026-12-20"
+  },
+  "/case/midata-data-coops/": {
+    "hash": "ae72b1e7be06",
+    "date": "2026-12-20"
+  },
+  "/case/mondragon-federation/": {
+    "hash": "4c886122efb4",
+    "date": "2026-12-20"
+  },
+  "/case/patagonia-purpose-trust/": {
+    "hash": "a56e830cad35",
+    "date": "2026-12-20"
+  },
+  "/case/preston-model/": {
+    "hash": "2c64fd268d7f",
+    "date": "2026-12-20"
+  },
+  "/case/tool-libraries/": {
+    "hash": "41007d267627",
+    "date": "2026-12-20"
+  },
+  "/case/seikatsu-club-japan/": {
+    "hash": "ce15fe86b70c",
+    "date": "2026-12-20"
+  },
+  "/case/singapore-public-land/": {
+    "hash": "f49c43d06300",
+    "date": "2026-12-20"
+  },
+  "/case/stocksy-coopcycle/": {
+    "hash": "2b32d9b616a6",
+    "date": "2026-12-20"
+  },
+  "/case/swiss-wir-bank/": {
+    "hash": "aac75ae791ca",
+    "date": "2026-12-20"
+  },
+  "/case/torbel-commons/": {
+    "hash": "e1fbc2784684",
+    "date": "2026-12-20"
+  },
+  "/case/valencia-water-court/": {
+    "hash": "087338c17f23",
+    "date": "2026-12-20"
+  },
+  "/case/vienna-public-housing/": {
+    "hash": "a65f2a264bcb",
+    "date": "2026-12-20"
+  },
+  "/case/blood-kidney-matching/": {
+    "hash": "67a1c8605e4f",
+    "date": "2026-12-20"
+  },
+  "/case/vtaiwan-deliberation/": {
+    "hash": "c1dce44a65d6",
+    "date": "2026-12-20"
+  },
+  "/case/walmart-logistics/": {
+    "hash": "e3930367b8e2",
+    "date": "2026-12-20"
+  },
+  "/case/wikipedia-linux/": {
+    "hash": "bfcf47d087ab",
+    "date": "2026-12-20"
+  },
+  "/case/zeiss-bosch-foundations/": {
+    "hash": "03c6caa9d5aa",
+    "date": "2026-12-20"
+  },
+  "/debates/": {
+    "hash": "c5e03f2ff6e8",
+    "date": "2026-12-20"
+  },
+  "/map/": {
+    "hash": "55f57394721f",
+    "date": "2026-12-20"
+  },
+  "/sources/": {
+    "hash": "c3ec6a407bb1",
+    "date": "2026-12-20"
+  },
+  "/about/": {
+    "hash": "644a5eaedff8",
+    "date": "2026-12-20"
+  }
+}

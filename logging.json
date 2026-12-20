@@ -1,0 +1,5 @@
+{
+  "note": "economic-alternatives is a static reference site with visitor counting. It has no accounts and writes no audit events of its own; the daily watch.planted check is written by app-kit.",
+  "signatures": ["counter.failed"],
+  "actions": {}
+}

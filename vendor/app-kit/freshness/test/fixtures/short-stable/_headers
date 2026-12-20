@@ -1,0 +1,6 @@
+/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/icon.png
+  Cache-Control: public, max-age=86400

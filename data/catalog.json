@@ -1,0 +1,500 @@
+{
+  "asOf": "2026-12-20",
+  "siteName": "Economic Alternatives",
+  "tagline": "How societies organize ownership, work, housing, and care beyond standard capitalism.",
+  "axes": [
+    {
+      "id": "markets",
+      "name": "Role of markets",
+      "low": "Mostly markets",
+      "high": "Mostly shared or planned",
+      "rubric": "0 = commercial prices govern nearly all goods and capital; 5 = markets for consumer goods paired with public or shared allocation for essentials; 10 = physical planning or community allocation replaces market pricing."
+    },
+    {
+      "id": "owners",
+      "name": "Who owns productive assets",
+      "low": "Private investors",
+      "high": "Workers, communities, or public",
+      "rubric": "0 = private shareholders own firms and land; 5 = mixed private businesses with foundation, public land, or social wealth stakes; 10 = workers, communities, or public bodies hold nearly all productive assets."
+    },
+    {
+      "id": "local",
+      "name": "Where decisions sit",
+      "low": "Local community or firm",
+      "high": "Regional or national",
+      "rubric": "0 = village councils, neighborhood groups, or single firms decide independently; 5 = municipal governments or regional federations coordinate; 10 = national planning agencies or continental rules set targets."
+    },
+    {
+      "id": "limits",
+      "name": "Growth vs. ecological limits",
+      "low": "Expansion-focused",
+      "high": "Within ecological limits",
+      "rubric": "0 = institutional incentives require expanding physical output; 5 = environmental regulations or partial caps sit beside growth goals; 10 = binding physical caps on resource and carbon use replace output growth."
+    },
+    {
+      "id": "tech",
+      "name": "Reliance on technology",
+      "low": "Human institutions",
+      "high": "Software or AI systems",
+      "rubric": "0 = face-to-face assemblies, paper rules, and social norms; 5 = ordinary business software and financial clearing; 10 = live factory telemetry, matching algorithms, or automated production."
+    },
+    {
+      "id": "proven",
+      "name": "Real-world track record",
+      "low": "Mostly proposed so far",
+      "high": "Working at large scale",
+      "rubric": "0 = purely conceptual or literary; 5 = tested in pilots, cities, or short historical windows; 10 = operating across millions of people for decades."
+    }
+  ],
+  "baseline": {
+    "id": "standard-capitalism",
+    "title": "Standard capitalism",
+    "short": "Capitalism",
+    "oneLine": "Private owners hold land and firms, profit-seeking markets set prices, most adults work for wages, and finance expects steady output growth.",
+    "whyDominant": "Market capitalism spread globally because decentralized prices summarize local scarcity without central committees (Friedrich Hayek), bankruptcy forces failing firms to free up resources (János Kornai), liquid equity funds high-failure inventions such as semiconductors and medicine (Joseph Schumpeter), and market expansion coincided with steep drops in global extreme poverty and rising life expectancy since 1800.",
+    "limits": "Market prices omit unpaid care work and external pollution unless regulated, reward short-term extraction over multi-decade stewardship, concentrate asset ownership over time, and leave households exposed to job loss whenever aggregate spending slows.",
+    "scores": { "markets": 1, "owners": 1, "local": 3, "limits": 2, "tech": 5, "proven": 10 }
+  },
+  "groups": [
+    {
+      "id": "targeted",
+      "title": "Targeted changes inside markets",
+      "desc": "Arrangements running at city or national scale alongside private commerce."
+    },
+    {
+      "id": "broader",
+      "title": "Broader shifts in control and goals",
+      "desc": "Families that change who owns firms, how shared land is governed, or what budgets target."
+    },
+    {
+      "id": "networks",
+      "title": "Non-market networks and futures",
+      "desc": "Open digital collaboration, community finance, historical non-market empires, and automated-economy proposals."
+    }
+  ],
+  "families": [
+    {
+      "id": "basic-services",
+      "group": "targeted",
+      "title": "Public basic services",
+      "short": "Basic services",
+      "shape": "diamond",
+      "oneLine": "Housing, healthcare, transit, and tools are funded collectively and supplied free or at cost instead of sold for investor profit.",
+      "example": "Vienna houses nearly half its population in roughly 220,000 municipal and 200,000 subsidized nonprofit apartments with cost-capped rents.",
+      "dailyLife": "Private shops, cafes, and consumer goods run through commercial markets. Beneath daily life sits a public floor: housing, medical care, transit, and schooling run as shared civic infrastructure. Because rents and fees cover building and upkeep instead of investor payouts, households spend a smaller share of wages on essentials.",
+      "rulesChanged": {
+        "ownership": "Municipal agencies, public utilities, or nonprofits hold essential infrastructure.",
+        "decisions": "Public plans set supply for essentials; commercial markets handle discretionary goods.",
+        "work": "Regular wages, paired with lower fixed household bills.",
+        "growth": "Essential services do not need rising rents to attract private investors."
+      },
+      "works": "Removes investor profit margins from core household bills, stops landlords from raising rents to absorb cash stipends, and stabilizes working-class neighborhoods during downturns.",
+      "breaks": "Creates long queues and insider-outsider divides when public construction lags demand. Stockholm's housing queue averaged 9 years in 2025 (21 years in the inner city), and Vienna's two-year residency and EU/long-term status rules leave roughly 25,000 applicants waiting. James Buchanan and Gordon Tullock also warn that municipal agencies defer maintenance when elected officials hold rents below upkeep costs.",
+      "formalTerms": "Universal Basic Services (UBS) and decommodification. Developed by Anna Coote and Andrew Percy (UCL).",
+      "scores": { "markets": 6, "owners": 7, "local": 7, "limits": 6, "tech": 3, "proven": 9 }
+    },
+    {
+      "id": "mission-firms",
+      "group": "targeted",
+      "title": "Mission-locked companies",
+      "short": "Mission firms",
+      "shape": "diamond",
+      "oneLine": "Businesses compete in open markets under legal charters that block owners from selling the company for a personal windfall.",
+      "example": "Carl Zeiss (since 1889), Robert Bosch GmbH, Novo Nordisk, and Patagonia use foundations or purpose trusts to keep control off the takeover market.",
+      "dailyLife": "These companies sell power tools, medicines, and outdoor clothing and pay regular salaries. Voting power stays with active stewards tied to the enterprise, and profits fund research, staff, or charitable foundations instead of stock buybacks or hostile buyouts.",
+      "rulesChanged": {
+        "ownership": "A foundation or purpose trust holds the shares; the company cannot be sold for private windfalls.",
+        "decisions": "Ordinary competition in commercial product markets.",
+        "work": "Regular wages backed by multi-decade investment horizons.",
+        "growth": "Surplus funds engineering and mission instead of short-term takeover returns."
+      },
+      "works": "Demonstrates that large engineering and pharmaceutical firms can innovate for more than a century without stock-market buyout incentives.",
+      "breaks": "Without a lucrative equity exit, steward-owned startups struggle to raise high-risk early capital from venture investors who rely on one big win to offset nine failures (Joseph Schumpeter). Corporate-governance studies by Steen Thomsen also note that self-perpetuating foundation boards are hard to replace if trustees grow insular.",
+      "formalTerms": "Steward-ownership and foundation-owned enterprise, documented by the Purpose Foundation in Germany.",
+      "scores": { "markets": 1, "owners": 5, "local": 3, "limits": 4, "tech": 5, "proven": 9 }
+    },
+    {
+      "id": "land-wealth",
+      "group": "targeted",
+      "title": "Shared land and resource wealth",
+      "short": "Land & resources",
+      "shape": "diamond",
+      "oneLine": "Wages and business profits stay private while the rising value of raw land, oil, and minerals is collected for public use.",
+      "example": "Alaska places mineral royalties in a permanent fund that pays residents a yearly dividend; Singapore leases public land on 99-year terms to help finance housing for roughly 80% of residents.",
+      "dailyLife": "Geology and public transit hubs—not individual landowners—create the value of oil deposits and downtown lots. Public leases, sovereign funds, or land-value taxes collect part of that location gain to lower payroll taxes, finance public housing, or mail every resident an annual dividend.",
+      "rulesChanged": {
+        "ownership": "Private buildings and firms sit on public land leases or share natural-resource revenues.",
+        "decisions": "Commercial markets govern labor, construction, and consumer goods.",
+        "work": "Lower taxes on wages, paired in some places with an annual resident dividend.",
+        "growth": "Penalizes holding vacant urban land idle for price speculation."
+      },
+      "works": "Captures location and mineral windfalls without taxing factory output or wages, and already operates in Alaska (since 1976) and Singapore (since the 1960s).",
+      "breaks": "Incumbent property and equity holders resist transition fiercely: Sweden's 1975 Meidner Plan provoked the largest employer mobilization in modern Swedish history and was repealed in 1991. Separating raw land value from building value is disputed, sudden tax shifts can squeeze asset-rich retirees, and Singapore now faces aging 99-year apartment leases losing resale value.",
+      "formalTerms": "Georgism (Henry George), Land Value Capture, and Social Wealth Funds (Matt Bruenig).",
+      "scores": { "markets": 2, "owners": 5, "local": 7, "limits": 3, "tech": 4, "proven": 8 }
+    },
+    {
+      "id": "worker-owned",
+      "group": "broader",
+      "title": "Worker-owned businesses",
+      "short": "Worker-owned",
+      "shape": "circle",
+      "oneLine": "Employees, farmers, or customers own the enterprise democratically and sell goods in competitive markets.",
+      "example": "Spain's Mondragon federation employs roughly 80,000 people across factories, supermarkets, and a bank, with member-workers holding one vote each.",
+      "dailyLife": "Shoppers pay with ordinary currency and staff receive wages, while workplace control shifts inside the firm. Members elect boards and divide surpluses. At Mondragon, executive pay is capped at roughly six to nine times the lowest wage, and sister co-ops retrain and relocate members during slumps. In South Korea's Hansalim network, one million households and 2,300 organic farms set food prices together each year.",
+      "rulesChanged": {
+        "ownership": "Workers, farmers, or member households own the firm on a one-member, one-vote basis.",
+        "decisions": "Competitive markets for goods; democratic assemblies choose strategy and leadership.",
+        "work": "Members share surpluses and vote on workplace rules.",
+        "growth": "Targets steady jobs and member service ahead of stock-price jumps."
+      },
+      "works": "Higher enterprise survival during downturns, narrower internal pay gaps, and strong local reinvestment where cooperative banks and conversion laws exist (Basque Country, Emilia-Romagna).",
+      "breaks": "Henry Hansmann (1996) explained that diverse worker groups face steeper governance costs than investors who share one financial goal. Benjamin Ward and Jaroslav Vaněk modeled cautious hiring; Eirik Furubotn and Svetozar Pejovich documented short investment horizons near retirement. Yugoslavia's worker-managed economy saw 15%–20% federal unemployment and chronic inflation; Mondragon's overseas plants rely mostly on non-member staff; and artist platform co-op Ampled closed in 2024 with too little starting cash.",
+      "formalTerms": "Cooperativism, market socialism (David Schweickart, John Roemer), platform cooperativism (Trebor Scholz), and distributism (G.K. Chesterton).",
+      "scores": { "markets": 2, "owners": 8, "local": 3, "limits": 4, "tech": 4, "proven": 9 }
+    },
+    {
+      "id": "shared-commons",
+      "group": "broader",
+      "title": "Locally governed commons",
+      "short": "Shared commons",
+      "shape": "circle",
+      "oneLine": "Communities that depend on a forest, pasture, fishery, or watershed own it collectively and write the rules for use and upkeep.",
+      "example": "The Swiss alpine village of Törbel has governed its shared pastures and irrigation canals by village vote since 1483 without exhausting them.",
+      "dailyLife": "Shared meadows, woodlands, and irrigation canals cannot be sold to outside speculators. Member households hold defined quotas of timber, grazing, or water and contribute upkeep labor in return. Local councils monitor harvests, levy small first-offense fines, and settle disputes orally among neighbors.",
+      "rulesChanged": {
+        "ownership": "Held collectively by a defined user community; off-limits to speculative sale.",
+        "decisions": "Local assemblies, seasonal calendars, and peer dispute courts.",
+        "work": "Usage rights carry direct maintenance obligations.",
+        "growth": "Built around regenerating the shared resource across generations."
+      },
+      "works": "Sustains pastures, irrigation valleys, village forests, and coastal fisheries for centuries with low bureaucratic cost.",
+      "breaks": "Elinor Ostrom's own design rules require clear group boundaries and face-to-face monitoring. Douglass North and Mancur Olson showed that personal-reputation rules do not easily govern anonymous global supply chains (such as semiconductor manufacturing) or pollution crossing national borders without national law. Strict community membership also locks out newcomers and migrants.",
+      "formalTerms": "Common-pool resource governance (Elinor Ostrom) and mutualism (Pierre-Joseph Proudhon, Kevin Carson).",
+      "scores": { "markets": 8, "owners": 9, "local": 1, "limits": 8, "tech": 1, "proven": 9 }
+    },
+    {
+      "id": "care-centered",
+      "group": "broader",
+      "title": "Care-centered economies",
+      "short": "Care-centered",
+      "shape": "circle",
+      "oneLine": "Childcare, elder support, and nursing are funded, measured, and organized as public infrastructure instead of left as unpaid private labor.",
+      "example": "Since 2020, Bogotá has built walkable Care Blocks offering free childcare, elder support, laundry, and classes to more than 200,000 residents.",
+      "dailyLife": "Unpaid household care is estimated at more than $10 trillion a year worldwide yet sits outside GDP. Care-centered systems bring that work into public budgets: cities place free care hubs in low-income districts; in the Netherlands, self-managed teams of ten to twelve Buurtzorg nurses run home care without middle management; and in Japan, volunteers earn eldercare time credits transferable to aging parents elsewhere.",
+      "rulesChanged": {
+        "ownership": "Municipal care hubs, public services, and nurse-run neighborhood teams.",
+        "decisions": "Budgets track unpaid care hours alongside commercial sales.",
+        "work": "Care labor is paid publicly, counted in national statistics, or swapped via time credits.",
+        "growth": "Evaluates performance by care access and household time security."
+      },
+      "works": "Cuts caregiver exhaustion, combines medical and personal care inside small autonomous teams with low overhead (Buurtzorg), and expands women's access to education and paid work (Bogotá).",
+      "breaks": "Unlike factories, one nurse or teacher can care for only so many people at once—so care cannot be sped up by machines (economist William Baumol's cost disease), making public care budgets heavier as populations age. Japan's Fureai Kippu time-credit network shrank after national care insurance began in 2000, and economists Thomas Palley and Malcolm Sawyer question whether a national job guarantee can administer millions of local public jobs without waste or inflation.",
+      "formalTerms": "The care economy, feminist economics (Marilyn Waring, Nancy Folbre, Jayati Ghosh), and public Job Guarantee (Pavlina Tcherneva).",
+      "scores": { "markets": 9, "owners": 8, "local": 2, "limits": 8, "tech": 2, "proven": 7 }
+    },
+    {
+      "id": "ecological-limits",
+      "group": "broader",
+      "title": "Economies within limits",
+      "short": "Within limits",
+      "shape": "circle",
+      "oneLine": "Public policy sets GDP growth aside as the main goal, aiming to meet basic human needs inside planetary ecological ceilings.",
+      "example": "Amsterdam and Barcelona test city plans against Kate Raworth's two-ring Doughnut framework, while Bhutan, Scotland, and Finland apply wellbeing indicators.",
+      "dailyLife": "Policy works inside two limits: a social floor below which residents lack housing, food, or medical care, and an ecological ceiling beyond which carbon and extraction destabilize ecosystems. Cities prioritize repairable goods, rail transit, circular building codes, shorter workweeks, and hard caps on emissions.",
+      "rulesChanged": {
+        "ownership": "Mix of public utilities, cooperatives, and mission-locked enterprises.",
+        "decisions": "Ecological caps and wellbeing dashboards steer public budgets and procurement.",
+        "work": "Shorter workweeks spread paid work while freeing time outside formal jobs.",
+        "growth": "Replaces open-ended expansion with stable raw material and energy use."
+      },
+      "works": "Brings ecological overshoot and household deprivation directly into city procurement, construction standards, and budget reviews.",
+      "breaks": "In a 2024 Ecological Economics review, Ivan Savin and Jeroen van den Bergh found that many degrowth papers rest on essays or small local cases instead of national macroeconomic models. Van den Bergh and Branko Milanovic warn that pensions, hospitals, and public debt depend on stable tax bases and that intentional contraction triggers voter backlash—visible when New Zealand ended its Wellbeing Budget in 2024 to focus on GDP growth and deficit reduction.",
+      "formalTerms": "Steady-State Economics (Herman Daly), Doughnut Economics (Kate Raworth), Degrowth (Giorgos Kallis, Jason Hickel, Kohei Saito), and Wellbeing Economy.",
+      "scores": { "markets": 6, "owners": 7, "local": 5, "limits": 10, "tech": 3, "proven": 4 }
+    },
+    {
+      "id": "democratic-planning",
+      "group": "broader",
+      "title": "Democratic and data planning",
+      "short": "Planning",
+      "shape": "circle",
+      "oneLine": "Public boards, citizen assemblies, or live production data coordinate investment and supply chains without relying solely on private profit.",
+      "example": "Local assemblies in Kerala, India allocate 35%–40% of municipal development funds; postwar France guided industrial investment from 1947 to 1973 through non-binding national plans.",
+      "dailyLife": "Planning spans a wide range. At the mild end, national planning boards convene unions, banks, and firms around shared multi-year targets for grids or housing. At the deep end, worker and neighborhood councils vote on priorities while live factory output software tracks materials and flags shortages without private capital markets.",
+      "rulesChanged": {
+        "ownership": "Spans private firms under public targets to socially owned utilities and factories.",
+        "decisions": "Assemblies, planning commissions, or live inventory data steer allocation.",
+        "work": "Pay follows agreed public scales or effort ratings instead of equity ownership.",
+        "growth": "Targets physical quantities—kilowatts, homes, grain—directly."
+      },
+      "works": "Effective for standardized public infrastructure such as electric grids, postwar reconstruction (France 1947–1973), and municipal capital budgeting (Kerala, Porto Alegre).",
+      "breaks": "Ludwig von Mises (1920) and Friedrich Hayek (1945) showed planners lack market prices for industrial inputs (steel, machinery, land) and cannot collect unspoken local knowledge. Cosma Shalizi (2012) calculated that optimizing millions of changing goods exceeds computing limits, and János Kornai (1980) documented how guaranteed state bailouts (soft budget constraints) breed hoarding and queues. Soviet Gosplan drained the Aral Sea; Tanzania's forced Ujamaa villages (1973–1976) cut crop output; and Peter Boettke notes Walmart's internal logistics still depends on outside market prices.",
+      "formalTerms": "Indicative Planning, Participatory Economics (Parecon), Cybernetic Socialism (Stafford Beer), Anarcho-Syndicalism, and Energy Accounting.",
+      "scores": { "markets": 9, "owners": 10, "local": 8, "limits": 3, "tech": 8, "proven": 4 }
+    },
+    {
+      "id": "open-collaboration",
+      "group": "networks",
+      "title": "Open collaboration and data",
+      "short": "Open knowledge",
+      "shape": "circle",
+      "oneLine": "Digital goods with near-zero copying cost—software, reference works, technical standards, and pooled data—are built openly under licenses that block private lock-in.",
+      "example": "Wikipedia, the Linux operating system, and the internet's TCP/IP protocols were built openly and underpin global web infrastructure.",
+      "dailyLife": "No company owns the technical rules moving internet packets or the encyclopedia consulted billions of times a month. Volunteers, foundations, and salaried engineers review changes in public. Share-alike licenses keep derivatives open, and newer data cooperatives apply democratic control to pooled health and gig-worker records.",
+      "rulesChanged": {
+        "ownership": "Public domain, share-alike licenses, or member-governed data trusts.",
+        "decisions": "Open peer review, rough-consensus standards groups, or cooperative member votes.",
+        "work": "Mix of volunteer interest, foundation grants, and corporate engineering salaries (over 80% of Linux kernel work is funded by commercial tech firms).",
+        "growth": "Value spreads through free copying instead of restricting access."
+      },
+      "works": "Matches or beats proprietary monopolies in web protocols, operating-system kernels, and shared reference publishing.",
+      "breaks": "Free copying does not pay for ongoing maintenance. The 2014 Heartbleed bug and the 2024 XZ Utils backdoor exposed how global web security rested on underfunded or exhausted volunteer maintainers. Commercial open-source firms including Elasticsearch, Terraform, and Redis switched from free-to-reuse open-source licenses to restricted licenses after cloud providers captured their revenue—and digital sharing does not lower the physical cost of food, housing, or steel.",
+      "formalTerms": "Commons-Based Peer Production (Yochai Benkler), Design Global Manufacture Local (Michel Bauwens, Vasilis Kostakis), and Data Cooperatives.",
+      "scores": { "markets": 8, "owners": 10, "local": 2, "limits": 6, "tech": 9, "proven": 8 }
+    },
+    {
+      "id": "community-finance",
+      "group": "networks",
+      "title": "Community finance and exchange",
+      "short": "Community finance",
+      "shape": "circle",
+      "oneLine": "Mutual credit circles, expiring local bills, rotating savings clubs, and reciprocal networks anchor credit and trade to community ties.",
+      "example": "Switzerland's WIR Bank (founded 1934) lets more than 70,000 small firms extend mutual credit without borrowing francs, expanding during recessions.",
+      "dailyLife": "Community financial systems bind credit to local relationships and shared risk. Businesses clear invoices inside a mutual credit network, neighbors pool interest-free rotating savings pots, Islamic finance structures business credit around shared profit and loss, and pre-industrial civilizations like the Inca ran continent-wide food storage without money.",
+      "rulesChanged": {
+        "ownership": "Mutual clearinghouses, community banks, perpetual endowments, and Indigenous trusts.",
+        "decisions": "Social accountability, local spending rules, and explicit ethical limits.",
+        "work": "Mutual aid and risk-sharing replace purely commercial interest debt.",
+        "growth": "Focuses on local liquidity and shared resilience instead of interest extraction."
+      },
+      "works": "Economist James Stodder showed Switzerland's WIR credit grows during recessions when national bank loans tighten; Wörgl's 1932 expiring scrip lowered local unemployment; and African rotating savings clubs serve millions outside commercial banking.",
+      "breaks": "Local currencies struggle against convenient contactless cards (the UK's Bristol Pound closed in 2021) and central-bank bans (Austria shut Wörgl down in 1933). Mainstream finance economists also note that interest compensates lenders for inflation and default risk across strangers. Voluntary communal sharing faces exit pressure too: Ran Abramitzky documented how ~84% of Israeli kibbutzim adopted differential wages after their 1980s debt crisis.",
+      "formalTerms": "Mutual Credit, Demurrage (Silvio Gesell), Solidarity Economy (Paul Singer), Islamic Waqf & Mudarabah, Stokvels, and Reciprocity (Karl Polanyi).",
+      "scores": { "markets": 8, "owners": 8, "local": 1, "limits": 8, "tech": 1, "proven": 8 }
+    },
+    {
+      "id": "automated-dividends",
+      "group": "networks",
+      "title": "Automated economy dividends",
+      "short": "Automated & plural",
+      "shape": "speculative",
+      "oneLine": "Speculative models for heavily automated economies, combining public equity dividends with algorithmic matching and plural public-goods funding.",
+      "example": "Economists Anton Korinek and Yanis Varoufakis propose sovereign AI equity funds modeled on Alaska's oil dividend; matching algorithms already arrange paired kidney swaps without money.",
+      "dailyLife": "If AI and robotics automate most routine paid work, tying household survival to hourly wages breaks down. One track channels equity returns from automated firms into a public trust paying every resident a dividend. Another applies mathematical matching—such as quadratic funding that weights broad small-donor backing over wealthy individuals, or moneyless clearinghouses for scarce organs.",
+      "rulesChanged": {
+        "ownership": "Public equity trusts holding stakes in automated capital, or self-priced community leases.",
+        "decisions": "Automated production paired with algorithmic matching and quadratic voting.",
+        "work": "Separates household income from wage hours if machines replace routine labor.",
+        "growth": "Split between clean-energy abundance models and ecological-cap proposals."
+      },
+      "works": "Moneyless clearinghouse algorithms already save lives in paired kidney exchanges (Alvin Roth), and quadratic matching has run across civic and open-source grant pools.",
+      "breaks": "Untested at whole-economy scale. Daron Acemoglu and Simon Johnson (Power and Progress) and David Autor argue automation historically shifts human tasks instead of erasing all jobs—and warn that if frontier AI concentrates in a few firms first, ordinary citizens lose strikes and wage scarcity as bargaining power to compel dividend sharing. Quadratic funding is also vulnerable to wealthy donors splitting funds across fake accounts (Sybil attacks).",
+      "formalTerms": "Post-Labor Economics (Anton Korinek, Yanis Varoufakis) and Plurality / Radical Markets (Glen Weyl, Audrey Tang).",
+      "scores": { "markets": 5, "owners": 7, "local": 6, "limits": 3, "tech": 10, "proven": 2 }
+    }
+  ],
+  "models": [
+    { "slug": "universal-basic-services", "family": "basic-services", "title": "Universal basic services", "mechanism": "Collective tax funding guarantees free or cost-capped access to seven essentials: housing, healthcare, transit, childcare, adult care, education, and internet access.", "originators": "Anna Coote and Andrew Percy (UCL); UK NHS; Tallinn free transit.", "maturity": "Policy framework and partial national systems", "limits": "Requires broad tax bases and active capacity planning to avoid queues and deferred maintenance." },
+    { "slug": "municipal-housing", "family": "basic-services", "title": "Municipal cost-capped housing", "mechanism": "Cities and limited-profit housing associations build and hold permanent rental stock where rents cover construction and upkeep instead of speculative profit.", "originators": "Vienna Gemeindebau (since 1923); Helsinki municipal housing.", "maturity": "Proven at city scale", "limits": "Long waiting lists and residency rules can lock out newcomers when new construction slows (Stockholm, Vienna)." },
+    { "slug": "community-land-trusts", "family": "basic-services", "title": "Community land trusts", "mechanism": "A neighborhood nonprofit owns the land permanently while residents buy the building on top under resale caps that keep future prices affordable.", "originators": "Champlain Housing Trust (Burlington, VT, 1984); Dudley Street Neighborhood Initiative (Boston).", "maturity": "Proven at municipal scale", "limits": "Depends on upfront land grants or public subsidies to acquire property in high-priced cities." },
+    { "slug": "library-socialism", "family": "basic-services", "title": "Library socialism", "mechanism": "Extends public libraries to tools, appliances, gear, and workshops: residents hold the right to borrow idle shared items and return them (usufruct) beside a guaranteed basic floor.", "originators": "Public tool libraries (Berkeley, Toronto, Edinburgh); Murray Bookchin (usufruct).", "maturity": "Local lending hubs active; whole-system model proposed", "limits": "Works best for infrequently used durable goods; everyday consumables and custom tools face wear and scheduling friction." },
+
+    { "slug": "foundation-owned-firms", "family": "mission-firms", "title": "Foundation-owned enterprise", "mechanism": "A charitable or industrial foundation holds majority shares and collects dividends, preventing hostile takeovers while management plans over decades.", "originators": "Carl Zeiss (1889), Robert Bosch GmbH, Novo Nordisk Foundation (Denmark).", "maturity": "Proven at multinational scale", "limits": "Self-perpetuating foundation boards can grow insular and slow to replace weak leadership (Steen Thomsen)." },
+    { "slug": "steward-ownership", "family": "mission-firms", "title": "Purpose-trust steward firms", "mechanism": "Legal charters split voting control (held by active stewards with no sale windfall) from economic returns, backed by a nonprofit veto share blocking buyouts.", "originators": "Patagonia (2022 reorganization); Purpose Foundation (Germany); Organically Grown Company.", "maturity": "Active across mid-sized and large firms", "limits": "Without equity buyout exits, new startups struggle to attract high-risk venture capital." },
+
+    { "slug": "georgism", "family": "land-wealth", "title": "Georgism and land value tax", "mechanism": "Replaces taxes on wages and buildings with a levy on unimproved location value, discouraging idle land speculation while keeping private construction markets open.", "originators": "Henry George (Progress and Poverty, 1879); split-rate taxes in Harrisburg, PA, and Estonia.", "maturity": "Partially implemented; full single-tax proposed", "limits": "Separating raw land value from building value is disputed, and sudden tax shifts squeeze cash-poor retirees." },
+    { "slug": "public-land-leases", "family": "land-wealth", "title": "Public land-lease capture", "mechanism": "The state retains underlying land ownership on 99-year leases, channeling lease proceeds into reserves whose investment returns help finance housing and transit.", "originators": "Singapore Housing & Development Board (~80% public housing); Hong Kong MTR.", "maturity": "Proven at city-state scale", "limits": "Aging 99-year leases lose resale value as expiration nears, creating political pressure for lease extensions." },
+    { "slug": "social-wealth-funds", "family": "land-wealth", "title": "Sovereign and social funds", "mechanism": "Mineral royalties, spectrum fees, or public equity stakes are pooled in a permanent investment fund paying public budgets or yearly resident dividends.", "originators": "Alaska Permanent Fund (1976); Norway GPFG; Matt Bruenig (People's Policy Project).", "maturity": "Proven at state and national scale", "limits": "Resource-backed funds depend on finite commodities, and political battles erupt over tapping principal during fiscal deficits." },
+    { "slug": "wage-earner-funds", "family": "land-wealth", "title": "Collective wage-earner funds", "mechanism": "Large profitable corporations issue a slice of annual profits as new shares into democratically governed worker funds, transferring equity over decades.", "originators": "Rudolf Meidner (Sweden, 1975–1983 proposal; repealed 1991).", "maturity": "Historically attempted; repealed", "limits": "Triggered fierce employer opposition and capital-flight warnings in Sweden, leading to repeal in 1991." },
+
+    { "slug": "federated-worker-coops", "family": "worker-owned", "title": "Federated worker cooperatives", "mechanism": "Employee-owned firms operate on one-member, one-vote governance and link through shared cooperative banks, training colleges, and relocation safety nets.", "originators": "Mondragon Corporation (Basque Country, 1956); Emilia-Romagna cooperatives (Italy).", "maturity": "Proven at regional industrial scale", "limits": "Overseas expansion often hires non-member wage staff (Mondragon), and sister co-ops resist absorbing hundreds of displaced workers in deep slumps." },
+    { "slug": "consumer-producer-coops", "family": "worker-owned", "title": "Consumer-producer co-ops", "mechanism": "Member households pre-order food directly from partner farms and negotiate annual prices together without commercial supermarket shareholders.", "originators": "Hansalim (South Korea, ~1M households); Seikatsu Club (Japan, 300,000+ households).", "maturity": "Proven at regional scale", "limits": "Requires high member commitment to pre-ordering and fewer off-season choices than commercial supermarkets." },
+    { "slug": "platform-cooperativism", "family": "worker-owned", "title": "Platform cooperativism", "mechanism": "Ride-hailing, delivery, and creator apps are owned and governed by their workers instead of venture-capital intermediaries.", "originators": "Trebor Scholz; Stocksy United, Drivers Cooperative (NYC/Colorado), CoopCycle, Smart.", "maturity": "Early active firms; mixed survival", "limits": "Thin starting capital against venture-subsidized rivals and costly custom software forced closures such as Ampled (2024)." },
+    { "slug": "market-socialism", "family": "worker-owned", "title": "Market and coupon socialism", "mechanism": "Socially owned firms or citizen investment coupons compete in commercial product markets while public banks allocate capital credit.", "originators": "Oskar Lange (1936); David Schweickart; John Roemer; Yugoslavia (1950–1990).", "maturity": "Tested historically in Yugoslavia", "limits": "Yugoslavia experienced 15%–20% federal unemployment, cautious hiring (Benjamin Ward), and chronic inflation from politically backed wage hikes." },
+    { "slug": "distributism", "family": "worker-owned", "title": "Distributism", "mechanism": "Disperses shops, farms, tools, and trades widely among families and local guilds, handling decisions at the smallest capable level (subsidiarity) rather than centralizing in corporations or ministries.", "originators": "G.K. Chesterton, Hilaire Belloc, Dorothy Day.", "maturity": "Intellectual tradition; partial regional overlap", "limits": "Struggles to explain how small family workshops can finance capital-heavy infrastructure such as semiconductor fabs or passenger rail." },
+
+    { "slug": "common-pool-governance", "family": "shared-commons", "title": "Common-pool governance", "mechanism": "Defined local user groups write extraction rules, monitor compliance among peers, and levy graduated fines without privatizing the resource or handing it to central ministries.", "originators": "Elinor Ostrom; Törbel (1483), Valencia Water Court (c. 960), Bali Subak, Japan Iriai.", "maturity": "Proven over centuries", "limits": "Depends on stable membership and face-to-face monitoring; closed membership can exclude newcomers." },
+    { "slug": "bioregional-stewardship", "family": "shared-commons", "title": "Indigenous co-management", "mechanism": "Governance follows watersheds, forests, or coastlines instead of arbitrary borders, combining customary ecological law with scientific monitoring.", "originators": "Haida Nation and British Columbia (25,000+ hectares); Māori enterprises and Whanganui River guardianship.", "maturity": "Proven at regional ecosystem scale", "limits": "Requires durable legal recognition from national courts to block outside extraction." },
+    { "slug": "urban-civic-commons", "family": "shared-commons", "title": "Urban civic commons", "mechanism": "Municipalities sign formal collaboration pacts letting neighborhood groups maintain parks, vacant buildings, and cultural halls as shared civic assets.", "originators": "Bologna Regulation on Civic Collaboration (Italy, 2014); Naples civic commons.", "maturity": "Active across European cities", "limits": "Relies heavily on volunteer time, which tends to favor wealthier neighborhoods with spare leisure hours." },
+    { "slug": "mutualism", "family": "shared-commons", "title": "Mutualism", "mechanism": "Ties land title to active occupancy and personal use, ends state patent and banking monopolies, and funds worker associations via zero-profit mutual credit.", "originators": "Pierre-Joseph Proudhon (1848); Benjamin Tucker; Kevin Carson (2007).", "maturity": "Theoretical tradition with mutual-credit roots", "limits": "Occupancy-and-use property rules complicate long-term land leases, multi-family rentals, and large capital investments." },
+
+    { "slug": "public-care-infrastructure", "family": "care-centered", "title": "Public care infrastructure", "mechanism": "City and national laws treat childcare, eldercare, and disability support as universal rights, co-locating free care services inside low-income neighborhoods.", "originators": "Uruguay National Care System (2015); Bogotá Care Blocks (2020); Marilyn Waring, Nancy Folbre, Jayati Ghosh.", "maturity": "Active at city and national scale", "limits": "Faces rising staffing costs as populations age (William Baumol's cost disease) and depends on durable municipal tax funding." },
+    { "slug": "self-managed-care-teams", "family": "care-centered", "title": "Self-managed care teams", "mechanism": "Autonomous neighborhood teams of ten to twelve nurses coordinate schedules, budgets, and patient care directly without corporate middle management.", "originators": "Buurtzorg (the Netherlands, ~14,000 nurses since 2006).", "maturity": "Proven at national scale", "limits": "Requires high professional training and trust; replicating outside Dutch insurance reimbursement rules has proven slower." },
+    { "slug": "eldercare-time-banking", "family": "care-centered", "title": "Eldercare time-banking", "mechanism": "Volunteers earn hour-credits assisting older neighbors and bank them for old age or transfer them to aging parents living in another city.", "originators": "Fureai Kippu (Japan, since the 1990s).", "maturity": "Proven locally; scaled back after 2000", "limits": "Shrank sharply after Japan launched mandatory national Long-Term Care Insurance in 2000; informal credits struggle with complex medical care." },
+    { "slug": "public-job-guarantee", "family": "care-centered", "title": "Public job guarantee", "mechanism": "A currency-issuing national government funds locally run public-service and care jobs at a fixed wage floor for anyone seeking work, expanding in recessions and shrinking as private hiring rebounds.", "originators": "Pavlina Tcherneva, L. Randall Wray, Bill Mitchell; partial parallels in India's MGNREGA.", "maturity": "Pilot-tested; national macro model debated", "limits": "Thomas Palley and Malcolm Sawyer warn that managing millions of productive local jobs without administrative waste or inflation pressure is untested at national scale." },
+
+    { "slug": "steady-state-economics", "family": "ecological-limits", "title": "Steady-state economics", "mechanism": "Stabilizes population and total raw material and energy use within regenerative rates while allowing ongoing gains in health, design, and culture.", "originators": "Herman Daly (Steady-State Economics, 1977).", "maturity": "Foundational ecological economics model", "limits": "Modern debt, pensions, and healthcare systems assume expanding tax revenues and must be redesigned to stay solvent under flat output." },
+    { "slug": "doughnut-economics", "family": "ecological-limits", "title": "Doughnut economics", "mechanism": "Evaluates city and national policies against two rings: twelve social foundations below and nine planetary ecological ceilings above.", "originators": "Kate Raworth (2017); municipal plans in Amsterdam, Barcelona, and Brussels.", "maturity": "Active municipal planning framework", "limits": "Acts largely as an advisory scorecard unless paired with binding local zoning, tax, or emissions caps." },
+    { "slug": "degrowth", "family": "ecological-limits", "title": "Degrowth and post-growth", "mechanism": "Calls for planned reductions in high-emission material output in wealthy nations alongside shorter workweeks, rail transit, and public services.", "originators": "Giorgos Kallis, Jason Hickel, Timothée Parrique, Kohei Saito.", "maturity": "Active research program; untested nationally", "limits": "Ivan Savin and Jeroen van den Bergh (2024) argue many studies lack national macroeconomic modeling and warn deliberate contraction risks sharp voter backlash." },
+    { "slug": "wellbeing-circular", "family": "ecological-limits", "title": "Wellbeing and circular budgets", "mechanism": "Aligns public budgets with multi-domain wellbeing indicators and redesigns supply chains for repair, reuse, and closed material loops.", "originators": "Bhutan GNH; WEGo nations (Scotland, Wales, Iceland, Finland, Canada); Ellen MacArthur Foundation.", "maturity": "Active policy tools; politically reversible", "limits": "New Zealand scrapped its Wellbeing Budget in 2024 amid deficits and inflation, and Bhutan faces high youth emigration over scarce jobs." },
+
+    { "slug": "indicative-planning", "family": "democratic-planning", "title": "Indicative and green planning", "mechanism": "A public planning agency convenes firms, unions, and banks around non-binding multi-year investment targets steered by public credit and procurement.", "originators": "Jean Monnet (France Commissariat général du Plan, 1947–1973); Cédric Durand, Elena Hofferberth, Max Krahé.", "maturity": "Proven in postwar reconstruction", "limits": "Lost effectiveness in 1980s France as global trade, floating currencies, and rapid consumer shifts outpaced five-year forecasts." },
+    { "slug": "participatory-budgeting", "family": "democratic-planning", "title": "Participatory budgeting", "mechanism": "Neighborhood assemblies debate local needs and vote directly on public capital spending across transit, clinics, water, and schools.", "originators": "Porto Alegre (Brazil, 1989); Kerala People's Plan Campaign (India, 1996).", "maturity": "Proven at municipal and state scale", "limits": "Usually covers a share of local capital budgets rather than complex industrial supply chains; attendance drops when meetings run long." },
+    { "slug": "parecon", "family": "democratic-planning", "title": "Participatory economics", "mechanism": "Worker and consumer councils negotiate annual production plans iteratively without markets or central command, balancing desirable and rote tasks and paying by effort.", "originators": "Michael Albert and Robin Hahnel (1991).", "maturity": "Detailed institutional blueprint; untested", "limits": "Requires extensive council voting and effort-rating meetings; critics apply Hayek's knowledge critique to annual non-market preference reporting." },
+    { "slug": "cybernetic-planning", "family": "democratic-planning", "title": "Cybernetic feedback planning", "mechanism": "Live factory output data flags supply bottlenecks automatically while leaving routine factory decisions to local managers.", "originators": "Stafford Beer (Brain of the Firm); Chile's Project Cybersyn (1971–1973).", "maturity": "Short-lived historical prototype", "limits": "Ended by Chile's 1973 coup before full-economy testing; still faces Mises and Hayek's problem of valuing new capital investments without prices." },
+    { "slug": "labor-time-planning", "family": "democratic-planning", "title": "Computerized labor planning", "mechanism": "Mathematical optimization software tracks direct and indirect labor hours in every product, clearing retail goods through canceled labor-hour tokens.", "originators": "Paul Cockshott and Allin Cottrell (Towards a New Socialism, 1993).", "maturity": "Theoretical computational model", "limits": "Cosma Shalizi (2012) calculated that solving global optimization over millions of changing goods exceeds computing limits and misses unspoken local knowledge." },
+    { "slug": "anarcho-syndicalism", "family": "democratic-planning", "title": "Anarcho-syndicalist collectives", "mechanism": "Trade-union federations take over factories, transit, and farms directly without state ministries, coordinating supply through industry syndicates.", "originators": "CNT and UGT collectives in Revolutionary Catalonia and Aragon (1936–1937); George Orwell.", "maturity": "Brief wartime historical experiment", "limits": "Struggled with wartime credit and inter-factory coordination before Republican centralization and Franco's military victory ended it." },
+    { "slug": "energy-accounting", "family": "democratic-planning", "title": "Energy accounting", "mechanism": "Replaces monetary prices with physical budgets measured in energy units or resource inventories; citizens receive non-transferable, expiring energy allotments run by technical councils.", "originators": "1930s North American Technocracy movement (Howard Scott, M. King Hubbert); Jacque Fresco (The Venus Project).", "maturity": "Speculative proposal; never implemented", "limits": "Treats all energy as interchangeable, ignores subjective human preferences, and explicitly sidelines democratic accountability in favor of technical experts." },
+
+    { "slug": "peer-production", "family": "open-collaboration", "title": "Commons-based peer production", "mechanism": "Contributors build digital goods with near-zero copying cost under share-alike licenses that keep derivatives open; commercial tech firms fund over 80% of Linux kernel work.", "originators": "Yochai Benkler; Wikipedia, Linux kernel, OpenStreetMap.", "maturity": "Proven at global scale", "limits": "Unpaid maintainers burn out (Heartbleed 2014, XZ Utils 2024), and commercial open-source firms increasingly switch to restricted licenses." },
+    { "slug": "open-standards", "family": "open-collaboration", "title": "Open standards governance", "mechanism": "Unowned engineering working groups maintain shared technical protocols through open review and rough consensus so competing products interoperate.", "originators": "Internet Engineering Task Force (IETF, TCP/IP); World Wide Web Consortium (W3C).", "maturity": "Proven backbone of global internet", "limits": "Well-funded corporate engineers can dominate working groups, and slow consensus struggles against proprietary platform defaults." },
+    { "slug": "design-global-local", "family": "open-collaboration", "title": "Design global, make local", "mechanism": "Open hardware blueprints for farm implements or small machines circulate freely online and are fabricated on demand in regional workshops.", "originators": "Michel Bauwens and Vasilis Kostakis; Farm Hack, Open Source Ecology, Fab Labs.", "maturity": "Active niche networks", "limits": "Cannot easily match the precision, safety certification, or economies of scale of specialized semiconductor or medical factories." },
+    { "slug": "data-cooperatives", "family": "open-collaboration", "title": "Data cooperatives", "mechanism": "Patients, citizens, or gig workers pool personal or operational records inside a democratic trust that governs access and bargains collectively with researchers or AI firms.", "originators": "MIDATA (Switzerland), Salus Coop (Spain), Driver's Seat (US), Swash.", "maturity": "Emerging real-world pilots", "limits": "Small member pools hold limited bargaining power against dominant tech platforms that collect data through free consumer apps." },
+
+    { "slug": "mutual-credit", "family": "community-finance", "title": "Mutual credit clearing", "mechanism": "Businesses extend credit directly to one another inside a closed clearing circle without borrowing national currency from commercial banks; balances net out as goods trade.", "originators": "Swiss WIR Bank (1934; 70,000+ firms); Sardex (Sardinia); James Stodder.", "maturity": "Proven over 90 years", "limits": "Operates as a supplementary business-to-business network beside national currency rather than replacing it for international trade." },
+    { "slug": "demurrage-money", "family": "community-finance", "title": "Expiring circulation money", "mechanism": "Currency loses a small fraction of face value each month if held idle, discouraging hoarding and pushing cash back into local shops during slumps.", "originators": "Silvio Gesell (1916); Wörgl, Austria (1932–1933); Santa Coloma Grama.", "maturity": "Proven in local slumps; restricted", "limits": "Central banks guard monetary monopolies closely (Austria banned Wörgl in 1933), and savers dislike holding money that shrinks." },
+    { "slug": "local-social-currencies", "family": "community-finance", "title": "Local social currencies", "mechanism": "Neighborhood development banks issue local bills or digital credits accepted only at nearby merchants alongside community-overseen micro-credit.", "originators": "Banco Palmas (Fortaleza, Brazil, 1998); Paul Singer. (Closure case: Bristol Pound, 2012–2021.)", "maturity": "Mixed; durable in underbanked areas", "limits": "In wealthy cities with contactless cards, separate local currencies struggle with convenience and administrative costs (Bristol Pound closed in 2021)." },
+    { "slug": "rotating-ethical-finance", "family": "community-finance", "title": "Rotating clubs and waqf", "mechanism": "Neighbors pool fixed monthly sums into interest-free rotating pots (Stokvels, Chamas, Susus), while Islamic finance pairs profit-and-loss partnerships (Mudarabah) with perpetual endowments (Waqf).", "originators": "Southern and West Africa; Middle East, Malaysia, and Indonesia financial institutions.", "maturity": "Proven at mass scale over centuries", "limits": "Rotating pots rely on tight peer trust and carry default risk if early recipients disappear; risk-sharing contracts require costly auditing." },
+    { "slug": "reciprocal-redistribution", "family": "community-finance", "title": "Reciprocal non-market states", "mechanism": "Coordinates subsistence and public works without commercial money through kinship mutual aid, state-enforced rotational labor, and famine granaries.", "originators": "Inca Empire (Ayllu, Ayni, mandatory imperial Mit'a labor, Quollqas granaries, Quipu ledgers); Karl Polanyi.", "maturity": "Proven in pre-industrial states", "limits": "Large redistributive empires relied on coercive state labor drafts (Mit'a) and lacked mechanisms for rapid technological experimentation." },
+
+    { "slug": "universal-ai-dividends", "family": "automated-dividends", "title": "Universal AI capital dividends", "mechanism": "Public equity trusts hold stakes in automated corporations or collect fees on AI computing power to fund an unconditional resident dividend.", "originators": "Anton Korinek, Yanis Varoufakis; sovereign wealth fund extensions.", "maturity": "Active economic policy debate", "limits": "Daron Acemoglu and Simon Johnson warn that once automated firms control production, ordinary citizens lose labor bargaining power to force redistribution." },
+    { "slug": "quadratic-matching", "family": "automated-dividends", "title": "Quadratic and moneyless matching", "mechanism": "Mathematical allocation rules weight broad small-donor backing over wealthy individuals or arrange multi-party swaps without cash.", "originators": "Glen Weyl and Audrey Tang (Plurality); Alvin Roth (paired kidney exchanges); Gitcoin; vTaiwan.", "maturity": "Active in specialized domains", "limits": "Quadratic pools require strong identity verification to block wealthy donors splitting money across fake accounts (Sybil attacks)." },
+    { "slug": "post-scarcity-models", "family": "automated-dividends", "title": "Post-scarcity speculative models", "mechanism": "Literary and conceptual thought experiments modeling clean-energy AI abundance, syndicalist scarcity, or central-bank currency backed by verified carbon removal.", "originators": "Iain M. Banks (The Culture); Ursula K. Le Guin (The Dispossessed); Kim Stanley Robinson (Carbon Coin).", "maturity": "Literary and conceptual models", "limits": "Assumes breakthrough clean energy, political transitions, or AI alignment not yet achieved in the physical world." }
+  ],
+  "cases": [
+    { "slug": "soviet-gosplan", "status": "failed", "statusNote": "Failed — shortages and collapse", "title": "Soviet central planning", "where": "Soviet Union", "region": "Europe", "years": "1928–1991", "topic": "Work", "families": ["democratic-planning"], "summary": "Moscow's State Planning Committee (Gosplan) mobilized heavy steel and wartime output early on, but physical quotas distorted quality, guaranteed bailouts (soft budget constraints) bred factory hoarding and retail queues, informal favors (blat) filled gaps, and cotton quotas drained the Aral Sea.", "sourceName": "Education About Asia — Aral Sea & Gosplan", "sourceUrl": "https://www.educationaboutasia.org/article/id/1685/" },
+    { "slug": "tanzania-ujamaa", "status": "failed", "statusNote": "Failed — forced resettlement", "title": "Tanzania Ujamaa villages", "where": "Tanzania", "region": "Africa", "years": "1967–1985", "topic": "Food", "families": ["democratic-planning"], "summary": "President Julius Nyerere's voluntary communal-village plan turned coercive in 1973: roughly 5 to 9 million people were forcibly moved during Operation Vijiji (reaching 11–14 million total in registered villages by 1979). Ignoring local soils and farming calendars cut crop output until the policy ended in the mid-1980s.", "sourceName": "Konrad-Adenauer-Stiftung — Ujamaa study", "sourceUrl": "https://www.kas.de/documents/273738/22467629/Ujamaa.pdf" },
+    { "slug": "ampled-coop", "status": "failed", "statusNote": "Failed — closed in 2024", "title": "Ampled music platform co-op", "where": "United States", "region": "North America", "years": "2018–2024", "topic": "Tech", "families": ["worker-owned"], "summary": "An artist- and worker-owned cooperative alternative to Patreon that closed in 2024. Co-founder Austin Robey's post-mortem cited too little starting capital against venture-backed rivals, heavy costs from building custom software from scratch, and governance friction.", "sourceName": "Platform Cooperativism Consortium — Ampled post-mortem", "sourceUrl": "https://platform.coop/blog/post-mortem-for-ampled/" },
+    { "slug": "yugoslav-market-socialism", "status": "failed", "statusNote": "Failed — inflation and breakup", "title": "Yugoslav market socialism", "where": "Former Yugoslavia", "region": "Europe", "years": "1950–1990", "topic": "Work", "families": ["worker-owned"], "summary": "Socially owned enterprises run by elected workers' councils delivered strong early growth and 1.5%–3% unemployment in Slovenia, yet federal unemployment reached 15%–20% (over 30% in Kosovo) while politically backed wage hikes drove chronic inflation ahead of the 1991 breakup.", "sourceName": "Milica Uvalić — Market Socialism in Yugoslavia", "sourceUrl": "https://www.scribd.com/document/690677700/UvalicMarketsocialisminYugoslaviaMay2018" },
+
+    { "slug": "bristol-pound", "status": "ended", "statusNote": "Ended — low usage (2021)", "title": "Bristol Pound local currency", "where": "Bristol, UK", "region": "Europe", "years": "2012–2021", "topic": "Money", "families": ["community-finance"], "summary": "The UK's largest city-wide local currency ran in paper and digital form and was accepted for local taxes. Paper notes were withdrawn in September 2021 after contactless cards and mobile apps cut shopper demand below printing and administration costs.", "sourceName": "International Journal of Community Currency Research", "sourceUrl": "https://www.ijccr.net/article/view/8851/9078" },
+    { "slug": "nz-wellbeing-budget", "status": "ended", "statusNote": "Ended — repealed in 2024", "title": "New Zealand Wellbeing Budget", "where": "New Zealand", "region": "Oceania", "years": "2019–2024", "topic": "Nature", "families": ["ecological-limits"], "summary": "Launched in 2019 to weigh national spending against multi-domain social and ecological outcomes alongside GDP. Following post-pandemic deficits and inflation, Finance Minister Nicola Willis's coalition ended the framework in 2024 to focus on GDP growth and fiscal restraint.", "sourceName": "NZ Treasury / Beehive Budget Archive", "sourceUrl": "https://www.beehive.govt.nz/speech/minister-finance-wellbeing-budget-2022-speech" },
+    { "slug": "sweden-meidner-plan", "status": "ended", "statusNote": "Ended — repealed in 1991", "title": "Sweden's wage-earner funds", "where": "Sweden", "region": "Europe", "years": "1975–1991", "topic": "Work", "families": ["land-wealth"], "summary": "Union economist Rudolf Meidner proposed channeling corporate profits into collective worker investment funds. Sustained employer opposition narrowed the 1983 law, and Carl Bildt's center-right coalition repealed the funds in 1991.", "sourceName": "World Economic Forum — Meidner Plan review", "sourceUrl": "https://initiatives.weforum.org/forum-spaces/policy-navigator/publications/what-will-it-take-to-revive-economic-democracy-50-years-after-the-meidner-plan%3F/fa7a3efd946c2cbe76598d42ccec607548b49616" },
+    { "slug": "worgl-scrip", "status": "ended", "statusNote": "Ended — central bank ban", "title": "Wörgl expiring local scrip", "where": "Wörgl, Austria", "region": "Europe", "years": "1932–1933", "topic": "Money", "families": ["community-finance"], "summary": "During the Great Depression, the town issued municipal notes losing 1% of face value monthly unless stamped. Rapid local spending funded public works and lowered local unemployment until Austria's central bank outlawed the notes in 1933.", "sourceName": "Economic history archive — Wörgl experiment", "sourceUrl": "https://en.wikipedia.org/wiki/W%C3%B6rgl#The_W%C3%B6rgl_Experiment" },
+    { "slug": "project-cybersyn", "status": "ended", "statusNote": "Ended — 1973 military coup", "title": "Chile's Project Cybersyn", "where": "Chile", "region": "Latin America", "years": "1971–1973", "topic": "Tech", "families": ["democratic-planning"], "summary": "Cybernetician Stafford Beer linked more than 150 nationalized factories by telex to a central mainframe to spot supply bottlenecks in real time rather than waiting for annual quotas; ended by the September 1973 military coup.", "sourceName": "MIT Press Reader — Project Cybersyn", "sourceUrl": "https://thereader.mitpress.mit.edu/project-cybersyn-chiles-radical-experiment-in-cybernetic-socialism/" },
+    { "slug": "catalonia-collectives", "status": "ended", "statusNote": "Ended — wartime defeat", "title": "Catalonia 1936 collectives", "where": "Catalonia & Aragon, Spain", "region": "Europe", "years": "1936–1937", "topic": "Work", "families": ["democratic-planning"], "summary": "During the Spanish Civil War, CNT and UGT trade unions collectivized factories, transit, and rural estates across Spain's main industrial region before Republican centralization and Francisco Franco's military victory ended them.", "sourceName": "Cambridge Core — Making Antifascist War", "sourceUrl": "https://www.cambridge.org/core/books/making-antifascist-war/loyalists/3A881471B2F24F9C90A7D6C02A811ED7" },
+    { "slug": "inca-redistributive-state", "status": "ended", "statusNote": "Ended — Spanish conquest", "title": "Inca redistributive economy", "where": "Andes, South America", "region": "Latin America", "years": "1438–1533", "topic": "Food", "families": ["community-finance"], "summary": "Coordinated roughly 10 million people without commercial money using Ayllu collective land, Ayni mutual aid, mandatory imperial Mit'a labor drafts, Quollqa famine-prevention granaries, and Quipu knotted-string accounts until Spanish conquest.", "sourceName": "Inca economic records overview", "sourceUrl": "https://en.wikipedia.org/wiki/Inca_Empire#Economy" },
+
+    { "slug": "stockholm-housing-queue", "status": "mixed", "statusNote": "Mixed — 9-to-21-year waits", "title": "Stockholm rental housing queue", "where": "Stockholm, Sweden", "region": "Europe", "years": "1947–present", "topic": "Housing", "families": ["basic-services"], "summary": "Bostadsförmedlingen administers roughly 190,000 regulated rental apartments across 24 municipalities at below-market rents, yet average wait times reached 9 years in 2025—and 21 years for inner-city Stockholm—favoring longtime residents over newcomers.", "sourceName": "Bostadsförmedlingen Stockholm (official)", "sourceUrl": "https://bostad.stockholm.se/language/english/" },
+    { "slug": "fagor-mondragon", "status": "mixed", "statusNote": "Mixed — two-tier workforce", "title": "Mondragon Fagor bankruptcy", "where": "Basque Country, Poland, China", "region": "Europe", "years": "2013", "topic": "Work", "families": ["worker-owned"], "summary": "When Mondragon's founding appliance co-op went bankrupt in 2013, sister co-ops relocated or retired most of ~1,800 Basque members. Anthropologist Sharryn Kasmir and economist Anjel Errasti note overseas subsidiary staff held neither member votes nor relocation guarantees.", "sourceName": "Mondragon 2013 Annual Report", "sourceUrl": "https://www.mondragon-corporation.com/wp-content/themes/mondragon/docs/eng/annual-report-2013.pdf" },
+    { "slug": "israeli-kibbutzim", "status": "mixed", "statusNote": "Mixed — 84% shifted pay", "title": "Israeli kibbutz split", "where": "Israel", "region": "Middle East", "years": "1910–present", "topic": "Work", "families": ["community-finance"], "summary": "After a mid-1980s debt crisis left ~60% insolvent, Stanford economist Ran Abramitzky documented how ~84% of roughly 273 kibbutzim adopted differential market wages while ~45 communities with profitable plants and tight social ties remained strictly communal.", "sourceName": "Ran Abramitzky (Stanford / JEEA 2025)", "sourceUrl": "https://ranabr.people.stanford.edu/sites/g/files/sbiybj26066/files/media/file/ablp_jeea.pdf" },
+    { "slug": "oss-burnout-relicensing", "status": "mixed", "statusNote": "Mixed — burnout and lock-in", "title": "XZ Utils and license closures", "where": "Worldwide", "region": "Worldwide", "years": "2014–2024", "topic": "Tech", "families": ["open-collaboration"], "summary": "Heartbleed (2014) and the XZ Utils backdoor (2024) exposed core internet software resting on underfunded or exhausted maintainers, while Elasticsearch, Terraform, and Redis switched away from open-source licenses after cloud providers captured hosting revenue.", "sourceName": "Cybersecurity Dive — Post-XZ maintainer report", "sourceUrl": "https://www.cybersecuritydive.com/news/open-source-maintainers-unpaid-xz-utils/727216/" },
+    { "slug": "china-tves", "status": "mixed", "statusNote": "Mixed — ambiguous ownership", "title": "China township enterprises", "where": "Rural China", "region": "East Asia", "years": "1978–1995", "topic": "Work", "families": ["democratic-planning", "land-wealth"], "summary": "Township and village enterprises employed 128.6 million workers and produced 27% of China's industrial output by 1995 outside central ministries—aided by strict hukou migration rules, and debated over how many were truly collective versus disguised private firms.", "sourceName": "UNU-WIDER — China TVE working paper", "sourceUrl": "https://www.wider.unu.edu/sites/default/files/wp150.pdf" },
+    { "slug": "france-indicative-plan", "status": "mixed", "statusNote": "Mixed — faded in 1980s", "title": "France indicative planning", "where": "France", "region": "Europe", "years": "1947–1973", "topic": "Money", "families": ["democratic-planning"], "summary": "Jean Monnet's Commissariat général du Plan coordinated public credit and multi-year industrial targets during three decades of ~5% annual growth, before oil shocks and open European markets eroded state-guided planning in the 1980s.", "sourceName": "Université Paris 1 — Indicative planning", "sourceUrl": "https://cours.univ-paris1.fr/mod/resource/view.php?id=1686104&redirect=1" },
+    { "slug": "rojava-communes", "status": "mixed", "statusNote": "Mixed — wartime pressure", "title": "Rojava communes and Jinwar", "where": "North & East Syria", "region": "Middle East", "years": "2012–present", "topic": "Food", "families": ["community-finance"], "summary": "Neighborhood councils and women-led farm cooperatives such as the village of Jinwar sustain local food and livelihoods under ongoing war, trade embargoes, and regional military threat.", "sourceName": "Commons Network — Rojava social economy", "sourceUrl": "https://www.commonsnetwork.org/en/2020/11/18/a-syrian-democratic-social-economy-in-the-making/" },
+    { "slug": "bhutan-gnh", "status": "mixed", "statusNote": "Mixed — high youth outflow", "title": "Bhutan Gross National Happiness", "where": "Bhutan", "region": "South & SE Asia", "years": "1972–present", "topic": "Nature", "families": ["ecological-limits"], "summary": "Evaluates national policy against a nine-domain wellbeing index and protects forest cover constitutionally, yet faces steep youth unemployment and emigration to Australia and abroad.", "sourceName": "Wellbeing Economy Alliance — Case studies", "sourceUrl": "https://weall.org/systems-change-case-studies" },
+    { "slug": "fureai-kippu", "status": "mixed", "statusNote": "Mixed — shrank after 2000", "title": "Japan eldercare time credits", "where": "Japan", "region": "East Asia", "years": "1990s–present", "topic": "Care", "families": ["care-centered"], "summary": "Volunteers earn hour-credits assisting older neighbors and can bank or transfer them to aging parents elsewhere; Mayumi Hayashi's 2012 study found seniors liked the relational care, though usage shrank after Japan's 2000 public Long-Term Care Insurance launched.", "sourceName": "Monneta — Fureai Kippu analysis", "sourceUrl": "https://monneta.org/en/fureai-kippu-caring-currencies-in-japan/" },
+
+    { "slug": "vienna-public-housing", "status": "active", "statusNote": "Active — newcomer waitlists", "title": "Vienna public apartments", "where": "Vienna, Austria", "region": "Europe", "years": "1923–present", "topic": "Housing", "families": ["basic-services"], "summary": "Roughly 220,000 municipal and 200,000 subsidized nonprofit dwellings keep rents far below peer capitals. Housing researcher Justin Kadi notes two-year residency and EU/long-term status rules leave ~25,000 queued and push newcomers toward pricier private rentals.", "sourceName": "IRPP Policy Options — Vienna housing", "sourceUrl": "https://policyoptions.irpp.org/2024/03/vienna-housing-lessons/" },
+    { "slug": "champlain-housing-trust", "status": "active", "statusNote": "Active — municipal scale", "title": "Champlain Housing Trust", "where": "Burlington, Vermont, USA", "region": "North America", "years": "1984–present", "topic": "Housing", "families": ["basic-services"], "summary": "Started with $200,000 from the city of Burlington. A community nonprofit holds the land beneath thousands of homes so resale formulas preserve affordability across owners.", "sourceName": "Lincoln Institute of Land Policy", "sourceUrl": "https://www.lincolninst.edu/publications/articles/2023-10-burlington-housing-affordability-old-north-end/" },
+    { "slug": "tool-libraries", "status": "active", "statusNote": "Active — neighborhood hubs", "title": "Public tool and gear libraries", "where": "Berkeley, Toronto, Edinburgh", "region": "Worldwide", "years": "1970s–present", "topic": "Goods", "families": ["basic-services"], "summary": "Member-funded tool libraries lend drills, saws, ladders, and kitchen gear on small annual dues so one tool serves dozens of households instead of sitting idle in garages.", "sourceName": "LocalTools directory", "sourceUrl": "https://localtools.org/find/" },
+    { "slug": "zeiss-bosch-foundations", "status": "active", "statusNote": "Active — global scale", "title": "Zeiss, Bosch, and Novo Nordisk", "where": "Germany & Denmark", "region": "Europe", "years": "1889–present", "topic": "Work", "families": ["mission-firms"], "summary": "Major industrial and pharmaceutical companies owned by foundations (Carl Zeiss since 1889, Robert Bosch GmbH, Novo Nordisk) so shares cannot be bought out for private windfalls and dividends fund research and charities.", "sourceName": "Purpose Foundation — Steward-ownership", "sourceUrl": "https://purpose-economy.org/en/steward-ownership/" },
+    { "slug": "patagonia-purpose-trust", "status": "active", "statusNote": "Active — corporate scale", "title": "Patagonia purpose trust", "where": "California, USA", "region": "North America", "years": "2022–present", "topic": "Work", "families": ["mission-firms"], "summary": "In 2022, Patagonia placed all voting shares into a purpose trust locked to its mission and transferred non-voting economic shares to a nonprofit channeling profits into climate work.", "sourceName": "Purpose Foundation — Patagonia overview", "sourceUrl": "https://purpose-economy.org/en/steward-ownership/" },
+    { "slug": "singapore-public-land", "status": "active", "statusNote": "Active — lease decay ahead", "title": "Singapore public land leases", "where": "Singapore", "region": "South & SE Asia", "years": "1960s–present", "topic": "Housing", "families": ["land-wealth"], "summary": "The state owns most land on 99-year leases, houses ~80% of residents in public HDB flats, and places land proceeds into constitutional Past Reserves whose investment returns provide roughly 18%–20% of annual budgets—while facing future 99-year lease decay.", "sourceName": "Prosper Australia — Singapore land capture", "sourceUrl": "https://www.prosper.org.au/2024/09/value-capture-singapore-henry-george-address/" },
+    { "slug": "alaska-permanent-fund", "status": "active", "statusNote": "Active — state scale", "title": "Alaska Permanent Fund", "where": "Alaska, USA", "region": "North America", "years": "1976–present", "topic": "Money", "families": ["land-wealth", "automated-dividends"], "summary": "Alaska's constitution channels at least 25% of state mineral royalties into a permanent investment trust that pays every eligible resident an annual cash dividend.", "sourceName": "People's Policy Project — Social Wealth Fund", "sourceUrl": "https://www.peoplespolicyproject.org/projects/social-wealth-fund/" },
+    { "slug": "mondragon-federation", "status": "active", "statusNote": "Active — regional flagship", "title": "Mondragon cooperative network", "where": "Basque Country, Spain", "region": "Europe", "years": "1956–present", "topic": "Work", "families": ["worker-owned"], "summary": "More than 80 worker-owned enterprises in robotics, manufacturing, retail, and banking reported €11.3 billion in revenue and roughly 80,000 workers in 2025, capping Basque executive pay at roughly six to nine times the lowest wage.", "sourceName": "Mondragon 2025 Corporate Profile", "sourceUrl": "https://www.mondragon-corporation.com/people/site/assets/files/110675/mondragon-descargable-2025-eng.pdf" },
+    { "slug": "emilia-romagna-coops", "status": "active", "statusNote": "Active — regional scale", "title": "Emilia-Romagna cooperatives", "where": "Northern Italy", "region": "Europe", "years": "1945–present", "topic": "Work", "families": ["worker-owned"], "summary": "Roughly 8,000 cooperatives generate about a third of regional output. Italy's 1985 Marcora Law also lets laid-off workers pool unemployment benefits to buy and run closing factories.", "sourceName": "EURICSE — Italian cooperative data", "sourceUrl": "https://www.euricse.eu/wp-content/uploads/2016/06/jeodhansmannallfirmsarecooperatives.pdf" },
+    { "slug": "hansalim-korea", "status": "active", "statusNote": "Active — 1M households", "title": "Hansalim food cooperative", "where": "South Korea", "region": "East Asia", "years": "1986–present", "topic": "Food", "families": ["worker-owned"], "summary": "Around one million member households buy directly from 2,300 small organic farm families across 240 stores. Farmers keep 73% of retail revenue with no outside shareholders.", "sourceName": "Socioeco — Hansalim cooperative profile", "sourceUrl": "https://www.socioeco.org/bdf_fiche-document-1663_en.html" },
+    { "slug": "seikatsu-club-japan", "status": "active", "statusNote": "Active — 300k households", "title": "Seikatsu Club Japan", "where": "Japan", "region": "East Asia", "years": "1965–present", "topic": "Food", "families": ["worker-owned"], "summary": "More than 300,000 households co-design and pre-order food directly from partner farms, reuse over 77% of glass bottles, and have launched over 700 local worker collectives.", "sourceName": "Socioeco — Seikatsu Club study", "sourceUrl": "https://www.socioeco.org/bdf_fiche-document-1663_en.html" },
+    { "slug": "drivers-coop-nyc", "status": "active", "statusNote": "Active — local scale", "title": "Drivers Cooperative NYC", "where": "New York & Colorado, USA", "region": "North America", "years": "2021–present", "topic": "Tech", "families": ["worker-owned"], "summary": "Driver-owned ride-hailing cooperative operating in New York City and Colorado, keeping driver take-home shares higher than investor-owned apps while focusing on regulated municipal and paratransit contracts.", "sourceName": "Platform Cooperativism Consortium — 2024 review", "sourceUrl": "https://platform.coop/blog/what-2024-built-together/" },
+    { "slug": "stocksy-coopcycle", "status": "active", "statusNote": "Active — niche scale", "title": "Stocksy and CoopCycle", "where": "Canada & Europe", "region": "Worldwide", "years": "2012–present", "topic": "Tech", "families": ["worker-owned"], "summary": "Stocksy United (photographer-owned stock agency in Canada) and CoopCycle (federated European bike-delivery couriers sharing one open-source software stack) operate profitably without venture equity.", "sourceName": "Platform Cooperativism Consortium", "sourceUrl": "https://platform.coop/blog/what-2024-built-together/" },
+    { "slug": "kerala-local-planning", "status": "active", "statusNote": "Active — state scale", "title": "Kerala cooperatives & budgets", "where": "Kerala, India", "region": "South & SE Asia", "years": "1925 / 1996–present", "topic": "Work", "families": ["worker-owned", "democratic-planning"], "summary": "Neighborhood assemblies allocate 35%–40% of municipal development funds, Kudumbashree links 223,000+ women's neighborhood groups, and the Uralungal worker cooperative builds state highways.", "sourceName": "Kerala People's Plan & cooperatives dossier", "sourceUrl": "https://thetricontinental.org/study-kerala-cooperatives/" },
+    { "slug": "preston-model", "status": "active", "statusNote": "Active — city procurement", "title": "Preston local procurement", "where": "Preston, UK", "region": "Europe", "years": "2013–present", "topic": "Money", "families": ["worker-owned"], "summary": "Preston's city council, hospital trust, and university shifted hundreds of millions in supply contracts from distant multinationals toward local firms and worker cooperatives.", "sourceName": "CLES — Community Wealth Building in Preston", "sourceUrl": "https://cles.org.uk/community-wealth-building-in-preston/" },
+    { "slug": "torbel-commons", "status": "active", "statusNote": "Active — 540+ years", "title": "Törbel alpine pastures", "where": "Valais, Switzerland", "region": "Europe", "years": "1483–present", "topic": "Nature", "families": ["shared-commons"], "summary": "A mountain village of roughly 480 residents has managed shared grazing meadows and irrigation channels since 1483 through annual village votes, winter-fodder grazing caps, and shared upkeep.", "sourceName": "House of Switzerland — Törbel commons", "sourceUrl": "https://houseofswitzerland.org/swiss-stories-archives/swiss-village-changed-ecology-twice" },
+    { "slug": "valencia-water-court", "status": "active", "statusNote": "Active — 1,000+ years", "title": "Valencia Water Tribunal", "where": "Valencia, Spain", "region": "Europe", "years": "c. 960–present", "topic": "Nature", "families": ["shared-commons"], "summary": "Eight farmers elected from canal districts meet every Thursday at noon outside Valencia Cathedral to settle irrigation disputes orally without lawyers or state courts; recognized by UNESCO in 2009.", "sourceName": "Tribunal de las Aguas (official)", "sourceUrl": "https://tribunaldelasaguas.org/en/" },
+    { "slug": "bali-subak", "status": "active", "statusNote": "Active — UNESCO heritage", "title": "Bali water temple network", "where": "Bali, Indonesia", "region": "South & SE Asia", "years": "9th century–present", "topic": "Nature", "families": ["shared-commons"], "summary": "Rice farmers synchronize irrigation and fallow schedules across entire valleys through local water temples (Subak), balancing upstream water sharing with natural pest control.", "sourceName": "UNESCO — Cultural Landscape of Bali", "sourceUrl": "https://whc.unesco.org/en/list/1194/" },
+    { "slug": "japan-iriai-forests", "status": "active", "statusNote": "Active — 400+ years", "title": "Japan village common forests", "where": "Rural Japan", "region": "East Asia", "years": "1600s–present", "topic": "Nature", "families": ["shared-commons"], "summary": "Villages have planted, cleared, and harvested shared mountain forests (Iriai) since the Edo period. Decades after a 1966 law permitted privatization, more than 60% of forest area remained communal.", "sourceName": "Indiana University Digital Library of the Commons", "sourceUrl": "https://dlc.dlib.indiana.edu/dlc/bitstreams/aee3047b-8c7f-4d88-8d65-cae87b879e8e/download" },
+    { "slug": "haida-stewardship", "status": "active", "statusNote": "Active — regional pact", "title": "Haida Nation co-management", "where": "Haida Gwaii, BC, Canada", "region": "North America", "years": "Historic–present", "topic": "Nature", "families": ["shared-commons"], "summary": "The Haida Nation and British Columbia jointly manage more than 25,000 hectares of cedar forests and salmon watersheds, combining Indigenous Guardians with ecological monitoring.", "sourceName": "Coast Funds — Haida stewardship", "sourceUrl": "https://coastfunds.ca/first-nations/haida/" },
+    { "slug": "bogota-care-blocks", "status": "active", "statusNote": "Active — 200k+ residents", "title": "Bogotá Care Blocks", "where": "Bogotá, Colombia", "region": "Latin America", "years": "2020–present", "topic": "Care", "families": ["care-centered", "basic-services"], "summary": "Modeled on Uruguay's national care law, Bogotá opened walkable neighborhood hubs offering more than 15 free services—childcare, elder support, laundry, and adult classes—for unpaid family caregivers.", "sourceName": "OECD OPSI — Bogotá Care Blocks", "sourceUrl": "https://oecd-opsi.org/innovations/bogota-care-blocks/" },
+    { "slug": "buurtzorg-nursing", "status": "active", "statusNote": "Active — 14,000 nurses", "title": "Buurtzorg neighborhood care", "where": "The Netherlands", "region": "Europe", "years": "2006–present", "topic": "Care", "families": ["care-centered"], "summary": "Roughly 14,000 home-care nurses operate in autonomous neighborhood teams of ten to twelve with almost no middle management, combining medical nursing and personal care inside one team.", "sourceName": "Buurtzorg — Organizational overview", "sourceUrl": "https://www.buurtzorg.com/our-story" },
+    { "slug": "amsterdam-doughnut", "status": "active", "statusNote": "Active — advisory tool", "title": "Amsterdam city Doughnut", "where": "Amsterdam & Barcelona", "region": "Europe", "years": "2020–present", "topic": "Nature", "families": ["ecological-limits"], "summary": "City governments use Kate Raworth's two-ring social and ecological framework to evaluate circular construction rules, public procurement, and climate budgets.", "sourceName": "Doughnut Economics Action Lab — City cases", "sourceUrl": "https://doughnuteconomics.org/tools/local-governments-case-studies" },
+    { "slug": "walmart-logistics", "status": "active", "statusNote": "Active — inside price system", "title": "Walmart internal logistics", "where": "Worldwide", "region": "Worldwide", "years": "1970s–present", "topic": "Tech", "families": ["democratic-planning"], "summary": "Walmart and Amazon route millions of items between warehouses and stores using central software instead of internal auctions—yet rely on external market prices for supplier contracts, wages, and checkout sales.", "sourceName": "Quarterly Journal of Austrian Economics — Walmart critique", "sourceUrl": "https://www.researchgate.net/publication/341567781_Planned_Economy_and_Economic_Planning_What_The_People's_Republic_of_Walmart_Got_Wrong_about_the_Nature_of_Economic_Planning" },
+    { "slug": "wikipedia-linux", "status": "active", "statusNote": "Active — corporate-funded code", "title": "Wikipedia and Linux", "where": "Worldwide", "region": "Worldwide", "years": "1991 / 2001–present", "topic": "Tech", "families": ["open-collaboration"], "summary": "Openly governed knowledge and operating-system software kept free to read and copy under share-alike licenses—with over 80% of Linux kernel development funded by salaried engineers at commercial tech firms.", "sourceName": "Yochai Benkler — Commons-based peer production", "sourceUrl": "https://en.wikipedia.org/wiki/Commons-based_peer_production" },
+    { "slug": "ietf-standards", "status": "active", "statusNote": "Active — global web core", "title": "IETF internet standards", "where": "Worldwide", "region": "Worldwide", "years": "1986–present", "topic": "Tech", "families": ["open-collaboration"], "summary": "Core internet communication rules (TCP/IP) are unowned and maintained by open engineering working groups operating through rough consensus and working code.", "sourceName": "Internet Engineering Task Force (official)", "sourceUrl": "https://www.ietf.org/about/" },
+    { "slug": "midata-data-coops", "status": "active", "statusNote": "Active — early pilots", "title": "MIDATA and Driver's Seat", "where": "Switzerland, Spain, USA", "region": "Worldwide", "years": "2015–present", "topic": "Tech", "families": ["open-collaboration"], "summary": "Member-governed data cooperatives letting patients control medical research access (MIDATA, Salus Coop) and rideshare drivers pool trip records to audit pay (Driver's Seat).", "sourceName": "MIDATA Cooperative (official)", "sourceUrl": "https://www.midata.coop/en/home/" },
+    { "slug": "swiss-wir-bank", "status": "active", "statusNote": "Active — 90+ years", "title": "Swiss WIR Bank mutual credit", "where": "Switzerland", "region": "Europe", "years": "1934–present", "topic": "Money", "families": ["community-finance"], "summary": "Founded during the Great Depression, WIR connects more than 70,000 small and medium Swiss firms through a mutual-credit clearing network that expands during recessions when national bank lending tightens.", "sourceName": "James Stodder — WIR Bank countercyclical study", "sourceUrl": "https://en.wikipedia.org/wiki/WIR_Bank" },
+    { "slug": "banco-palmas", "status": "active", "statusNote": "Active — 100+ bank copies", "title": "Banco Palmas local currency", "where": "Fortaleza, Brazil", "region": "Latin America", "years": "1998–present", "topic": "Money", "families": ["community-finance"], "summary": "Residents of a low-income district built a community bank and local currency (Palmas) accepted only at neighborhood merchants; the model inspired more than 100 community banks across Brazil.", "sourceName": "Participedia — Banco Palmas case", "sourceUrl": "https://participedia.net/case/6662" },
+    { "slug": "african-stokvels", "status": "active", "statusNote": "Active — millions of members", "title": "African rotating savings clubs", "where": "South Africa, Kenya, West Africa", "region": "Africa", "years": "Historic–present", "topic": "Money", "families": ["community-finance"], "summary": "Millions join Stokvels, Chamas, and Susus—mutual savings circles pooling monthly contributions for tuition, housing, and emergencies without commercial bank interest.", "sourceName": "African Journals Online — Stokvels study", "sourceUrl": "https://www.ajol.info/index.php/ft/article/view/186503" },
+    { "slug": "islamic-waqf-finance", "status": "active", "statusNote": "Active — centuries old", "title": "Islamic waqf and risk-sharing", "where": "Middle East & SE Asia", "region": "Middle East", "years": "7th century–present", "topic": "Money", "families": ["community-finance"], "summary": "Perpetual charitable endowments (waqf) funded hospitals and schools for centuries, while Islamic finance replaces fixed interest with shared business profit and loss (Mudarabah).", "sourceName": "Formosa Journal — Waqf & Islamic finance", "sourceUrl": "https://npaformosapublisher.org/index.php/fjmr/article/download/271/235/1485" },
+    { "slug": "maori-whanganui-river", "status": "active", "statusNote": "Active — statutory law", "title": "Māori and Whanganui River", "where": "New Zealand", "region": "Oceania", "years": "Historic / 2017–present", "topic": "Nature", "families": ["community-finance", "shared-commons"], "summary": "Māori tribal enterprises manage collective fisheries and forests across generations, while a 2017 New Zealand statute recognizes the Whanganui River as a legal person represented by guardians.", "sourceName": "Te Awa Tupua & Māori economic review", "sourceUrl": "https://static1.squarespace.com/static/6673515bfba9392e2fb0c7ab/t/6876bcb327c70b71e8f011d8/1752612081843/Amplifying+Maori+approaches.pdf" },
+    { "slug": "blood-kidney-matching", "status": "active", "statusNote": "Active — whole blood & organs", "title": "Voluntary blood & kidney swaps", "where": "UK, US & Worldwide", "region": "Worldwide", "years": "1948 / 2000s–present", "topic": "Care", "families": ["automated-dividends"], "summary": "Voluntary whole-blood donation outperformed paid blood markets on safety prior to modern screening (though paid US donors supply ~70% of global plasma), and Alvin Roth's algorithms arrange multi-family kidney swaps without cash.", "sourceName": "Journal of Economic Perspectives — Kidney exchanges", "sourceUrl": "https://pubs.aeaweb.org/doi/10.1257/jep.27.4.121" },
+    { "slug": "vtaiwan-deliberation", "status": "active", "statusNote": "Active — policy tool", "title": "vTaiwan civic deliberation", "where": "Taiwan", "region": "East Asia", "years": "2014–present", "topic": "Tech", "families": ["automated-dividends"], "summary": "Open online consensus-mapping tools helping thousands of residents find common ground on digital regulation before bills reach Taiwan's legislature.", "sourceName": "RadicalxChange — vTaiwan & Plurality", "sourceUrl": "https://www.radicalxchange.org/updates/blog/why-i-am-a-pluralist/" }
+  ],
+  "debates": [
+    {
+      "slug": "calculation-and-ai",
+      "title": "Can live data solve economic planning?",
+      "sideA": {
+        "label": "Paul Cockshott, Aaron Benanav, Leigh Phillips & Michal Rozworski",
+        "text": "Live inventory software, mathematical optimization, and participatory budgets can coordinate physical output and public infrastructure without profit-driven capital markets."
+      },
+      "sideB": {
+        "label": "Ludwig von Mises, Friedrich Hayek, Cosma Shalizi & Peter Boettke",
+        "text": "Prices compress unspoken local knowledge and drive trial-and-error discovery of new goods. Even Walmart's internal logistics depends on external market prices for supplier contracts, wages, and checkout sales."
+      },
+      "openQuestion": "Where does the boundary sit between sectors suited to physical planning (grids, transit, healthcare) and sectors requiring open price discovery?",
+      "families": ["democratic-planning", "open-collaboration"]
+    },
+    {
+      "slug": "prosperity-without-growth",
+      "title": "Can society thrive without GDP growth?",
+      "sideA": {
+        "label": "Herman Daly, Kate Raworth, Giorgos Kallis & Jason Hickel",
+        "text": "Global emissions and raw resource use are not falling fast enough while GDP expands; wealthy nations need planned stability, shorter workweeks, and public transit."
+      },
+      "sideB": {
+        "label": "Ivan Savin, Jeroen van den Bergh & Branko Milanovic",
+        "text": "Pensions, hospitals, and public debt depend on stable tax bases. Deliberate contraction invites voter backlash, making strict carbon pricing and clean-tech investment safer than targeting GDP directly."
+      },
+      "openQuestion": "Can welfare states remain solvent and democratically supported if aggregate GDP stays flat for decades?",
+      "families": ["ecological-limits", "basic-services"]
+    },
+    {
+      "slug": "why-coops-stay-small",
+      "title": "Why are worker co-ops still rare?",
+      "sideA": {
+        "label": "David Schweickart & Gar Alperovitz",
+        "text": "Banks, corporate law, and business schools are structured for investor equity. Where cooperative credit and factory-conversion laws exist (Basque Country, Emilia-Romagna), co-ops match or beat conventional firms on survival."
+      },
+      "sideB": {
+        "label": "Henry Hansmann, Benjamin Ward, Eirik Furubotn & Svetozar Pejovich",
+        "text": "Diverse worker groups face higher governance costs than shareholders sharing one financial goal, hire cautiously, favor wages over long-term equipment near retirement, and struggle to fund capital-heavy startups."
+      },
+      "openQuestion": "Would equal access to public credit and conversion laws make worker cooperatives mainstream across heavy industry?",
+      "families": ["worker-owned", "mission-firms"]
+    },
+    {
+      "slug": "services-vs-cash",
+      "title": "Public services, cash, or targeted aid?",
+      "sideA": {
+        "label": "Anna Coote & Andrew Percy (Universal Basic Services)",
+        "text": "Cost-capped public housing, transit, and care remove investor profit margins and stop landlords from raising rents to absorb cash stipends."
+      },
+      "sideB": {
+        "label": "Philippe Van Parijs, Matt Bruenig & public-finance economists",
+        "text": "Cash dividends preserve household choice and avoid multi-year queues (such as Stockholm's 9-year wait), while fiscal conservatives note targeted means-tested aid requires lower tax rates than universal programs."
+      },
+      "openQuestion": "What mix of cost-capped public infrastructure, universal dividends, and targeted aid gives households the most security per tax dollar?",
+      "families": ["basic-services", "land-wealth"]
+    },
+    {
+      "slug": "scaling-local-trust",
+      "title": "Can local commons scale globally?",
+      "sideA": {
+        "label": "Elinor Ostrom, James Stodder & Michel Bauwens",
+        "text": "Nested federations coordinate entire watersheds, and Switzerland's 90-year-old WIR Bank runs mutual credit across more than 70,000 small businesses."
+      },
+      "sideB": {
+        "label": "Mancur Olson, Douglass North & Karl Polanyi",
+        "text": "Reputation-based reciprocity thrives inside villages or supplementary business networks, while industrial supply chains spanning millions of strangers still require impersonal courts, currencies, and capital markets."
+      },
+      "openQuestion": "Which supply chains can be federated locally, and which require centralized industrial coordination?",
+      "families": ["shared-commons", "community-finance"]
+    },
+    {
+      "slug": "automation-bargaining-power",
+      "title": "Who controls gains from automation?",
+      "sideA": {
+        "label": "Anton Korinek, Yanis Varoufakis & Trebor Scholz",
+        "text": "Public equity trusts, fees on AI computing power, and member-owned data cooperatives can distribute automated returns broadly across society."
+      },
+      "sideB": {
+        "label": "Daron Acemoglu, Simon Johnson & David Autor",
+        "text": "Automation historically shifts human tasks rather than erasing all jobs—and where labor loses indispensability, ordinary citizens lose strikes and wage scarcity as bargaining power unless public ownership arrives first."
+      },
+      "openQuestion": "Can broad public equity stakes and data governance rules be built before major labor displacement arrives?",
+      "families": ["automated-dividends", "land-wealth"]
+    }
+  ]
+}
