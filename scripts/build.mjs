@@ -354,13 +354,12 @@ function buildStart() {
     `<li class="src-item"><strong>${esc(q.label)}</strong>${q.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}<p>${q.picks.map(fid => `<a href="/family/${fid}/">${esc(familyById[fid].title)}</a>`).join(' · ')}</p></li>`
   ).join('');
 
-  const body = `<div class="narrow">
-  <div class="col">
+  const body = `<div class="col">
     <h1>How should we run our economy?</h1>
     <p class="lede">Don’t get stuck on capitalism versus communism, when the real choices are more exciting! Explore how societies can organize ownership, work, housing and care.</p>
   </div>
 
-  <section class="group-block col">
+  <section class="group-block">
     <h2>Start with a question</h2>
     <div class="grid-2 jsonly jsonly-grid">${qButtons}</div>
     <div id="question-result" class="question-result hidden" aria-live="polite"></div>
@@ -369,7 +368,7 @@ function buildStart() {
     </noscript>
   </section>
 
-  <section class="group-block col" id="capitalism-baseline">
+  <section class="group-block" id="capitalism-baseline">
     <h2>Flip the rules of capitalism</h2>
     <p class="muted">Tap any rule to see systems that change it.</p>
     <div class="facts-dl">
@@ -394,11 +393,10 @@ function buildStart() {
     <p class="muted" style="margin-top:0.85rem"><a href="/about/#capitalism-baseline">Why capitalism spread (and where we already break its rules) →</a></p>
   </section>
 
-  <div class="cta-bar col">
+  <div class="cta-bar">
     <a class="btn primary" href="/models/">Explore all systems →</a>
     <a class="btn" href="/map/">Compare systems →</a>
     <button type="button" class="btn jsonly" id="start-surprise">Surprise me ↻</button>
-  </div>
   </div>
   <script type="application/json" id="start-data">${JSON.stringify(startPayload).replace(/<\/script/gi, '<\\/script')}</script>`;
 
@@ -519,7 +517,7 @@ function buildFamilies() {
       </div>
     </article>`).join('');
 
-    const debateLinks = ds.length ? `<section class="group-block col">
+    const debateLinks = ds.length ? `<section class="group-block">
       <h2>Related debates</h2>
       <ul class="list-clean">
         ${ds.map(d => `<li class="src-item"><a href="/debates/#${d.slug}">${esc(d.title)}</a></li>`).join('')}
@@ -535,10 +533,11 @@ function buildFamilies() {
         <a class="btn" href="/map/?pick=${f.id}">Plot on Compare →</a>
         <a class="btn" href="/cases/?family=${f.id}">Filter Stories →</a>
       </div>
-      <div class="panel">
-        <h2>How daily life works</h2>
-        ${renderParagraphs(f.dailyLife)}
-      </div>
+    </div>
+
+    <div class="panel">
+      <h2>How daily life works</h2>
+      ${renderParagraphs(f.dailyLife)}
     </div>
 
     <section class="group-block">
@@ -546,7 +545,7 @@ function buildFamilies() {
       <div class="grid-2">${modelCards}</div>
     </section>
 
-    <section class="group-block col">
+    <section class="group-block">
       <h2>Which capitalist rules change</h2>
       <div class="facts-dl">
         <div class="fact-box"><div class="fact-head"><span class="step-num">01</span><span class="fact-label">Ownership</span></div><p>${esc(f.rulesChanged.ownership)}</p></div>
@@ -614,7 +613,7 @@ function buildModels() {
             </article>`).join('')}
           </div>
         </section>`
-      : `<section class="group-block col">
+      : `<section class="group-block">
           <h2>Real-world stories</h2>
           <p class="panel muted">No full-scale real-world trial matches this exact blueprint yet. Explore related stories across <a href="/family/${f.id}/">${esc(f.title)}</a>.</p>
         </section>`;
@@ -627,19 +626,19 @@ function buildModels() {
     <div class="col">
       <p class="meta-line">Family: <a href="/family/${f.id}/">${esc(f.title)}</a> · ${esc(m.maturity)}</p>
       <h1>${esc(m.title)}</h1>
-      <div class="panel">
-        <h2>How it works</h2>
-        <p>${esc(m.mechanism)}</p>
-      </div>
-      <div class="facts-dl">
-        <div class="fact-box"><div class="fact-label">Who dreamed it up</div><p>${esc(m.originators)}</p></div>
-        <div class="fact-box"><div class="fact-label">The catch</div><p>${esc(m.limits)}</p></div>
-      </div>
+    </div>
+    <div class="panel">
+      <h2>How it works</h2>
+      <p>${esc(m.mechanism)}</p>
+    </div>
+    <div class="facts-dl">
+      <div class="fact-box"><div class="fact-label">Who dreamed it up</div><p>${esc(m.originators)}</p></div>
+      <div class="fact-box"><div class="fact-label">The catch</div><p>${esc(m.limits)}</p></div>
     </div>
 
     ${casesSection}
 
-    ${peers.length ? `<section class="group-block col">
+    ${peers.length ? `<section class="group-block">
       <h2>Other models in ${esc(f.title)}</h2>
       <ul class="list-clean">
         ${peers.map(p => `<li class="src-item"><a href="/model/${p.slug}/">${esc(p.title)}</a> — ${esc(p.maturity)}</li>`).join('')}
@@ -766,21 +765,19 @@ function buildCases() {
       </div>
     </div>
 
-    <div class="col">
-      <div class="facts-dl">
-        <div class="fact-box">
-          <div class="fact-label">Related systems</div>
-          <p>${fams.map(f => `<a href="/family/${f.id}/">${esc(f.title)}</a>`).join(' · ')}</p>
-          ${mods.length ? `<p class="muted">Models: ${mods.map(m => `<a href="/model/${m.slug}/">${esc(m.title)}</a>`).join(' · ')}</p>` : ''}
-        </div>
-        <div class="fact-box">
-          <div class="fact-label">Verified source</div>
-          <p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceName)}</a></p>
-        </div>
+    <div class="facts-dl">
+      <div class="fact-box">
+        <div class="fact-label">Related systems</div>
+        <p>${fams.map(f => `<a href="/family/${f.id}/">${esc(f.title)}</a>`).join(' · ')}</p>
+        ${mods.length ? `<p class="muted">Models: ${mods.map(m => `<a href="/model/${m.slug}/">${esc(m.title)}</a>`).join(' · ')}</p>` : ''}
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Verified source</div>
+        <p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceName)}</a></p>
       </div>
     </div>
 
-    ${ds.length ? `<section class="group-block col">
+    ${ds.length ? `<section class="group-block">
       <h2>Debates where this story comes up</h2>
       <ul class="list-clean">
         ${ds.map(d => `<li class="src-item"><a href="/debates/#${d.slug}">${esc(d.title)}</a></li>`).join('')}
@@ -853,12 +850,12 @@ function buildDebates() {
     </article>`;
   }).join('');
 
-  const body = `<div class="narrow">
+  const body = `<div class="col">
     <h1>Debates</h1>
     <p class="lede">Big questions with real evidence on both sides. Tap where you lean.</p>
-    <div id="debate-summary" class="question-result hidden" aria-live="polite" style="margin-bottom:1.5rem"></div>
-    ${blocks}
   </div>
+  <div id="debate-summary" class="question-result hidden" aria-live="polite" style="margin-bottom:1.5rem"></div>
+  ${blocks}
   <script type="application/json" id="debates-data">${JSON.stringify(payload).replace(/<\/script/gi, '<\\/script')}</script>`;
 
   writePage('/debates/', layout({
@@ -992,7 +989,7 @@ function buildMap() {
     </div>
   </section>
 
-  <section class="group-block col">
+  <section class="group-block">
     <h2>How each scale works</h2>
     <ul class="list-clean">
       ${data.axes.map(ax => `<li class="src-item"><strong>${esc(ax.name)}:</strong> ${esc(ax.rubric)}</li>`).join('')}
@@ -1019,16 +1016,16 @@ function buildSources() {
   }
   const rows = [...byUrl.values()].sort((a, b) => a.name.localeCompare(b.name));
 
-  const body = `<div class="narrow">
+  const body = `<div class="col">
     <h1>Sources</h1>
     <p class="lede">Every verified external reference cited across our real-world stories.</p>
-    <ol class="list-clean">
-      ${rows.map(r => `<li class="src-item">
-        <p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></p>
-        <p class="muted">Cited by: ${r.cases.map(c => `<a href="/case/${c.slug}/">${esc(c.title)}</a>`).join(', ')}</p>
-      </li>`).join('')}
-    </ol>
-  </div>`;
+  </div>
+  <ol class="list-clean">
+    ${rows.map(r => `<li class="src-item">
+      <p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></p>
+      <p class="muted">Cited by: ${r.cases.map(c => `<a href="/case/${c.slug}/">${esc(c.title)}</a>`).join(', ')}</p>
+    </li>`).join('')}
+  </ol>`;
 
   writePage('/sources/', layout({
     title: 'Sources',
@@ -1041,44 +1038,44 @@ function buildSources() {
 
 // 8. ABOUT PAGE (/about/ — EV-PAGE-1..3)
 function buildAbout() {
-  const body = `<div class="narrow">
+  const body = `<div class="col">
     <h1>About ${esc(data.siteName)}</h1>
     <p class="lede">${esc(data.tagline)}</p>
     <p>${esc(data.siteName)} maps ways societies organize ownership, work, housing, and care.</p>
     <p>Every system links to real places that tried it and the debates economists still argue over.</p>
+  </div>
 
-    <section class="group-block" id="capitalism-baseline">
-      <h2>Why capitalism won the room</h2>
-      <div class="panel">
-        <p>${esc(data.baseline.whyDominant)}</p>
-        <p class="muted">${esc(data.baseline.limits)}</p>
-      </div>
-      <h3>Non-market rules you already use</h3>
-      <div class="facts-dl">
-        <div class="fact-box"><div class="fact-label">Household care</div><p>Families share meals, childcare, and eldercare out of love and duty, not price. That unpaid work is worth over $10 trillion a year worldwide.</p></div>
-        <div class="fact-box"><div class="fact-label">Public libraries</div><p>Local taxes pay for books and tools once, then everyone borrows them free at the counter.</p></div>
-        <div class="fact-box"><div class="fact-label">Wikipedia and open software</div><p>Open licenses run Wikipedia, Linux, and the internet’s core plumbing. Tech firms still fund over 80% of Linux kernel work.</p></div>
-        <div class="fact-box"><div class="fact-label">Inside big companies</div><p>Walmart and Amazon move stock between warehouses by software, not internal auctions. They still rely on outside market prices for wages and sales (Ronald Coase; Friedrich Hayek).</p></div>
-      </div>
-    </section>
+  <section class="group-block" id="capitalism-baseline">
+    <h2>Why capitalism won the room</h2>
+    <div class="panel">
+      <p>${esc(data.baseline.whyDominant)}</p>
+      <p class="muted">${esc(data.baseline.limits)}</p>
+    </div>
+    <h3>Non-market rules you already use</h3>
+    <div class="facts-dl">
+      <div class="fact-box"><div class="fact-label">Household care</div><p>Families share meals, childcare, and eldercare out of love and duty, not price. That unpaid work is worth over $10 trillion a year worldwide.</p></div>
+      <div class="fact-box"><div class="fact-label">Public libraries</div><p>Local taxes pay for books and tools once, then everyone borrows them free at the counter.</p></div>
+      <div class="fact-box"><div class="fact-label">Wikipedia and open software</div><p>Open licenses run Wikipedia, Linux, and the internet’s core plumbing. Tech firms still fund over 80% of Linux kernel work.</p></div>
+      <div class="fact-box"><div class="fact-label">Inside big companies</div><p>Walmart and Amazon move stock between warehouses by software, not internal auctions. They still rely on outside market prices for wages and sales (Ronald Coase; Friedrich Hayek).</p></div>
+    </div>
+  </section>
 
-    <section class="group-block">
-      <h2>How we keep this honest</h2>
-      <div class="facts-dl">
-        <div class="fact-box"><div class="fact-label">Fair market baseline</div><p>Standard capitalism sits right on <a href="/">Start</a> and <a href="/map/">Compare</a>, including why it spread so widely.</p></div>
-        <div class="fact-box"><div class="fact-label">Failures up front</div><p>Every story in <a href="/cases/">Stories</a> pairs what worked with what broke—closures, waitlists, and repealed laws included.</p></div>
-        <div class="fact-box"><div class="fact-label">Named sources</div><p>Every story cites a public source in <a href="/sources/">Sources</a>. Every side in <a href="/debates/">Debates</a> names real scholars.</p></div>
-        <div class="fact-box"><div class="fact-label">Fiction kept separate</div><p>Speculative blueprints stay labeled inside <a href="/models/">Systems</a> and never appear in <a href="/cases/">Stories</a>.</p></div>
-      </div>
-    </section>
+  <section class="group-block">
+    <h2>How we keep this honest</h2>
+    <div class="facts-dl">
+      <div class="fact-box"><div class="fact-label">Fair market baseline</div><p>Standard capitalism sits right on <a href="/">Start</a> and <a href="/map/">Compare</a>, including why it spread so widely.</p></div>
+      <div class="fact-box"><div class="fact-label">Failures up front</div><p>Every story in <a href="/cases/">Stories</a> pairs what worked with what broke—closures, waitlists, and repealed laws included.</p></div>
+      <div class="fact-box"><div class="fact-label">Named sources</div><p>Every story cites a public source in <a href="/sources/">Sources</a>. Every side in <a href="/debates/">Debates</a> names real scholars.</p></div>
+      <div class="fact-box"><div class="fact-label">Fiction kept separate</div><p>Speculative blueprints stay labeled inside <a href="/models/">Systems</a> and never appear in <a href="/cases/">Stories</a>.</p></div>
+    </div>
+  </section>
 
-    <section class="group-block">
-      <h2>What we count</h2>
-      <p>Each page view logs the page URL, referring host, time, and rough region so we know what people read. We set no cookies and never store IP addresses.</p>
-    </section>
+  <section class="group-block col">
+    <h2>What we count</h2>
+    <p>Each page view logs the page URL, referring host, time, and rough region so we know what people read. We set no cookies and never store IP addresses.</p>
+  </section>
 
-    <p><a href="/">Start</a> · <a href="/models/">Systems</a> · <a href="/cases/">Stories</a> · <a href="/sources/">Sources</a></p>
-  </div>`;
+  <p><a href="/">Start</a> · <a href="/models/">Systems</a> · <a href="/cases/">Stories</a> · <a href="/sources/">Sources</a></p>`;
 
   writePage('/about/', layout({
     title: 'About',
@@ -1091,7 +1088,7 @@ function buildAbout() {
 
 // 9. 404 PAGE (/404.html — EV-PAGE-24)
 function buildNotFound() {
-  const body = `<div class="narrow">
+  const body = `<div class="col">
     <h1>Not found</h1>
     <p class="lede">There is no page at this address.</p>
     <p><a class="btn primary" href="/">Return to Start</a></p>
