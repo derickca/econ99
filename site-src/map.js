@@ -1,8 +1,12 @@
-// Interactive 2D comparison map on /map/ with clickable Standard capitalism baseline and axis switching.
+// Interactive Compare chart (/map/):
+// - Bipolar spectrum tracks showing both pole labels (fixes backwards bar reading!)
+// - Side-by-side "Compare with" picker (defaults to Standard capitalism)
+// - Auto-swaps axes if X === Y, supports ?pick=<id>&preset=<id>, clickable table rows, and takeaway notes.
 (function () {
   var dataNode = document.getElementById('map-data');
   var svg = document.getElementById('compare-svg');
   var inspector = document.getElementById('map-inspector');
+  var takeawayEl = document.getElementById('map-takeaway');
   var xSel = document.getElementById('axis-x');
   var ySel = document.getElementById('axis-y');
   if (!dataNode || !svg || !inspector) return;
@@ -12,10 +16,34 @@
   var ITEMS = [DATA.baseline].concat(DATA.families);
   var byId = function (arr, id) { return arr.find(function (item) { return item.id === id; }); };
 
+  var PRESETS = {
+    markets_owners: {
+      x: 'markets',
+      y: 'owners',
+      note: 'Notice the wide middle ground: mission-locked firms, worker co-ops, and land-value capture keep everyday markets while changing who owns the business or land.',
+    },
+    local_proven: {
+      x: 'local',
+      y: 'proven',
+      note: 'Notice what has lasted at scale: local commons, co-ops, and city housing have decades-to-centuries of track record, while whole-economy planning models are mostly untested or historical.',
+    },
+    growth_tech: {
+      x: 'limits',
+      y: 'tech',
+      note: 'Notice two distinct bets on the future: ecological and commons systems rely on human agreements and material caps, while automated models lean heavily on software and matching math.',
+    },
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var initialPreset = PRESETS[params.get('preset')] ? params.get('preset') : 'markets_owners';
+  var initialPick = byId(ITEMS, params.get('pick')) ? params.get('pick') : 'worker-owned';
+
   var state = {
-    x: 'markets',
-    y: 'owners',
-    selected: 'worker-owned'
+    x: PRESETS[initialPreset].x,
+    y: PRESETS[initialPreset].y,
+    selected: initialPick,
+    compareWith: initialPick === DATA.baseline.id ? 'worker-owned' : DATA.baseline.id,
+    preset: initialPreset,
   };
 
   var pad = { l: 56, r: 30, t: 30, b: 56 };
@@ -25,73 +53,78 @@
   var sx = function (v) { return pad.l + (v / 10) * pw; };
   var sy = function (v) { return pad.t + ph - (v / 10) * ph; };
 
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderTakeaway() {
+    if (!takeawayEl) return;
+    if (state.preset && PRESETS[state.preset]) {
+      takeawayEl.textContent = PRESETS[state.preset].note;
+    } else {
+      var axX = byId(AXES, state.x);
+      var axY = byId(AXES, state.y);
+      takeawayEl.textContent = 'Comparing ' + axX.name + ' (horizontal) against ' + axY.name + ' (vertical). Select any dot or table row to compare side by side.';
+    }
+  }
+
   function renderInspector() {
     var item = byId(ITEMS, state.selected) || DATA.baseline;
-    var axX = byId(AXES, state.x);
-    var axY = byId(AXES, state.y);
+    var other = byId(ITEMS, state.compareWith) || DATA.baseline;
+    if (other.id === item.id) {
+      other = item.id === DATA.baseline.id ? byId(ITEMS, 'worker-owned') : DATA.baseline;
+      state.compareWith = other.id;
+    }
     var isBase = item.id === DATA.baseline.id;
 
-    inspector.textContent = '';
+    var compareOpts = ITEMS.filter(function (it) { return it.id !== item.id; }).map(function (it) {
+      return '<option value="' + esc(it.id) + '"' + (it.id === other.id ? ' selected' : '') + '>' + esc(it.title) + '</option>';
+    }).join('');
 
-    var kicker = document.createElement('p');
-    kicker.className = 'muted';
-    kicker.textContent = isBase ? 'Reference baseline' : 'Selected family · ' + item.modelCount + ' models';
-    inspector.appendChild(kicker);
+    var spectraHtml = AXES.map(function (ax) {
+      var v1 = item.scores[ax.id];
+      var v2 = other.scores[ax.id];
+      var isHighlighted = ax.id === state.x || ax.id === state.y;
+      return '<div class="spectrum-row' + (isHighlighted ? ' is-axis' : '') + '">' +
+        '<div class="spectrum-head">' +
+          '<span>' + esc(ax.name) + '</span>' +
+          '<span class="spectrum-vals"><strong class="val-a">' + v1 + '</strong> vs <strong class="val-b">' + v2 + '</strong></span>' +
+        '</div>' +
+        '<div class="spectrum-track" aria-hidden="true">' +
+          '<span class="spectrum-dot dot-b" style="left:' + (v2 * 10) + '%"></span>' +
+          '<span class="spectrum-dot dot-a" style="left:' + (v1 * 10) + '%"></span>' +
+        '</div>' +
+        '<div class="spectrum-poles"><span>' + esc(ax.low) + '</span><span>' + esc(ax.high) + '</span></div>' +
+      '</div>';
+    }).join('');
 
-    var h = document.createElement('h2');
-    h.textContent = item.title;
-    inspector.appendChild(h);
+    var linkHtml = isBase
+      ? '<a class="btn" href="/about/#capitalism-baseline">Read full capitalism baseline →</a>'
+      : '<a class="btn primary" href="/family/' + esc(item.id) + '/">Open ' + esc(item.short) + ' →</a>';
 
-    var lead = document.createElement('p');
-    lead.textContent = item.oneLine;
-    inspector.appendChild(lead);
+    inspector.innerHTML =
+      '<p class="muted">' + esc(isBase ? 'Reference baseline' : 'Selected family') + '</p>' +
+      '<h2>' + esc(item.title) + '</h2>' +
+      '<p>' + esc(item.oneLine) + '</p>' +
+      '<p class="quote-bar">' + esc(isBase ? item.whyDominant : item.example) + '</p>' +
+      '<div class="compare-picker">' +
+        '<label for="compare-with" class="muted">Compare side by side with:</label>' +
+        '<select id="compare-with" class="select">' + compareOpts + '</select>' +
+      '</div>' +
+      '<div class="spectrum-legend">' +
+        '<span><span class="leg-dot dot-a" aria-hidden="true"></span> ' + esc(item.short) + '</span>' +
+        '<span><span class="leg-dot dot-b" aria-hidden="true"></span> ' + esc(other.short) + '</span>' +
+      '</div>' +
+      '<div class="spectra">' + spectraHtml + '</div>' +
+      (isBase ? '<p class="muted">' + esc(item.limits) + '</p>' : '') +
+      '<p style="margin-top:1rem">' + linkHtml + '</p>';
 
-    var note = document.createElement('p');
-    note.className = 'quote-bar';
-    note.textContent = isBase ? item.whyDominant : item.example;
-    inspector.appendChild(note);
-
-    [axX, axY].forEach(function (ax) {
-      var wrap = document.createElement('div');
-      wrap.style.marginBottom = '0.75rem';
-      var row = document.createElement('div');
-      row.style.display = 'flex';
-      row.style.justifyContent = 'space-between';
-      var lbl = document.createElement('span');
-      lbl.textContent = ax.name;
-      var val = document.createElement('span');
-      val.style.fontFamily = 'var(--mono)';
-      val.textContent = item.scores[ax.id] + ' / 10';
-      row.appendChild(lbl);
-      row.appendChild(val);
-      var track = document.createElement('div');
-      track.className = 'bar-track';
-      var fill = document.createElement('div');
-      fill.className = 'bar-fill';
-      fill.style.width = (item.scores[ax.id] * 10) + '%';
-      track.appendChild(fill);
-      wrap.appendChild(row);
-      wrap.appendChild(track);
-      inspector.appendChild(wrap);
-    });
-
-    if (isBase) {
-      var lim = document.createElement('p');
-      lim.className = 'muted';
-      lim.textContent = item.limits;
-      inspector.appendChild(lim);
-
-      var link = document.createElement('a');
-      link.href = '/about/#capitalism-baseline';
-      link.className = 'btn';
-      link.textContent = 'Read full capitalism baseline';
-      inspector.appendChild(link);
-    } else {
-      var link2 = document.createElement('a');
-      link2.href = '/family/' + item.id + '/';
-      link2.className = 'btn primary';
-      link2.textContent = 'Open ' + item.title;
-      inspector.appendChild(link2);
+    var cmpSel = document.getElementById('compare-with');
+    if (cmpSel) {
+      cmpSel.addEventListener('change', function () {
+        state.compareWith = cmpSel.value;
+        renderInspector();
+      });
     }
   }
 
@@ -114,91 +147,146 @@
       return {
         item: item,
         x: sx(item.scores[state.x]) + Math.cos(angle) * r,
-        y: sy(item.scores[state.y]) + Math.sin(angle) * r
+        y: sy(item.scores[state.y]) + Math.sin(angle) * r,
       };
     });
 
-    function overlaps(b) {
-      if (b.x1 < 6 || b.x2 > W - 6 || b.y1 < 14 || b.y2 > H - 28) return true;
-      return placed.some(function (p) {
-        return !(b.x2 < p.x1 || b.x1 > p.x2 || b.y2 < p.y1 || b.y1 > p.y2);
-      });
-    }
-
-    coords.forEach(function (entry) {
-      var item = entry.item;
-      var g = svg.querySelector('[data-pid="' + item.id + '"]');
+    coords.forEach(function (c) {
+      var g = svg.querySelector('[data-point="' + c.item.id + '"]');
       if (!g) return;
-      g.style.transform = 'translate(' + entry.x + 'px, ' + entry.y + 'px)';
-      g.classList.toggle('is-active', item.id === state.selected);
+      g.setAttribute('transform', 'translate(' + c.x.toFixed(1) + ',' + c.y.toFixed(1) + ')');
+      g.classList.toggle('is-active', c.item.id === state.selected);
 
-      var lbl = g.querySelector('.pt-lbl');
-      if (!lbl) return;
-      var text = lbl.textContent || '';
-      var estW = Math.max(48, text.length * 7.2);
-      var h = 16;
+      var txt = g.querySelector('text');
+      if (!txt) return;
+      var label = txt.textContent || '';
+      var lw = Math.max(52, label.length * 7.8);
+      var lh = 16;
       var candidates = [
-        { dx: 0, dy: -14, anchor: 'middle', x1: entry.x - estW / 2, x2: entry.x + estW / 2, y1: entry.y - 14 - h, y2: entry.y - 12 },
-        { dx: 0, dy: 23, anchor: 'middle', x1: entry.x - estW / 2, x2: entry.x + estW / 2, y1: entry.y + 9, y2: entry.y + 25 },
-        { dx: 13, dy: 4, anchor: 'start', x1: entry.x + 12, x2: entry.x + 14 + estW, y1: entry.y - 10, y2: entry.y + 8 },
-        { dx: -13, dy: 4, anchor: 'end', x1: entry.x - 14 - estW, x2: entry.x - 12, y1: entry.y - 10, y2: entry.y + 8 },
-        { dx: 0, dy: -28, anchor: 'middle', x1: entry.x - estW / 2, x2: entry.x + estW / 2, y1: entry.y - 28 - h, y2: entry.y - 26 },
-        { dx: 0, dy: 37, anchor: 'middle', x1: entry.x - estW / 2, x2: entry.x + estW / 2, y1: entry.y + 23, y2: entry.y + 39 }
+        { dx: 0, dy: -15, anchor: 'middle' },
+        { dx: -14, dy: 4, anchor: 'end' },
+        { dx: 0, dy: 24, anchor: 'middle' },
+        { dx: 14, dy: 4, anchor: 'start' },
+        { dx: -14, dy: -12, anchor: 'end' },
+        { dx: 14, dy: -12, anchor: 'start' },
+        { dx: -14, dy: 20, anchor: 'end' },
+        { dx: 14, dy: 20, anchor: 'start' },
+        { dx: 0, dy: -28, anchor: 'middle' },
+        { dx: 0, dy: 36, anchor: 'middle' },
       ];
-      var chosen = candidates.find(function (c) { return !overlaps(c); }) || candidates[0];
-      lbl.setAttribute('x', String(chosen.dx));
-      lbl.setAttribute('y', String(chosen.dy));
-      lbl.setAttribute('text-anchor', chosen.anchor);
-      placed.push({ x1: chosen.x1 - 3, x2: chosen.x2 + 3, y1: chosen.y1 - 2, y2: chosen.y2 + 2 });
+      var chosen = candidates[0];
+      var bestBox = null;
+      var bestScore = Infinity;
+      for (var i = 0; i < candidates.length; i++) {
+        var cand = candidates[i];
+        var lx = cand.anchor === 'middle' ? c.x - lw / 2 : (cand.anchor === 'start' ? c.x + cand.dx : c.x + cand.dx - lw);
+        var ly = c.y + cand.dy - lh;
+        var box = { x1: lx - 4, y1: ly - 3, x2: lx + lw + 4, y2: ly + lh + 3 };
+        var score = i * 0.01;
+        if (box.x1 < pad.l - 12 || box.x2 > W - 6 || box.y1 < 8 || box.y2 > H - 22) score += 100;
+        placed.forEach(function (b) {
+          if (!(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)) score += 20;
+        });
+        coords.forEach(function (o) {
+          if (o.item.id !== c.item.id && o.x >= box.x1 - 10 && o.x <= box.x2 + 10 && o.y >= box.y1 - 10 && o.y <= box.y2 + 10) score += 15;
+        });
+        if (score < bestScore) {
+          bestScore = score;
+          chosen = cand;
+          bestBox = box;
+        }
+        if (score < 1) break;
+      }
+      if (bestBox) placed.push(bestBox);
+      txt.setAttribute('x', String(chosen.dx));
+      txt.setAttribute('y', String(chosen.dy));
+      txt.setAttribute('text-anchor', chosen.anchor);
     });
 
-    var presets = {
-      markets_owners: ['markets', 'owners'],
-      local_proven: ['local', 'proven'],
-      growth_tech: ['limits', 'tech']
-    };
-    document.querySelectorAll('[data-preset]').forEach(function (btn) {
-      var pair = presets[btn.getAttribute('data-preset')];
-      var on = pair && pair[0] === state.x && pair[1] === state.y;
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    // Highlight active row in score table
+    Array.prototype.slice.call(document.querySelectorAll('table.data tbody tr[data-row-id]')).forEach(function (tr) {
+      tr.classList.toggle('is-active-row', tr.getAttribute('data-row-id') === state.selected);
     });
-
-    renderInspector();
   }
 
-  svg.querySelectorAll('[data-pid]').forEach(function (el) {
-    function pick() {
-      state.selected = el.getAttribute('data-pid');
+  function syncPresets() {
+    Array.prototype.slice.call(document.querySelectorAll('[data-preset]')).forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-preset') === state.preset ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.slice.call(svg.querySelectorAll('[data-point]')).forEach(function (g) {
+    var select = function () {
+      state.selected = g.getAttribute('data-point');
       renderPositions();
-    }
-    el.addEventListener('click', pick);
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        pick();
-      }
+      renderInspector();
+    };
+    g.addEventListener('click', select);
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
     });
   });
 
-  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+  Array.prototype.slice.call(document.querySelectorAll('table.data tbody tr[data-row-id]')).forEach(function (tr) {
+    tr.addEventListener('click', function (e) {
+      if (e.target && e.target.closest('a')) return;
+      state.selected = tr.getAttribute('data-row-id');
+      renderPositions();
+      renderInspector();
+      svg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-preset]')).forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var presets = {
-        markets_owners: ['markets', 'owners'],
-        local_proven: ['local', 'proven'],
-        growth_tech: ['limits', 'tech']
-      };
-      var pair = presets[btn.getAttribute('data-preset')];
-      if (!pair) return;
-      state.x = pair[0];
-      state.y = pair[1];
+      var id = btn.getAttribute('data-preset');
+      if (!PRESETS[id]) return;
+      state.preset = id;
+      state.x = PRESETS[id].x;
+      state.y = PRESETS[id].y;
       if (xSel) xSel.value = state.x;
       if (ySel) ySel.value = state.y;
+      syncPresets();
+      renderTakeaway();
       renderPositions();
+      renderInspector();
     });
   });
 
-  if (xSel) xSel.addEventListener('change', function () { state.x = xSel.value; renderPositions(); });
-  if (ySel) ySel.addEventListener('change', function () { state.y = ySel.value; renderPositions(); });
+  if (xSel) {
+    xSel.value = state.x;
+    xSel.addEventListener('change', function () {
+      if (xSel.value === state.y) {
+        state.y = state.x;
+        if (ySel) ySel.value = state.y;
+      }
+      state.x = xSel.value;
+      state.preset = null;
+      syncPresets();
+      renderTakeaway();
+      renderPositions();
+      renderInspector();
+    });
+  }
 
+  if (ySel) {
+    ySel.value = state.y;
+    ySel.addEventListener('change', function () {
+      if (ySel.value === state.x) {
+        state.x = state.y;
+        if (xSel) xSel.value = state.x;
+      }
+      state.y = ySel.value;
+      state.preset = null;
+      syncPresets();
+      renderTakeaway();
+      renderPositions();
+      renderInspector();
+    });
+  }
+
+  syncPresets();
+  renderTakeaway();
   renderPositions();
+  renderInspector();
 })();

@@ -59,6 +59,13 @@ const WATCHLIST = [
   /\bin conclusion\b/i,
   /\bholistic\b/i,
   /\band more\b/i,
+  /\boperates?\s+as\b/i,
+  /\busually\b/i,
+  /\bmulti-domain\b/i,
+  /\bempirical\s+real-world\b/i,
+  /\bmainstream\s+finance\s+economists\b/i,
+  /\bfiscal\s+conservatives\b/i,
+  /\bpublic-finance\s+economists\b/i,
 ];
 
 test('catalog.json carries zero AI-slop watchlist words or stock phrases', () => {
@@ -83,6 +90,29 @@ test('catalog.json carries zero AI-slop watchlist words or stock phrases', () =>
     }
   }
   assert.deepEqual(hits, [], `Watchlist hits found:\n${hits.join('\n')}`);
+});
+
+test('main pages never put catalog inventory counts inside prose sentences or headings', () => {
+  const pages = [
+    'index.html',
+    'models/index.html',
+    'cases/index.html',
+    'debates/index.html',
+    'map/index.html',
+    'about/index.html',
+    'sources/index.html',
+  ];
+  const INVENTORY_PROSE = /\b(?:11|46|54|six|eleven)\s+(?:economic\s+)?(?:families|models|ways|cases|real-world|empirical|debates|unresolved|open|arguments|alternative)\b/i;
+  const bad = [];
+  for (const rel of pages) {
+    const html = fs.readFileSync(path.join(site, rel), 'utf8');
+    const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] || '';
+    for (const m of main.matchAll(/<(h1|h2|p)[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const text = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (INVENTORY_PROSE.test(text)) bad.push(`${rel} <${m[1]}>: "${text}"`);
+    }
+  }
+  assert.deepEqual(bad, [], `Catalog counts in prose found:\n${bad.join('\n')}`);
 });
 
 test('no silent catch {} exists in repo source files (TBR-5)', () => {

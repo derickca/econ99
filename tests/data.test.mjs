@@ -31,6 +31,10 @@ test('all IDs and slugs are unique and cross-references resolve cleanly', () => 
     assert.ok(validStatuses.has(c.status), `invalid status on ${c.slug}: ${c.status}`);
     assert.ok(Array.isArray(c.families) && c.families.length >= 1, `${c.slug} needs >=1 family`);
     for (const fid of c.families) assert.ok(familyIds.has(fid), `${c.slug} references missing family ${fid}`);
+    assert.ok(Array.isArray(c.models) && c.models.length >= 1, `${c.slug} needs >=1 model`);
+    for (const mslug of c.models) assert.ok(modelSlugs.has(mslug), `${c.slug} references missing model ${mslug}`);
+    assert.ok(c.worked && c.worked.length >= 20, `${c.slug} needs distinct worked text`);
+    assert.ok(c.catch && c.catch.length >= 20, `${c.slug} needs distinct catch text`);
     assert.match(c.sourceUrl, /^https:\/\//, `${c.slug} sourceUrl must be HTTPS`);
     assert.ok(c.sourceName && c.sourceName.length >= 4, `${c.slug} missing sourceName`);
     assert.ok(!/fiction/i.test(c.where), `non-empirical fiction should not live in cases: ${c.slug}`);
@@ -38,6 +42,9 @@ test('all IDs and slugs are unique and cross-references resolve cleanly', () => 
 
   for (const d of data.debates) {
     assert.ok(d.sideA.label && d.sideB.label, `debate ${d.slug} needs named labels on both sides`);
+    assert.ok(d.sideA.stance && d.sideB.stance, `debate ${d.slug} needs plain-English stances on both sides`);
+    assert.ok(Array.isArray(d.cases) && d.cases.length >= 2, `debate ${d.slug} needs linked cases`);
+    for (const cslug of d.cases) assert.ok(caseSlugs.has(cslug), `debate ${d.slug} references missing case ${cslug}`);
     for (const fid of d.families) assert.ok(familyIds.has(fid), `debate ${d.slug} references missing family ${fid}`);
   }
 });
