@@ -1,4 +1,4 @@
-// Dependency-free PNG, ICO, and 1200x630 social splash generator for Economic Alternatives.
+// Dependency-free PNG, ICO, and 1200x630 social splash generator for Econ99.
 // Draws a clean two-ink balanced-ring and scales emblem on warm paper, following the writers-atlas raster approach.
 import zlib from 'node:zlib';
 

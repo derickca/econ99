@@ -16,7 +16,7 @@ test('wrangler.toml turns Workers Logs observability on', () => {
 test('app-kit log-check.mjs passes and deploy workflow runs it before wrangler deploy', () => {
   const r = spawnSync(
     process.execPath,
-    ['vendor/app-kit/services/log-check.mjs', '--product', 'economic-alternatives', '--logging', 'logging.json', '--wrangler', 'wrangler.toml', '--source', 'worker/index.js'],
+    ['vendor/app-kit/services/log-check.mjs', '--product', 'econ99', '--logging', 'logging.json', '--wrangler', 'wrangler.toml', '--source', 'worker/index.js'],
     { cwd: repo, encoding: 'utf8' }
   );
   assert.equal(r.status, 0, r.stderr || r.stdout);
@@ -41,7 +41,7 @@ const baseEnv = over => ({
 test('a 5xx from the counter logs counter.failed and passes response through', async () => {
   const { default: worker } = await import('../worker/index.js');
   const [res, lines] = await capture(() =>
-    worker.fetch(new Request('https://economic-alternatives.certifiable.media/c/c.js'), baseEnv({
+    worker.fetch(new Request('https://econ99.certifiable.media/c/c.js'), baseEnv({
       COUNTER: { fetch: async () => new Response('err', { status: 503 }) },
     }))
   );
@@ -52,7 +52,7 @@ test('a 5xx from the counter logs counter.failed and passes response through', a
 test('an unexpected throw logs unhandled by error name only (never message text)', async () => {
   const { default: worker } = await import('../worker/index.js');
   const [, lines] = await capture(() =>
-    worker.fetch(new Request('https://economic-alternatives.certifiable.media/c/count'), baseEnv({
+    worker.fetch(new Request('https://econ99.certifiable.media/c/count'), baseEnv({
       COUNTER: { fetch: async () => { throw new TypeError('sensitive payload'); } },
     })).catch(() => null)
   );
@@ -63,7 +63,7 @@ test('an unexpected throw logs unhandled by error name only (never message text)
 test('a healthy request logs nothing', async () => {
   const { default: worker } = await import('../worker/index.js');
   const [res, lines] = await capture(() =>
-    worker.fetch(new Request('https://economic-alternatives.certifiable.media/c/count'), baseEnv())
+    worker.fetch(new Request('https://econ99.certifiable.media/c/count'), baseEnv())
   );
   assert.equal(res.status, 200);
   assert.deepEqual(lines, []);

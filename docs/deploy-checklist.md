@@ -1,18 +1,15 @@
 # Live deploy checklist
 
-Everything in this repository is built, tested, and verified locally. Five short owner steps remain before pushing to production:
+Everything in `derickca/econ99` is built, tested, and verified locally for production at `https://econ99.certifiable.media`. Four one-time infrastructure steps bring the site live:
 
-1. **Choose the production domain and repo name:**
-   - Current placeholder hostname: `economic-alternatives.certifiable.media` (set in `wrangler.toml`, `scripts/build.mjs`, `scripts/smoke.mjs`, and `.github/workflows/deploy.yml`).
-   - Update that hostname once decided, run `npm run build && npm test`, and commit `site-src/lastmod.json` and `worker/etags.json`.
-2. **Create the GitHub repository and push:**
-   - Create the repo under `derickca/` (for example `derickca/economic-alternatives`) and push `main`.
-   - Add repo Actions secrets: `CLOUDFLARE_API_TOKEN` (scoped to this Worker, its custom domain route, and its audit queue) and `CLOUDFLARE_ACCOUNT_ID`.
-3. **Provision Cloudflare resources once:**
-   - Create queue `audit-economic-alternatives` (bound as `AUDIT` in `wrangler.toml`).
-   - Confirm zone HTML-rewriting features (Email Obfuscation, Rocket Loader) are off so weak ETags survive compression (`EV-PAGE-46`), and record the zone's managed `robots.txt` setting.
-4. **Register the site in MemberSpark Admin:**
-   - Add the hostname to MemberSpark's counter so `/c/c.js` and `/c/count` record visits (`EV-PAGE-40`).
-5. **Attach the self-hosted runner on Certifiable99 and deploy:**
-   - Register the repo's self-hosted runner with labels `[self-hosted, linux, economic-alternatives]` (per `standards/engineering/self-hosted-runners.html`), then trigger `.github/workflows/deploy.yml`.
-   - Confirm `node scripts/smoke.mjs` prints `ok` on every route and freshness header.
+1. **Provision Cloudflare queue and confirm zone settings:**
+   - Create queue `audit-econ99` (bound as `AUDIT` in `wrangler.toml`, used by the daily `29 9 * * *` `watch.planted` cron).
+   - Confirm zone HTML-rewriting features (Email Obfuscation, Rocket Loader) stay off on `certifiable.media` so weak ETags survive compression (`EV-PAGE-46`), and confirm the zone's managed `robots.txt` setting is recorded.
+2. **Register the hostname in MemberSpark Admin:**
+   - Add `econ99.certifiable.media` to MemberSpark so `/c/c.js` and `/c/count` (bound via `COUNTER` → `memberspark` service binding) record visits (`EV-PAGE-40`).
+3. **Add GitHub Actions secrets on `derickca/econ99`:**
+   - `CLOUDFLARE_API_TOKEN` (scoped to Worker `econ99-site`, custom-domain route `econ99.certifiable.media`, and queue `audit-econ99`).
+   - `CLOUDFLARE_ACCOUNT_ID`.
+4. **Attach the self-hosted runner on Certifiable99 and trigger deploy:**
+   - Register a runner on `derickca/econ99` with labels `[self-hosted, linux, econ99]` (per `agents-policy/standards/engineering/self-hosted-runners.html`).
+   - Trigger `.github/workflows/deploy.yml` (which builds, runs all 185 tests, verifies `check:pin` and `check:log`, deploys `econ99-site` via `npx wrangler deploy`, and runs `node scripts/smoke.mjs` read-back against `https://econ99.certifiable.media`).

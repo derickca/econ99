@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.join(repo, 'site');
-const BASE = 'https://economic-alternatives.certifiable.media';
+const BASE = 'https://econ99.certifiable.media';
 const read = f => fs.readFileSync(path.join(site, f), 'utf8');
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(d =>
   d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]

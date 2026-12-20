@@ -1,10 +1,9 @@
-name = "economic-alternatives-site"
+name = "econ99-site"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
 preview_urls = false
-# Set your final production domain once chosen before the first deploy:
-routes = [{ pattern = "economic-alternatives.certifiable.media", custom_domain = true }]
+routes = [{ pattern = "econ99.certifiable.media", custom_domain = true }]
 
 [assets]
 directory = "./site"
@@ -24,4 +23,4 @@ crons = ["29 9 * * *"]
 
 [[queues.producers]]
 binding = "AUDIT"
-queue = "audit-economic-alternatives"
+queue = "audit-econ99"

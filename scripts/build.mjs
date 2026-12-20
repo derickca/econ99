@@ -1,4 +1,4 @@
-// Builds the Economic Alternatives static-first website from data/catalog.json into site/.
+// Builds the Econ99 static-first website from data/catalog.json into site/.
 // Produces fingerprinted assets, self-hosted fonts, PNG/ICO icons, 1200x630 social splash,
 // per-page lastmod.json + sitemap.xml, robots.txt, _headers, and worker/etags.json.
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { markPng, encodeIco, splashPng, markSvgString } from './raster.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.env.EA_OUT_DIR || path.join(repo, 'site');
-const BASE = (process.env.EA_BASE_URL || 'https://economic-alternatives.certifiable.media').replace(/\/$/, '');
+const BASE = (process.env.EA_BASE_URL || 'https://econ99.certifiable.media').replace(/\/$/, '');
 
 const data = JSON.parse(fs.readFileSync(path.join(repo, 'data/catalog.json'), 'utf8'));
 const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'design-system/tokens.json'), 'utf8'));
@@ -106,7 +106,7 @@ const svgHref = writeHashed('icon', 'svg', iconSvg);
 const manifestBuf = Buffer.from(JSON.stringify({
   id: '/',
   name: data.siteName,
-  short_name: 'Econ Alt',
+  short_name: 'Econ99',
   start_url: '/',
   display: 'standalone',
   background_color: GROUND,
@@ -189,7 +189,7 @@ ${url ? `<meta property="og:type" content="website">
 <meta property="og:image" content="${BASE}/og/splash.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Economic Alternatives emblem and comparison coordinate chart on warm paper">
+<meta property="og:image:alt" content="Econ99 emblem and comparison coordinate chart on warm paper">
 <meta name="twitter:card" content="summary_large_image">
 ` : ''}<script src="${themeSrc}"></script>
 <link rel="preload" href="${fontUrl['/fonts/ibm-plex-sans-400.woff2']}" as="font" type="font/woff2" crossorigin>
@@ -259,7 +259,7 @@ function buildHome() {
 
   const body = `<div class="col">
     <h1>Models</h1>
-    <p class="lede">${data.families.length} economic families covering ${data.models.length} distinct models and ${sortedCases.length} real-world cases—from Vienna public apartments to Soviet Gosplan. As of ${esc(data.asOf)}.</p>
+    <p class="lede">${esc(data.siteName)} catalogs ${data.families.length} economic families, ${data.models.length} distinct models, and ${sortedCases.length} real-world cases exploring how an economy can work for everyone—from Vienna public apartments to Soviet Gosplan. As of ${esc(data.asOf)}.</p>
   </div>
   <div class="search-bar jsonly-flex">
     <label class="sr" for="home-search">Filter families and models</label>
@@ -271,7 +271,7 @@ function buildHome() {
 
   writePage('/', layout({
     title: 'Models',
-    desc: `${data.families.length} families covering ${data.models.length} economic models and ${sortedCases.length} real-world cases beyond standard capitalism.`,
+    desc: `${data.siteName} catalogs ${data.families.length} families, ${data.models.length} economic models, and ${sortedCases.length} real-world cases exploring how an economy can work for everyone.`,
     url: '/',
     body,
     current: '/',

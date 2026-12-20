@@ -1,6 +1,8 @@
-# Economic Alternatives
+# Econ99
 
-A static-first reference site cataloging alternative economic systems alongside standard capitalism: 11 broad families, 46 distinct models, 52+ verified real-world cases (covering working institutions, structural strains, repeals, and historical failures), and 6 unresolved debates among named economists and historians.
+A static-first reference site exploring how societies build an economy that works for everyone—cataloging 11 broad economic families, 46 distinct models, 54 verified real-world cases (covering working institutions, structural strains, repeals, and historical failures), and 6 unresolved debates alongside standard capitalism.
+
+Live site: `https://econ99.certifiable.media`
 
 ## Architecture
 

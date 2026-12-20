@@ -14,17 +14,16 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, linux, economic-alternatives]
+    runs-on: [self-hosted, linux, econ99]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: npm run build
+      - run: npm test
       - name: Check app-kit pin (AK-4)
         run: npm run check:pin
       - name: Check central logging (AK-4)
         run: npm run check:log
-      - name: Run data and standards checks
-        run: node --test tests/data.test.mjs tests/freshness.test.mjs
       - name: Deploy Worker and static assets (production)
         run: npx wrangler deploy
         env:

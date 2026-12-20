@@ -8,7 +8,7 @@ import { init } from '../vendor/app-kit/services/index.js';
 const COUNTER_PATHS = new Set(['/c/c.js', '/c/count']);
 const PAGE_CACHE = 'max-age=0, must-revalidate, public';
 
-const logFor = env => init({ product: 'economic-alternatives', log: { logging, queue: env.AUDIT } }).log;
+const logFor = env => init({ product: 'econ99', log: { logging, queue: env.AUDIT } }).log;
 
 async function counter(request, env, pathname, log) {
   const res = await env.COUNTER.fetch(request);

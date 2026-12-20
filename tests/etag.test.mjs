@@ -63,7 +63,7 @@ test('worker answers 304 without touching ASSETS on matching If-None-Match, and 
   const u = '/family/basic-services/';
   const calls = [];
 
-  const r304 = await worker.fetch(new Request(`https://economic-alternatives.certifiable.media${u}`, {
+  const r304 = await worker.fetch(new Request(`https://econ99.certifiable.media${u}`, {
     headers: { 'if-none-match': e[u] },
   }), mockEnv(calls));
   assert.equal(r304.status, 304);
@@ -71,7 +71,7 @@ test('worker answers 304 without touching ASSETS on matching If-None-Match, and 
   assert.equal(await r304.text(), '');
   assert.equal(calls.length, 0);
 
-  const r200 = await worker.fetch(new Request(`https://economic-alternatives.certifiable.media${u}`), mockEnv(calls));
+  const r200 = await worker.fetch(new Request(`https://econ99.certifiable.media${u}`), mockEnv(calls));
   assert.equal(r200.status, 200);
   assert.equal(r200.headers.get('etag'), e[u]);
   assert.equal(r200.headers.get('cache-control'), 'max-age=0, must-revalidate, public');

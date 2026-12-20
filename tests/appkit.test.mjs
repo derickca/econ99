@@ -49,6 +49,6 @@ test('any edit or extra file inside vendor/app-kit is caught', async () => {
 test('branch test workflow runs on self-hosted runner with no deploy secrets', () => {
   const y = fs.readFileSync(path.join(repo, '.github/workflows/test.yml'), 'utf8');
   assert.match(y, /branches-ignore:\s*\[\s*main\s*\]/);
-  assert.match(y, /runs-on:\s*\[\s*self-hosted,\s*linux,\s*economic-alternatives\s*\]/);
+  assert.match(y, /runs-on:\s*\[\s*self-hosted,\s*linux,\s*econ99\s*\]/);
   assert.doesNotMatch(y, /secrets\.|wrangler|smoke/i);
 });

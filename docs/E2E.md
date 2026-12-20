@@ -32,7 +32,7 @@ Testing record under `agents-policy/standards/engineering/test-build-release.htm
   ```
 - **Production read-back smoke check (runs in `.github/workflows/deploy.yml` after deploy):**
   ```bash
-  node scripts/smoke.mjs https://economic-alternatives.certifiable.media
+  node scripts/smoke.mjs https://econ99.certifiable.media
   ```
 
 ## Visual screenshot gate (`TBR-4`, `EV-PAGE-67`)

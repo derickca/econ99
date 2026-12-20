@@ -2,7 +2,7 @@
 // Usage: node scripts/smoke.mjs [base-url]
 import { retryFetch } from './retry.mjs';
 
-const base = (process.argv[2] || 'https://economic-alternatives.certifiable.media').replace(/\/$/, '');
+const base = (process.argv[2] || 'https://econ99.certifiable.media').replace(/\/$/, '');
 const checks = [
   ['/', 200, '<title>'],
   ['/family/basic-services/', 200, '<title>'],
