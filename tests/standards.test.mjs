@@ -112,7 +112,7 @@ test('_headers: pages revalidate, fingerprinted assets are immutable per file wi
   for (const f of files) {
     assert.ok(h.includes(`/assets/${f}\n  Cache-Control: public, max-age=31536000, immutable`), `missing immutable rule for ${f}`);
   }
-  for (const p of ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/sources/*', '/about/*']) {
+  for (const p of ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*']) {
     assert.ok(h.includes(`${p}\n  Cache-Control: max-age=0, must-revalidate, public`), `missing page rule for ${p}`);
   }
 });
@@ -152,7 +152,7 @@ test('every page title is unique and fits in 30 characters (EV-PAGE-75, EV-PAGE-
 });
 
 test('detail pages carry structural breadcrumbs as the first main element (EV-PAGE-61)', () => {
-  for (const sample of ['family/basic-services/index.html', 'model/community-land-trusts/index.html', 'case/soviet-gosplan/index.html']) {
+  for (const sample of ['family/basic-services/index.html', 'model/community-land-trusts/index.html', 'case/soviet-gosplan/index.html', 'citation/trekonomics/index.html']) {
     const h = read(sample);
     assert.match(h, /<main class="wrap">\s*<nav class="crumbs" aria-label="Breadcrumb">/, sample);
   }
@@ -160,7 +160,7 @@ test('detail pages carry structural breadcrumbs as the first main element (EV-PA
 
 test('docs/words.md lists the product vocabulary (EV-PAGE-99)', () => {
   const w = fs.readFileSync(path.join(repo, 'docs/words.md'), 'utf8');
-  for (const word of ['Family', 'Model', 'Case', 'Debate', 'Map', 'Sources', 'Failed', 'Ended', 'Mixed', 'Active']) {
+  for (const word of ['Family', 'Model', 'Case', 'Debate', 'Map', 'Citations', 'Observed', 'Debated', 'Theory', 'Fiction', 'Failed', 'Ended', 'Mixed', 'Active']) {
     assert.match(w, new RegExp(`^- \\*\\*${word}\\*\\*`, 'm'), word);
   }
 });

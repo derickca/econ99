@@ -148,9 +148,19 @@
   }
 
   function buildPickerOptions(selectedId) {
-    var builtIn = '<optgroup label="Built-in models">' + payload.presets.map(function (p) {
+    var realPresets = payload.presets.filter(function (p) { return !p.fiction; });
+    var fictionPresets = payload.presets.filter(function (p) { return Boolean(p.fiction); });
+
+    var builtIn = '<optgroup label="Real-world &amp; proposed models">' + realPresets.map(function (p) {
       return '<option value="' + esc(p.id) + '"' + (p.id === selectedId ? ' selected' : '') + '>' + esc(p.title) + '</option>';
     }).join('') + '</optgroup>';
+
+    var fictionHtml = '';
+    if (fictionPresets.length) {
+      fictionHtml = '<optgroup label="Imagined futures (Fiction)">' + fictionPresets.map(function (p) {
+        return '<option value="' + esc(p.id) + '"' + (p.id === selectedId ? ' selected' : '') + '>' + esc(p.title) + '</option>';
+      }).join('') + '</optgroup>';
+    }
 
     var saved = '';
     if (customModels.length) {
@@ -158,17 +168,20 @@
         return '<option value="' + esc(c.id) + '"' + (c.id === selectedId ? ' selected' : '') + '>' + esc(c.title) + ' (Saved)</option>';
       }).join('') + '</optgroup>';
     }
-    return builtIn + saved;
+    return builtIn + fictionHtml + saved;
   }
 
   function renderEvidenceItem(item) {
-    var citeHtml = item.caseSlug
-      ? '<a class="cite-link" href="/case/' + esc(item.caseSlug) + '/">Source: ' + esc(item.citeLabel) + ' →</a>'
-      : '<a class="cite-link" href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener">Source: ' + esc(item.citeLabel) + ' ↗</a>';
+    var evClass = String(item.evidence || 'Observed').toLowerCase();
+    var citeHref = '/citation/' + esc(item.citationSlug) + '/';
+    var citeHtml = '<a class="cite-link" href="' + citeHref + '">' + esc(item.citeLabel) + ' →</a>';
 
     return '<li class="ev-item">' +
       '<div class="ev-top">' +
-        '<span class="cat-tag">' + esc(item.category) + '</span>' +
+        '<span class="ev-tags">' +
+          '<span class="cat-tag">' + esc(item.category) + '</span>' +
+          '<span class="ev-badge ' + evClass + '">' + esc(item.evidence || 'Observed') + '</span>' +
+        '</span>' +
         citeHtml +
       '</div>' +
       '<p class="ev-text">' + esc(item.text) + '</p>' +
@@ -176,11 +189,15 @@
   }
 
   function renderHeadCard(key, side) {
-    var isCustomSaved = !presetById[side.sourceId] && Boolean(getModelById(side.sourceId));
-    var storiesHref = presetById[side.sourceId] ? '/cases/?model=' + encodeURIComponent(side.sourceId) : '/cases/';
+    var preset = presetById[side.sourceId];
+    var isFiction = Boolean(preset && preset.fiction && !side.dirty);
+    var isCustomSaved = !preset && Boolean(getModelById(side.sourceId));
+    var storiesLinkHtml = isFiction
+      ? '<a class="card-link" href="/citations/?evidence=Fiction">Fiction citations →</a>'
+      : '<a class="card-link" href="' + (preset ? '/cases/?model=' + encodeURIComponent(side.sourceId) : '/cases/') + '">Stories →</a>';
     var badge = side.dirty
       ? '<span class="status mixed">Edited</span>'
-      : (isCustomSaved ? '<span class="status active">Saved locally</span>' : '');
+      : (isFiction ? '<span class="ev-badge fiction">Fiction</span>' : (isCustomSaved ? '<span class="status active">Saved locally</span>' : ''));
 
     var saveFormHtml = '';
     if (side.saving) {
@@ -215,7 +232,7 @@
         (side.dirty || side.editing ? '<button type="button" class="btn" data-open-save="' + key + '">Save custom</button>' : '') +
         (side.dirty ? '<button type="button" class="btn" data-reset-side="' + key + '">Reset</button>' : '') +
         (isCustomSaved && !side.dirty ? '<button type="button" class="btn" data-delete-custom="' + key + '">Delete saved</button>' : '') +
-        '<a class="card-link" href="' + storiesHref + '">Stories →</a>' +
+        storiesLinkHtml +
       '</div>' +
       saveFormHtml +
     '</section>';

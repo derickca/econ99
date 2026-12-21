@@ -13,6 +13,7 @@ const BASE = (process.env.EA_BASE_URL || 'https://econ99.certifiable.media').rep
 
 const data = JSON.parse(fs.readFileSync(path.join(repo, 'data/catalog.json'), 'utf8'));
 const exploreData = JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'));
+const citationsData = JSON.parse(fs.readFileSync(path.join(repo, 'data/citations.json'), 'utf8'));
 const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'design-system/tokens.json'), 'utf8'));
 
 const esc = s => String(s)
@@ -31,6 +32,8 @@ const shortTitle = (s, n = 30) => {
 const familyById = Object.fromEntries(data.families.map(f => [f.id, f]));
 const modelBySlug = Object.fromEntries(data.models.map(m => [m.slug, m]));
 const presetById = Object.fromEntries(exploreData.presets.map(p => [p.id, p]));
+const citationBySlug = Object.fromEntries(citationsData.citations.map(c => [c.slug, c]));
+const citationByUrl = Object.fromEntries(citationsData.citations.map(c => [c.url, c]));
 const modelsByFamily = Object.fromEntries(data.families.map(f => [f.id, []]));
 for (const m of data.models) {
   if (!modelsByFamily[m.family]) throw new Error(`Unknown family "${m.family}" on model "${m.slug}"`);
@@ -104,6 +107,7 @@ const startSrc = writeHashed('start', 'js', fs.readFileSync(path.join(repo, 'sit
 const exploreSrc = writeHashed('explore', 'js', fs.readFileSync(path.join(repo, 'site-src/explore.js'), 'utf8'));
 const storiesSrc = writeHashed('stories', 'js', fs.readFileSync(path.join(repo, 'site-src/stories.js'), 'utf8'));
 const quizSrc = writeHashed('quiz', 'js', fs.readFileSync(path.join(repo, 'site-src/quiz.js'), 'utf8'));
+const citationsSrc = writeHashed('citations', 'js', fs.readFileSync(path.join(repo, 'site-src/citations.js'), 'utf8'));
 
 // Icons, manifest, and 1200x630 splash (EV-PAGE-6..12)
 const GROUND = tokens.color.tokens.find(t => t.name === 'ground').value.light;
@@ -184,6 +188,11 @@ function statusPill(c) {
   return `<span class="status ${c.status}">${esc(c.statusNote)}</span>`;
 }
 
+function evBadgeHtml(level) {
+  const safe = String(level || 'Observed');
+  return `<span class="ev-badge ${esc(safe.toLowerCase())}">${esc(safe)}</span>`;
+}
+
 function shapeLegendHtml({ includeBaseline = false } = {}) {
   return `<div class="legend" aria-label="Symbol key">
     <span class="legend-item"><span class="dot diamond targeted" aria-hidden="true"></span> Market tweaks</span>
@@ -249,7 +258,7 @@ ${body}
     <p>${esc(data.siteName)} · As of ${esc(data.asOf)}</p>
     <nav aria-label="Footer">
       <a href="/about/">About</a>
-      <a href="/sources/">Sources</a>
+      <a href="/citations/">Citations</a>
     </nav>
   </div>
 </footer>
@@ -323,7 +332,7 @@ function renderParagraphs(text) {
 function buildStart() {
   const startPayload = {
     questions: START_QUESTIONS,
-    presets: exploreData.presets.map(p => ({
+    presets: exploreData.presets.filter(p => !p.fiction).map(p => ({
       id: p.id,
       title: p.title,
       short: p.short,
@@ -407,10 +416,8 @@ function buildExplore() {
   const right = presetById[exploreData.defaultRight];
 
   const renderEvItem = item => {
-    const cite = item.caseSlug
-      ? `<a class="cite-link" href="/case/${esc(item.caseSlug)}/">Source: ${esc(item.citeLabel)} →</a>`
-      : `<a class="cite-link" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener">Source: ${esc(item.citeLabel)} ↗</a>`;
-    return `<li class="ev-item"><div class="ev-top"><span class="cat-tag">${esc(item.category)}</span>${cite}</div><p class="ev-text">${esc(item.text)}</p></li>`;
+    const cite = `<a class="cite-link" href="/citation/${esc(item.citationSlug)}/">${esc(item.citeLabel)} →</a>`;
+    return `<li class="ev-item"><div class="ev-top"><span class="ev-tags"><span class="cat-tag">${esc(item.category)}</span>${evBadgeHtml(item.evidence)}</span>${cite}</div><p class="ev-text">${esc(item.text)}</p></li>`;
   };
 
   const fallbackBlocks = exploreData.blocks.map(blk => {
@@ -433,12 +440,15 @@ function buildExplore() {
     defaultLeft: exploreData.defaultLeft,
     defaultRight: exploreData.defaultRight,
     categories: exploreData.categories,
+    evidenceLevels: exploreData.evidenceLevels,
     blocks: exploreData.blocks,
     presets: exploreData.presets.map(p => ({
       id: p.id,
       title: p.title,
       short: p.short,
       tagline: p.tagline,
+      fiction: Boolean(p.fiction),
+      inStories: p.inStories !== false && !p.fiction,
       blocks: p.blocks,
       strengths: p.strengths,
       risks: p.risks,
@@ -468,7 +478,7 @@ function buildExplore() {
 
   writePage('/explore/', layout({
     title: 'Explore',
-    desc: 'Compare Standard Capitalism side by side against Democratic Socialism or any other economic model, edit building blocks, and save custom mixes.',
+    desc: 'Compare Standard Capitalism side by side against Democratic Socialism, other real models, or imagined sci-fi futures.',
     url: '/explore/',
     body,
     current: '/explore/',
@@ -478,6 +488,7 @@ function buildExplore() {
 
 // 3. STORIES PAGE (/cases/) & INDIVIDUAL STORY PAGES (/case/<slug>/)
 function buildCases() {
+  const storyPresets = exploreData.presets.filter(p => p.inStories !== false && !p.fiction);
   const defaultModel = presetById[exploreData.defaultStoriesModel];
   const renderStoryCard = c => `<article class="card">
     <div>
@@ -510,7 +521,7 @@ function buildCases() {
 
   const payload = {
     defaultModel: exploreData.defaultStoriesModel,
-    presets: exploreData.presets.map(p => ({
+    presets: storyPresets.map(p => ({
       id: p.id,
       title: p.title,
       short: p.short,
@@ -538,7 +549,7 @@ function buildCases() {
     <div class="picker-bar" style="margin:0 0 0.5rem">
       <label class="picker-label" for="stories-model">Stories about</label>
       <select class="select model-select" id="stories-model" style="flex:0 1 auto">
-        ${exploreData.presets.map(p => `<option value="${esc(p.id)}"${p.id === defaultModel.id ? ' selected' : ''}>${esc(p.title)}</option>`).join('')}
+        ${storyPresets.map(p => `<option value="${esc(p.id)}"${p.id === defaultModel.id ? ' selected' : ''}>${esc(p.title)}</option>`).join('')}
       </select>
       <a class="btn" id="stories-explore-link" href="/explore/?left=capitalism&amp;right=democratic-socialism">Compare Capitalism in Explore →</a>
     </div>
@@ -583,7 +594,9 @@ function buildCases() {
   for (const c of sortedCases) {
     const fams = (c.families || []).map(id => familyById[id]).filter(Boolean);
     const mods = (c.models || []).map(slug => modelBySlug[slug]).filter(Boolean);
-    const matchingPresets = exploreData.presets.filter(
+    const cit = citationByUrl[c.sourceUrl];
+    if (!cit) throw new Error(`Missing citation for case ${c.slug} (${c.sourceUrl})`);
+    const matchingPresets = storyPresets.filter(
       p => p.goodStories.includes(c.slug) || p.hardStories.includes(c.slug)
     );
     const related = balancedCases
@@ -623,8 +636,9 @@ function buildCases() {
         ${mods.length ? `<p class="muted">Deeper models: ${mods.map(m => `<a href="/model/${m.slug}/">${esc(m.title)}</a>`).join(' · ')}</p>` : ''}
       </div>
       <div class="fact-box">
-        <div class="fact-label">Verified source</div>
-        <p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceName)}</a></p>
+        <div class="fact-label">Citation</div>
+        <p class="cit-head-meta">${evBadgeHtml(cit.evidence)}<span class="muted">${esc(cit.outlet)}</span></p>
+        <p><a class="card-link" href="/citation/${esc(cit.slug)}/">${esc(cit.title)} →</a></p>
       </div>
     </div>
 
@@ -662,7 +676,7 @@ function buildQuiz() {
       label: b.label,
       options: b.options.map(o => ({ id: o.id, label: o.label })),
     })),
-    presets: exploreData.presets.map(p => ({
+    presets: exploreData.presets.filter(p => !p.fiction).map(p => ({
       id: p.id,
       title: p.title,
       short: p.short,
@@ -858,33 +872,203 @@ function buildModels() {
   }
 }
 
-// 7. SOURCES REGISTRY (/sources/)
-function buildSources() {
-  const byUrl = new Map();
+// 7. CITATIONS LIBRARY (/citations/) & INDIVIDUAL CITATION PAGES (/citation/<slug>/)
+function buildCitations() {
+  const catOrder = Object.fromEntries(exploreData.categories.map((c, i) => [c, i]));
+  const exploreUsesBySlug = Object.fromEntries(citationsData.citations.map(c => [c.slug, []]));
+  const storyUsesBySlug = Object.fromEntries(citationsData.citations.map(c => [c.slug, []]));
+
   for (const c of sortedCases) {
-    if (!byUrl.has(c.sourceUrl)) byUrl.set(c.sourceUrl, { name: c.sourceName, url: c.sourceUrl, cases: [] });
-    byUrl.get(c.sourceUrl).cases.push(c);
+    const cit = citationByUrl[c.sourceUrl];
+    if (cit) storyUsesBySlug[cit.slug].push(c);
   }
-  const rows = [...byUrl.values()].sort((a, b) => a.name.localeCompare(b.name));
 
-  const body = `<div>
-    <h1>Sources</h1>
-    <p class="lede">Every verified external reference cited across our real-world stories.</p>
+  for (const p of exploreData.presets) {
+    for (const [kind, list] of [['Strength', p.strengths], ['Risk', p.risks]]) {
+      for (const item of list) {
+        if (!exploreUsesBySlug[item.citationSlug]) {
+          throw new Error(`Unknown citationSlug "${item.citationSlug}" on preset "${p.id}"`);
+        }
+        exploreUsesBySlug[item.citationSlug].push({
+          scope: 'preset',
+          presetId: p.id,
+          presetTitle: p.title,
+          fiction: Boolean(p.fiction),
+          kind,
+          category: item.category,
+          evidence: item.evidence,
+          text: item.text,
+        });
+      }
+    }
+  }
+
+  // Also capture block-only citations so every citation shows where it is used in Explore
+  for (const b of exploreData.blocks) {
+    for (const o of b.options) {
+      for (const [kind, item] of [['Strength', o.strength], ['Risk', o.risk]]) {
+        if (!exploreUsesBySlug[item.citationSlug]) {
+          throw new Error(`Unknown citationSlug "${item.citationSlug}" on block "${b.id}.${o.id}"`);
+        }
+        const already = exploreUsesBySlug[item.citationSlug].some(u => u.text === item.text);
+        if (!already) {
+          exploreUsesBySlug[item.citationSlug].push({
+            scope: 'block',
+            blockLabel: `${b.label}: ${o.label}`,
+            kind,
+            category: item.category,
+            evidence: item.evidence,
+            text: item.text,
+          });
+        }
+      }
+    }
+  }
+
+  const evidenceOrder = { Observed: 0, Debated: 1, Theory: 2, Fiction: 3 };
+  const sortedCitations = [...citationsData.citations].sort((a, b) =>
+    (evidenceOrder[a.evidence] ?? 9) - (evidenceOrder[b.evidence] ?? 9) || a.title.localeCompare(b.title)
+  );
+
+  const citationCardsHtml = sortedCitations.map(cit => {
+    const uses = exploreUsesBySlug[cit.slug] || [];
+    const stories = storyUsesBySlug[cit.slug] || [];
+    const cats = [...new Set(uses.map(u => u.category))]
+      .sort((a, b) => (catOrder[a] ?? 99) - (catOrder[b] ?? 99));
+    const modelNames = [...new Set(uses.map(u => u.presetTitle || u.blockLabel).filter(Boolean))];
+    const storyTitles = stories.map(s => `${s.title} ${s.where}`);
+    const hay = [cit.title, cit.outlet, cit.evidence, cit.summary, ...cats, ...modelNames, ...storyTitles].join(' ');
+
+    return `<article class="card" data-cit-card data-ev="${esc(cit.evidence)}" data-cats="${esc(cats.join('|'))}" data-haystack="${esc(hay)}">
+      <div>
+        <div class="cit-head-meta">${evBadgeHtml(cit.evidence)}<span class="muted">${esc(cit.outlet)}</span></div>
+        <h3><a class="card-heading-link" href="/citation/${esc(cit.slug)}/">${esc(cit.title)}</a></h3>
+        <p>${esc(cit.summary)}</p>
+        ${cats.length ? `<div class="ev-tags">${cats.map(cat => `<span class="cat-tag">${esc(cat)}</span>`).join('')}</div>` : ''}
+      </div>
+      <div class="card-foot">
+        <a class="card-link" href="/citation/${esc(cit.slug)}/">Explore citation →</a>
+      </div>
+    </article>`;
+  }).join('');
+
+  const evChips = ['All', ...citationsData.evidenceLevels].map(ev =>
+    `<button type="button" class="chip" data-ev-filter="${esc(ev)}" aria-pressed="${ev === 'All' ? 'true' : 'false'}">${esc(ev)}</button>`
+  ).join('');
+
+  const catOptions = exploreData.categories.map(c =>
+    `<option value="${esc(c)}">${esc(c)}</option>`
+  ).join('');
+
+  const libraryBody = `<div>
+    <h1>Citations</h1>
+    <p class="lede">Every study, report, blueprint, and sci-fi reference cited on Econ99. Open any citation to read its summary and see where it appears across the site.</p>
+    <div class="ev-legend" aria-label="Evidence levels">
+      <span class="ev-legend-item">${evBadgeHtml('Observed')} Real-world data</span>
+      <span class="ev-legend-item">${evBadgeHtml('Debated')} Conflicting studies</span>
+      <span class="ev-legend-item">${evBadgeHtml('Theory')} Untested blueprint</span>
+      <span class="ev-legend-item">${evBadgeHtml('Fiction')} Imagined future</span>
+    </div>
   </div>
-  <ol class="list-clean">
-    ${rows.map(r => `<li class="src-item">
-      <p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></p>
-      <p class="muted">Cited by: ${r.cases.map(c => `<a href="/case/${c.slug}/">${esc(c.title)}</a>`).join(', ')}</p>
-    </li>`).join('')}
-  </ol>`;
 
-  writePage('/sources/', layout({
-    title: 'Sources',
-    desc: 'Verified external sources cited across every real-world story on Econ99.',
-    url: '/sources/',
-    body,
+  <div class="search-bar jsonly jsonly-flex">
+    <label class="sr" for="citations-search">Search citations</label>
+    <input class="input" id="citations-search" type="search" placeholder="Search titles, publishers, places, or topics..." autocomplete="off">
+    <label class="sr" for="citations-cat">Filter by topic</label>
+    <select class="select" id="citations-cat">
+      <option value="">All topics</option>
+      ${catOptions}
+    </select>
+    <button type="button" class="btn" id="citations-reset">Reset</button>
+  </div>
+
+  <div class="chips jsonly jsonly-flex" role="group" aria-label="Filter by evidence type">${evChips}</div>
+  <p class="muted jsonly" id="citations-status" aria-live="polite"></p>
+
+  <div class="grid-2">${citationCardsHtml}</div>
+  <div id="citations-empty" class="panel hidden"><p class="muted">No citations match those filters. Try clearing your search or picking All.</p></div>
+  <div class="pager-bar jsonly jsonly-flex">
+    <button type="button" class="btn hidden" id="citations-more">Show more</button>
+  </div>`;
+
+  writePage('/citations/', layout({
+    title: 'Citations',
+    desc: 'Search and filter every study, policy report, economic blueprint, and sci-fi reference cited across Econ99.',
+    url: '/citations/',
+    body: libraryBody,
     current: null,
+    script: citationsSrc,
   }));
+
+  // Individual citation pages (/citation/<slug>/) with structural breadcrumbs
+  for (const cit of sortedCitations) {
+    const uses = exploreUsesBySlug[cit.slug] || [];
+    const stories = storyUsesBySlug[cit.slug] || [];
+
+    const exploreSection = uses.length
+      ? `<section class="group-block">
+          <h2>Cited in Explore</h2>
+          <ul class="ev-list">
+            ${uses.map(u => {
+              const targetHref = u.scope === 'preset'
+                ? `/explore/?left=capitalism&amp;right=${esc(u.presetId === 'capitalism' ? 'democratic-socialism' : u.presetId)}`
+                : '/explore/';
+              const linkLabel = u.scope === 'preset' ? u.presetTitle : `Building block (${u.blockLabel})`;
+              const kindClass = u.kind === 'Strength' ? 'active' : 'mixed';
+              return `<li class="ev-item">
+                <div class="ev-top">
+                  <span class="ev-tags">
+                    <span class="status ${kindClass}">${esc(u.kind)}</span>
+                    <span class="cat-tag">${esc(u.category)}</span>
+                    ${evBadgeHtml(u.evidence)}
+                  </span>
+                  <a class="cite-link" href="${targetHref}">${esc(linkLabel)} →</a>
+                </div>
+                <p class="ev-text">${esc(u.text)}</p>
+              </li>`;
+            }).join('')}
+          </ul>
+        </section>`
+      : '';
+
+    const storiesSection = stories.length
+      ? `<section class="group-block">
+          <h2>Cited in Stories</h2>
+          <div class="grid-2">
+            ${stories.map(c => `<article class="card">
+              <div>
+                <p class="meta-line">${esc(c.where)} · ${esc(c.years)}</p>
+                <p>${statusPill(c)}</p>
+                <h3><a class="card-heading-link" href="/case/${esc(c.slug)}/">${esc(c.title)}</a></h3>
+                <p>${esc(c.summary)}</p>
+              </div>
+              <div class="card-foot"><a class="card-link" href="/case/${esc(c.slug)}/">Read full story →</a></div>
+            </article>`).join('')}
+          </div>
+        </section>`
+      : '';
+
+    const detailBody = `${breadcrumbs([{ label: 'Citations', href: '/citations/' }, { label: cit.title }])}
+    <div>
+      <div class="cit-head-meta">${evBadgeHtml(cit.evidence)}<span class="muted">${esc(cit.outlet)}</span></div>
+      <h1>${esc(cit.title)}</h1>
+      <p class="lede">${esc(cit.summary)}</p>
+      <div class="action-row">
+        <a class="btn primary" href="${esc(cit.url)}" target="_blank" rel="noopener">Open original (${esc(cit.outlet)}) ↗</a>
+        <a class="btn" href="/citations/">All citations</a>
+      </div>
+    </div>
+    ${exploreSection}
+    ${storiesSection}`;
+
+    writePage(`/citation/${cit.slug}/`, layout({
+      title: cit.title,
+      desc: `${cit.evidence} citation (${cit.outlet}): ${cit.summary}`,
+      url: `/citation/${cit.slug}/`,
+      body: detailBody,
+      current: null,
+    }));
+  }
 }
 
 // 8. ABOUT PAGE (/about/ — EV-PAGE-1..3)
@@ -916,7 +1100,7 @@ function buildAbout() {
     <div class="facts-dl">
       <div class="fact-box"><div class="fact-label">Fair market baseline</div><p>Standard capitalism sits right on <a href="/explore/">Explore</a> and <a href="/cases/">Stories</a>, showing both its breakthroughs and its blind spots.</p></div>
       <div class="fact-box"><div class="fact-label">Failures up front</div><p>Every model in <a href="/cases/">Stories</a> pairs places where it worked well beside places where it struggled or failed.</p></div>
-      <div class="fact-box"><div class="fact-label">Named sources</div><p>Every story cites a public external source collected in <a href="/sources/">Sources</a>.</p></div>
+      <div class="fact-box"><div class="fact-label">Evidence badges &amp; citations</div><p>Every claim is labeled Observed, Debated, Theory, or Fiction with its own page in <a href="/citations/">Citations</a>.</p></div>
       <div class="fact-box"><div class="fact-label">Private in your browser</div><p>Your custom models in <a href="/explore/">Explore</a> and answers in <a href="/quiz/">Quiz</a> stay private in your browser.</p></div>
     </div>
   </section>
@@ -926,11 +1110,11 @@ function buildAbout() {
     <p>Each page view logs the page URL, referring host, time, and rough region so we know what people read. We set no cookies and never store IP addresses.</p>
   </section>
 
-  <p><a href="/">Start</a> · <a href="/explore/">Explore</a> · <a href="/cases/">Stories</a> · <a href="/quiz/">Quiz</a> · <a href="/sources/">Sources</a></p>`;
+  <p><a href="/">Start</a> · <a href="/explore/">Explore</a> · <a href="/cases/">Stories</a> · <a href="/quiz/">Quiz</a> · <a href="/citations/">Citations</a></p>`;
 
   writePage('/about/', layout({
     title: 'About',
-    desc: `What ${data.siteName} covers, why capitalism spread, and how Explore, Stories, and Quiz stay balanced.`,
+    desc: `What ${data.siteName} covers, why capitalism spread, and how Explore, Stories, Quiz, and Citations stay balanced.`,
     url: '/about/',
     body,
     current: null,
@@ -960,7 +1144,7 @@ buildCases();
 buildQuiz();
 buildFamilies();
 buildModels();
-buildSources();
+buildCitations();
 buildAbout();
 buildNotFound();
 
@@ -969,7 +1153,7 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 
 // Static _headers (EV-PAGE-46..48, no /assets/* splat rule!)
 const pageRule = 'Cache-Control: max-age=0, must-revalidate, public';
-const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/sources/*', '/about/*', '/404.html'];
+const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/404.html'];
 const assetFiles = fs.readdirSync(path.join(out, 'assets')).sort();
 const iconRoutes = ['/icons/*', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest'];
 fs.writeFileSync(
@@ -1007,4 +1191,4 @@ for (const u of urls) {
 }
 fs.writeFileSync(path.join(repo, 'worker/etags.json'), JSON.stringify(etagMap, null, 2) + '\n');
 
-console.log(`Built ${urls.length} static pages (${exploreData.presets.length} Explore presets, ${sortedCases.length} stories, ${exploreData.quiz.questions.length} quiz questions) into ${path.relative(repo, out)}/`);
+console.log(`Built ${urls.length} static pages (${exploreData.presets.length} Explore presets, ${sortedCases.length} stories, ${citationsData.citations.length} citations, ${exploreData.quiz.questions.length} quiz questions) into ${path.relative(repo, out)}/`);

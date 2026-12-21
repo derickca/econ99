@@ -12,9 +12,13 @@ The words this site uses across headings, labels, navigation, and prose (EV-PAGE
 - **Case** — a real-world city, firm, cooperative, policy, or historical state inside Real World (fiction is never listed as a case).
 - **Debate** — an unresolved economic dispute showing named positions on both sides.
 - **Map** — the comparison chart inside Compare.
-- **Sources** — the deduplicated registry of external references cited by real-world stories.
+- **Citations** — the searchable library (`/citations/`) of every study, report, blueprint, and sci-fi reference, each with its own `/citation/<slug>/` page and breadcrumbs.
+- **Observed** — evidence badge for documented real-world data, trials, or history.
+- **Debated** — evidence badge for areas with genuine conflicting studies or mixed research findings.
+- **Theory** — evidence badge for serious proposed economic blueprints not yet tested at full scale.
+- **Fiction** — evidence badge for imagined sci-fi futures (explored only in Explore and Citations, never in Stories or Quiz).
 - **Failed** — status word for a case that collapsed from internal economic or institutional breakdown (worst state).
 - **Ended** — status word for a case halted externally, repealed, or closed (names the reason beside the word).
 - **Mixed** — status word for an active or historical case under clear structural strain or partial retreat.
 - **Active** — status word for a system operating today, paired with its primary scope or caveat.
-- **Standard capitalism** — the reference baseline plotted beside all families on Compare and summarized on Start and About.
+- **Standard capitalism** — the reference baseline plotted beside all models on Explore, Stories, and Start.

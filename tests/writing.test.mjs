@@ -68,15 +68,16 @@ const WATCHLIST = [
   /\bpublic-finance\s+economists\b/i,
 ];
 
-test('catalog.json and explore.json carry zero AI-slop watchlist words or stock phrases', () => {
+test('catalog.json, explore.json, and citations.json carry zero AI-slop watchlist words or stock phrases', () => {
   const sources = [
     ['catalog', JSON.parse(fs.readFileSync(path.join(repo, 'data/catalog.json'), 'utf8'))],
     ['explore', JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'))],
+    ['citations', JSON.parse(fs.readFileSync(path.join(repo, 'data/citations.json'), 'utf8'))],
   ];
   const strings = [];
   const collect = (node, p) => {
     if (typeof node === 'string') {
-      if (!p.endsWith('sourceUrl') && !p.endsWith('sourceName')) strings.push([p, node]);
+      if (!p.endsWith('sourceUrl') && !p.endsWith('sourceName') && !p.endsWith('.url')) strings.push([p, node]);
     } else if (Array.isArray(node)) {
       node.forEach((v, i) => collect(v, `${p}[${i}]`));
     } else if (node && typeof node === 'object') {
@@ -102,9 +103,9 @@ test('main pages never put catalog inventory counts inside prose sentences or he
     'cases/index.html',
     'quiz/index.html',
     'about/index.html',
-    'sources/index.html',
+    'citations/index.html',
   ];
-  const INVENTORY_PROSE = /\b(?:11|46|54|60|six|eleven)\s+(?:economic\s+)?(?:families|models|ways|cases|real-world|empirical|debates|unresolved|open|arguments|alternative)\b/i;
+  const INVENTORY_PROSE = /\b(?:11|46|54|60|69|six|eleven)\s+(?:economic\s+)?(?:families|models|ways|cases|real-world|empirical|debates|unresolved|open|arguments|alternative|citations)\b/i;
   const bad = [];
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(site, rel), 'utf8');
@@ -282,6 +283,10 @@ test('explore.json respects max 18 words per quiz option and max 25 words per se
   for (const q of exp.quiz.questions) {
     check(`quiz.${q.id}.prompt`, q.prompt, 18);
     for (const o of q.options) check(`quiz.${q.id}.${o.id}`, o.text, 18);
+  }
+  const citData = JSON.parse(fs.readFileSync(path.join(repo, 'data/citations.json'), 'utf8'));
+  for (const c of citData.citations) {
+    check(`citation.${c.slug}.summary`, c.summary, 25);
   }
   assert.deepEqual(bad, [], bad.join('\n'));
 });

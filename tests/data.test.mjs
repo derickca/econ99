@@ -70,21 +70,52 @@ test('every family has at least one linked model and one linked empirical case',
   }
 });
 
-test('explore.json defines 6 building blocks, valid preset stories, cited categorized Strengths/Risks, and all 10 quiz models win cleanly', () => {
+test('citations.json covers every catalog source with valid evidence badges and unique <=30-char titles', () => {
+  const citData = JSON.parse(fs.readFileSync(path.join(repo, 'data/citations.json'), 'utf8'));
+  assert.deepEqual(citData.evidenceLevels, ['Observed', 'Debated', 'Theory', 'Fiction']);
+  const validEv = new Set(citData.evidenceLevels);
+  const slugs = new Set();
+  const urls = new Set();
+  const titles = new Set();
+
+  for (const c of citData.citations) {
+    assert.ok(c.slug && !slugs.has(c.slug), `duplicate or missing citation slug: ${c.slug}`);
+    slugs.add(c.slug);
+    assert.ok(c.title && [...c.title].length <= 30, `citation title > 30 chars: ${c.title}`);
+    assert.ok(!titles.has(c.title), `duplicate citation title: ${c.title}`);
+    titles.add(c.title);
+    assert.ok(validEv.has(c.evidence), `invalid evidence "${c.evidence}" on ${c.slug}`);
+    assert.ok(c.outlet && c.outlet.length >= 2, `missing outlet on ${c.slug}`);
+    assert.ok(c.summary && c.summary.length >= 20, `missing summary on ${c.slug}`);
+    assert.match(c.url, /^https:\/\//, `citation ${c.slug} url must be HTTPS`);
+    assert.ok(!urls.has(c.url), `duplicate citation url: ${c.url}`);
+    urls.add(c.url);
+  }
+
+  for (const kase of data.cases) {
+    assert.ok(urls.has(kase.sourceUrl), `case ${kase.slug} sourceUrl missing from citations.json: ${kase.sourceUrl}`);
+  }
+});
+
+test('explore.json defines 6 building blocks, evidence badges, valid citations, isolated Fiction presets, and all 10 quiz models win cleanly', () => {
   const exp = JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'));
+  const citData = JSON.parse(fs.readFileSync(path.join(repo, 'data/citations.json'), 'utf8'));
   const caseSlugs = new Set(data.cases.map(c => c.slug));
+  const citSlugs = new Set(citData.citations.map(c => c.slug));
 
   assert.deepEqual(exp.categories, ['Innovation', 'Work', 'Housing', 'Care', 'Wealth', 'Conservation', 'Resilience', 'Control']);
+  assert.deepEqual(exp.evidenceLevels, ['Observed', 'Debated', 'Theory', 'Fiction']);
   const validCats = new Set(exp.categories);
+  const validEv = new Set(exp.evidenceLevels);
 
-  const checkEvidence = (loc, item) => {
+  const checkEvidence = (loc, item, expectedEv = null) => {
     assert.ok(item && typeof item === 'object', `${loc} must be an evidence object`);
     assert.ok(validCats.has(item.category), `${loc} has invalid category "${item.category}"`);
+    assert.ok(validEv.has(item.evidence), `${loc} has invalid evidence "${item.evidence}"`);
+    if (expectedEv) assert.equal(item.evidence, expectedEv, `${loc} must have evidence "${expectedEv}"`);
     assert.ok(item.text && item.text.length >= 15, `${loc} missing text`);
     assert.ok(item.citeLabel && item.citeLabel.length >= 3, `${loc} missing citeLabel`);
-    const hasCase = Boolean(item.caseSlug && caseSlugs.has(item.caseSlug));
-    const hasUrl = Boolean(item.sourceUrl && /^https:\/\//.test(item.sourceUrl));
-    assert.ok(hasCase || hasUrl, `${loc} needs valid caseSlug or https sourceUrl`);
+    assert.ok(item.citationSlug && citSlugs.has(item.citationSlug), `${loc} missing valid citationSlug "${item.citationSlug}"`);
   };
 
   assert.deepEqual(exp.blocks.map(b => b.id), ['ownership', 'housing', 'land', 'prices', 'governance', 'care']);
@@ -97,22 +128,32 @@ test('explore.json defines 6 building blocks, valid preset stories, cited catego
     }
   }
 
+  const fictionPresets = exp.presets.filter(p => p.fiction);
+  assert.ok(fictionPresets.length >= 2, 'expected >=2 Fiction presets in Explore');
+
   for (const p of exp.presets) {
     for (const b of exp.blocks) {
       assert.ok(optSets[b.id].has(p.blocks[b.id]), `preset ${p.id} has invalid ${b.id}: ${p.blocks[b.id]}`);
     }
     assert.ok(p.strengths.length >= 3 && p.risks.length >= 3, `preset ${p.id} needs >=3 strengths and >=3 risks`);
-    p.strengths.forEach((s, i) => checkEvidence(`preset.${p.id}.strengths[${i}]`, s));
-    p.risks.forEach((r, i) => checkEvidence(`preset.${p.id}.risks[${i}]`, r));
+    p.strengths.forEach((s, i) => checkEvidence(`preset.${p.id}.strengths[${i}]`, s, p.fiction ? 'Fiction' : null));
+    p.risks.forEach((r, i) => checkEvidence(`preset.${p.id}.risks[${i}]`, r, p.fiction ? 'Fiction' : null));
 
-    assert.ok(p.goodStories.length >= 2 && p.hardStories.length >= 2, `preset ${p.id} needs good and hard stories`);
-    for (const slug of [...p.goodStories, ...p.hardStories]) {
-      assert.ok(caseSlugs.has(slug), `preset ${p.id} references missing story ${slug}`);
+    if (p.fiction) {
+      assert.equal(p.inQuiz, false, `Fiction preset ${p.id} must never appear in Quiz`);
+      assert.equal(p.inStories, false, `Fiction preset ${p.id} must never appear in Stories`);
+      assert.deepEqual(p.goodStories, [], `Fiction preset ${p.id} must have no real-world stories`);
+      assert.deepEqual(p.hardStories, [], `Fiction preset ${p.id} must have no real-world stories`);
+    } else {
+      assert.ok(p.goodStories.length >= 2 && p.hardStories.length >= 2, `preset ${p.id} needs good and hard stories`);
+      for (const slug of [...p.goodStories, ...p.hardStories]) {
+        assert.ok(caseSlugs.has(slug), `preset ${p.id} references missing story ${slug}`);
+      }
     }
   }
 
   // Every quiz model must win cleanly when a synthetic persona picks its strongest options
-  const quizModels = exp.presets.filter(p => p.inQuiz).map(p => p.id);
+  const quizModels = exp.presets.filter(p => p.inQuiz && !p.fiction).map(p => p.id);
   assert.equal(quizModels.length, 10);
   for (const target of quizModels) {
     const scores = Object.fromEntries(quizModels.map(m => [m, 0]));

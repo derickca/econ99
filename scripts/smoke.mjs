@@ -12,6 +12,8 @@ const checks = [
   ['/model/community-land-trusts/', 200, '<title>'],
   ['/case/soviet-gosplan/', 200, '<title>'],
   ['/case/global-poverty-drop/', 200, '<title>'],
+  ['/citations/', 200, '<title>'],
+  ['/citation/trekonomics/', 200, '<title>'],
   ['/about/', 200, '<title>'],
   ['/sitemap.xml', 200, '<urlset'],
   ['/robots.txt', 200, 'Sitemap:'],

@@ -1,0 +1,562 @@
+{
+  "evidenceLevels": [
+    "Observed",
+    "Debated",
+    "Theory",
+    "Fiction"
+  ],
+  "citations": [
+    {
+      "slug": "banks-culture-notes",
+      "title": "A Few Notes on the Culture",
+      "outlet": "Iain M. Banks",
+      "evidence": "Fiction",
+      "summary": "Banks’s essay describing benevolent AI Minds running a post-scarcity society free of required human work.",
+      "url": "https://theculture.adactio.com/"
+    },
+    {
+      "slug": "abramitzky-kibbutzim",
+      "title": "Abramitzky on Kibbutzim",
+      "outlet": "Stanford / JEEA",
+      "evidence": "Observed",
+      "summary": "Long-term economic study showing how debt pressure pushed most Israeli kibbutzim from equal sharing to market pay.",
+      "url": "https://ranabr.people.stanford.edu/sites/g/files/sbiybj26066/files/media/file/ablp_jeea.pdf"
+    },
+    {
+      "slug": "aer-sf-rent-control",
+      "title": "AER SF Rent-Control Study",
+      "outlet": "American Economic Review",
+      "evidence": "Debated",
+      "summary": "Diamond, McQuade, and Qian found San Francisco rent caps kept tenants longer while cutting rental supply 15%.",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20181289"
+    },
+    {
+      "slug": "ajol-african-stokvels",
+      "title": "AJOL Stokvels Study",
+      "outlet": "African Journals Online",
+      "evidence": "Observed",
+      "summary": "Study of rotating community savings clubs mobilizing billions across South African neighborhoods.",
+      "url": "https://www.ajol.info/index.php/ft/article/view/186503"
+    },
+    {
+      "slug": "alaska-permanent-fund-corp",
+      "title": "Alaska Permanent Fund Corp.",
+      "outlet": "Alaska Permanent Fund Corporation",
+      "evidence": "Observed",
+      "summary": "Official reports from Alaska’s sovereign oil wealth fund supporting annual resident dividends since 1982.",
+      "url": "https://apfc.org/"
+    },
+    {
+      "slug": "altman-moores-law",
+      "title": "Altman's Moore's Law Essay",
+      "outlet": "Sam Altman",
+      "evidence": "Theory",
+      "summary": "2021 essay proposing an American Equity Fund taxing big AI firms and land to pay every adult yearly cash.",
+      "url": "https://moores.samaltman.com/"
+    },
+    {
+      "slug": "ampled-post-mortem",
+      "title": "Ampled Co-op Post-Mortem",
+      "outlet": "Platform Cooperativism Consortium",
+      "evidence": "Observed",
+      "summary": "Candid review of why music platform co-op Ampled shut down in 2024 due to thin startup funding.",
+      "url": "https://platform.coop/blog/post-mortem-for-ampled/"
+    },
+    {
+      "slug": "aral-sea-gosplan",
+      "title": "Aral Sea & Soviet Gosplan",
+      "outlet": "Education About Asia",
+      "evidence": "Observed",
+      "summary": "Historical study showing how Soviet cotton quotas diverted rivers and drained most of the Aral Sea.",
+      "url": "https://www.educationaboutasia.org/article/id/1685/"
+    },
+    {
+      "slug": "benkler-peer-production",
+      "title": "Benkler Peer Production",
+      "outlet": "Wikipedia / Yochai Benkler",
+      "evidence": "Observed",
+      "summary": "Overview of open-licensed mass collaboration behind Wikipedia, Linux, and shared digital tools.",
+      "url": "https://en.wikipedia.org/wiki/Commons-based_peer_production"
+    },
+    {
+      "slug": "buurtzorg-story",
+      "title": "Buurtzorg Care Overview",
+      "outlet": "Buurtzorg",
+      "evidence": "Observed",
+      "summary": "Organizational report on Buurtzorg’s self-managed Dutch nursing teams operating without middle managers.",
+      "url": "https://www.buurtzorg.com/our-story"
+    },
+    {
+      "slug": "cambridge-catalonia",
+      "title": "Cambridge on Catalonia 1936",
+      "outlet": "Cambridge University Press",
+      "evidence": "Observed",
+      "summary": "Historical account of worker-run factories and trams in 1936–1939 Catalonia during the Spanish Civil War.",
+      "url": "https://www.cambridge.org/core/books/making-antifascist-war/loyalists/3A881471B2F24F9C90A7D6C02A811ED7"
+    },
+    {
+      "slug": "cles-preston-model",
+      "title": "CLES Preston Model Report",
+      "outlet": "Centre for Local Economic Strategies",
+      "evidence": "Observed",
+      "summary": "Evaluation of Preston redirecting local hospital and council spending toward regional businesses and co-ops.",
+      "url": "https://cles.org.uk/community-wealth-building-in-preston/"
+    },
+    {
+      "slug": "coast-funds-haida",
+      "title": "Coast Funds Haida Report",
+      "outlet": "Coast Funds",
+      "evidence": "Observed",
+      "summary": "Conservation and economic report on Haida Nation forest and marine stewardship in British Columbia.",
+      "url": "https://coastfunds.ca/first-nations/haida/"
+    },
+    {
+      "slug": "commons-network-rojava",
+      "title": "Commons Network on Rojava",
+      "outlet": "Commons Network",
+      "evidence": "Observed",
+      "summary": "Field report on cooperative farms and neighborhood councils operating in northern Syria under embargo and war.",
+      "url": "https://www.commonsnetwork.org/en/2020/11/18/a-syrian-democratic-social-economy-in-the-making/"
+    },
+    {
+      "slug": "deal-city-cases",
+      "title": "DEAL City Doughnut Cases",
+      "outlet": "Doughnut Economics Action Lab",
+      "evidence": "Observed",
+      "summary": "Case archive tracking Amsterdam and other cities applying ecological ceiling and social floor metrics.",
+      "url": "https://doughnuteconomics.org/tools/local-governments-case-studies"
+    },
+    {
+      "slug": "euricse-italian-coops",
+      "title": "EURICSE Italian Co-op Data",
+      "outlet": "EURICSE",
+      "evidence": "Observed",
+      "summary": "Research data on Italy’s dense Emilia-Romagna cooperative sector and its share of regional output.",
+      "url": "https://www.euricse.eu/wp-content/uploads/2016/06/jeodhansmannallfirmsarecooperatives.pdf"
+    },
+    {
+      "slug": "fed-great-recession",
+      "title": "Fed Great Recession Essay",
+      "outlet": "Federal Reserve History",
+      "evidence": "Observed",
+      "summary": "Historical account of how risky mortgage lending triggered the 2008 global banking crash and foreclosures.",
+      "url": "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath"
+    },
+    {
+      "slug": "fjmr-waqf-finance",
+      "title": "FJMR Waqf Finance Paper",
+      "outlet": "Formosa Journal",
+      "evidence": "Observed",
+      "summary": "Review of charitable waqf endowments and interest-free profit-sharing rules in Islamic finance.",
+      "url": "https://npaformosapublisher.org/index.php/fjmr/article/download/271/235/1485"
+    },
+    {
+      "slug": "swiss-torbel-archive",
+      "title": "House of Switzerland Törbel",
+      "outlet": "House of Switzerland",
+      "evidence": "Observed",
+      "summary": "Historical profile of Törbel’s shared Alpine meadows governed by local villagers since 1483.",
+      "url": "https://houseofswitzerland.org/swiss-stories-archives/swiss-village-changed-ecology-twice"
+    },
+    {
+      "slug": "iea-co2-emissions",
+      "title": "IEA Global CO2 Report",
+      "outlet": "International Energy Agency",
+      "evidence": "Observed",
+      "summary": "Global energy tracking showing carbon emissions reaching record highs under fossil-fueled industrial growth.",
+      "url": "https://www.iea.org/reports/co2-emissions-in-2023"
+    },
+    {
+      "slug": "ietf-standards-about",
+      "title": "IETF Open Standards",
+      "outlet": "Internet Engineering Task Force",
+      "evidence": "Observed",
+      "summary": "Official charter of the open volunteer standards body that maintains core internet protocols.",
+      "url": "https://www.ietf.org/about/"
+    },
+    {
+      "slug": "ijccr-bristol-pound",
+      "title": "IJCCR Bristol Pound Study",
+      "outlet": "Intl. Journal of Community Currency Research",
+      "evidence": "Observed",
+      "summary": "Research tracking how contactless bank cards shrank everyday use of Bristol’s local paper currency by 2021.",
+      "url": "https://www.ijccr.net/article/view/8851/9078"
+    },
+    {
+      "slug": "ilo-care-work-report",
+      "title": "ILO Global Care Report",
+      "outlet": "International Labour Organization",
+      "evidence": "Observed",
+      "summary": "Global survey estimating unpaid family childcare and eldercare above $10 trillion annually outside GDP.",
+      "url": "https://www.ilo.org/publications/care-work-and-care-jobs-future-decent-work"
+    },
+    {
+      "slug": "inca-economy-overview",
+      "title": "Inca Economy Overview",
+      "outlet": "Wikipedia",
+      "evidence": "Observed",
+      "summary": "Overview of the Inca labor-tax and storehouse system that fed millions without markets or coined money.",
+      "url": "https://en.wikipedia.org/wiki/Inca_Empire#Economy"
+    },
+    {
+      "slug": "indiana-iriai-commons",
+      "title": "Indiana Univ. Iriai Study",
+      "outlet": "Indiana University Commons Library",
+      "evidence": "Observed",
+      "summary": "Empirical study of Japan’s village-managed iriai forests kept intact across centuries of shared rules.",
+      "url": "https://dlc.dlib.indiana.edu/dlc/bitstreams/aee3047b-8c7f-4d88-8d65-cae87b879e8e/download"
+    },
+    {
+      "slug": "irpp-vienna-housing",
+      "title": "IRPP Vienna Housing Study",
+      "outlet": "IRPP Policy Options",
+      "evidence": "Observed",
+      "summary": "Policy report on Vienna’s 220,000 municipal and 200,000 nonprofit apartments keeping city rents low.",
+      "url": "https://policyoptions.irpp.org/2024/03/vienna-housing-lessons/"
+    },
+    {
+      "slug": "jep-kidney-exchanges",
+      "title": "JEP Kidney-Swap Paper",
+      "outlet": "Journal of Economic Perspectives",
+      "evidence": "Observed",
+      "summary": "Alvin Roth and colleagues explaining how cashless matching algorithms save lives via multi-pair kidney swaps.",
+      "url": "https://pubs.aeaweb.org/doi/10.1257/jep.27.4.121"
+    },
+    {
+      "slug": "kas-ujamaa-study",
+      "title": "KAS Tanzania Ujamaa Study",
+      "outlet": "Konrad-Adenauer-Stiftung",
+      "evidence": "Observed",
+      "summary": "Policy review of Tanzania’s 1967–1985 Ujamaa village program, tracing forced relocations and falling farm output.",
+      "url": "https://www.kas.de/documents/273738/22467629/Ujamaa.pdf"
+    },
+    {
+      "slug": "kerala-coops-dossier",
+      "title": "Kerala Co-ops Dossier",
+      "outlet": "Tricontinental",
+      "evidence": "Observed",
+      "summary": "Study of Kerala’s village budget assemblies and cooperative networks across southern India.",
+      "url": "https://thetricontinental.org/study-kerala-cooperatives/"
+    },
+    {
+      "slug": "lincoln-champlain-clt",
+      "title": "Lincoln Inst. Burlington CLT",
+      "outlet": "Lincoln Institute of Land Policy",
+      "evidence": "Observed",
+      "summary": "Case study of Champlain Housing Trust keeping over 3,000 Vermont homes permanently affordable across resales.",
+      "url": "https://www.lincolninst.edu/publications/articles/2023-10-burlington-housing-affordability-old-north-end/"
+    },
+    {
+      "slug": "lincoln-land-value-tax",
+      "title": "Lincoln Land Value Tax",
+      "outlet": "Lincoln Institute",
+      "evidence": "Debated",
+      "summary": "Policy report weighing how raw land taxes boost building while triggering pushback from cash-poor owners.",
+      "url": "https://www.lincolninst.edu/publications/policy-focus-reports/assessing-theory-practice-land-value-taxation"
+    },
+    {
+      "slug": "localtools-directory",
+      "title": "LocalTools Library Map",
+      "outlet": "LocalTools",
+      "evidence": "Observed",
+      "summary": "Global directory of community-run tool libraries lending household equipment for small annual dues.",
+      "url": "https://localtools.org/find/"
+    },
+    {
+      "slug": "midata-coop-site",
+      "title": "MIDATA Cooperative",
+      "outlet": "MIDATA",
+      "evidence": "Observed",
+      "summary": "Official overview of Switzerland’s citizen-owned health data cooperative funding open medical research.",
+      "url": "https://www.midata.coop/en/home/"
+    },
+    {
+      "slug": "mit-project-cybersyn",
+      "title": "MIT Press on Cybersyn",
+      "outlet": "MIT Press Reader",
+      "evidence": "Observed",
+      "summary": "Account of Chile’s 1971–1973 telex factory network built to spot supply bottlenecks before the military coup.",
+      "url": "https://thereader.mitpress.mit.edu/project-cybersyn-chiles-radical-experiment-in-cybernetic-socialism/"
+    },
+    {
+      "slug": "mondragon-2013-report",
+      "title": "Mondragon 2013 Report",
+      "outlet": "Mondragon Corporation",
+      "evidence": "Observed",
+      "summary": "Annual report covering Fagor’s 2013 bankruptcy, Basque member relocations, and overseas subsidiary job losses.",
+      "url": "https://www.mondragon-corporation.com/wp-content/themes/mondragon/docs/eng/annual-report-2013.pdf"
+    },
+    {
+      "slug": "mondragon-2025-profile",
+      "title": "Mondragon 2025 Profile",
+      "outlet": "Mondragon Corporation",
+      "evidence": "Observed",
+      "summary": "Corporate profile detailing Mondragon’s worker-owned Basque cooperatives, pay ratios, and member retraining.",
+      "url": "https://www.mondragon-corporation.com/people/site/assets/files/110675/mondragon-descargable-2025-eng.pdf"
+    },
+    {
+      "slug": "monneta-fureai-kippu",
+      "title": "Monneta on Fureai Kippu",
+      "outlet": "Monneta",
+      "evidence": "Observed",
+      "summary": "Analysis of Japan’s volunteer eldercare hour credits and their decline after public care insurance began.",
+      "url": "https://monneta.org/en/fureai-kippu-caring-currencies-in-japan/"
+    },
+    {
+      "slug": "nature-mrna-history",
+      "title": "Nature mRNA Vaccine History",
+      "outlet": "Nature",
+      "evidence": "Observed",
+      "summary": "Reporting on decades of public lab research paired with private venture funding that delivered mRNA vaccines.",
+      "url": "https://www.nature.com/articles/d41586-021-02483-w"
+    },
+    {
+      "slug": "nz-wellbeing-archive",
+      "title": "NZ Wellbeing Budget Archive",
+      "outlet": "New Zealand Government",
+      "evidence": "Observed",
+      "summary": "Official archive documenting New Zealand’s Wellbeing Budget framework before a new coalition repealed it in 2024.",
+      "url": "https://www.beehive.govt.nz/speech/minister-finance-wellbeing-budget-2022-speech"
+    },
+    {
+      "slug": "oecd-bogota-care-blocks",
+      "title": "OECD Bogotá Care Blocks",
+      "outlet": "OECD OPSI",
+      "evidence": "Observed",
+      "summary": "Public-sector review of Bogotá’s neighborhood Care Blocks offering free laundry, training, and respite.",
+      "url": "https://oecd-opsi.org/innovations/bogota-care-blocks/"
+    },
+    {
+      "slug": "oecd-health-at-a-glance",
+      "title": "OECD Health at a Glance",
+      "outlet": "OECD",
+      "evidence": "Observed",
+      "summary": "Cross-country data showing US healthcare spending nearly double peer nations while trailing on life expectancy.",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance.html"
+    },
+    {
+      "slug": "oecd-property-taxes",
+      "title": "OECD Property Tax Brief",
+      "outlet": "OECD Tax Policy",
+      "evidence": "Observed",
+      "summary": "Tax policy brief explaining how public transit and city growth create location windfalls for private landowners.",
+      "url": "https://www.oecd.org/en/topics/sub-issues/property-taxes.html"
+    },
+    {
+      "slug": "owid-co2-gdp-decoupling",
+      "title": "OWID Carbon Decoupling Data",
+      "outlet": "Our World in Data",
+      "evidence": "Debated",
+      "summary": "Global emissions tracker showing 43 countries growing GDP while cutting consumption carbon, amid speed debates.",
+      "url": "https://ourworldindata.org/co2-gdp-decoupling"
+    },
+    {
+      "slug": "owid-tech-change",
+      "title": "OWID Technological Change",
+      "outlet": "Our World in Data",
+      "evidence": "Observed",
+      "summary": "Historical data tracking computing prices falling millions of times alongside global semiconductor competition.",
+      "url": "https://ourworldindata.org/technological-change"
+    },
+    {
+      "slug": "paris1-indicative-plan",
+      "title": "Paris 1 Indicative Plan",
+      "outlet": "Université Paris 1",
+      "evidence": "Observed",
+      "summary": "Economic study of France’s post-war planning commission coordinating public credit and industrial targets.",
+      "url": "https://cours.univ-paris1.fr/mod/resource/view.php?id=1686104&redirect=1"
+    },
+    {
+      "slug": "participedia-banco-palmas",
+      "title": "Participedia Banco Palmas",
+      "outlet": "Participedia",
+      "evidence": "Observed",
+      "summary": "Case record of Brazil’s neighborhood community bank offering local currency and micro-credit.",
+      "url": "https://participedia.net/case/6662"
+    },
+    {
+      "slug": "perotin-worker-coops",
+      "title": "Pérotin Worker Co-op Review",
+      "outlet": "Co-operatives UK / Leeds",
+      "evidence": "Observed",
+      "summary": "Virginie Pérotin’s international meta-study finding worker co-ops match conventional productivity and survive better.",
+      "url": "https://www.uk.coop/resources/what-do-we-really-know-about-worker-co-operatives"
+    },
+    {
+      "slug": "pew-minneapolis-housing",
+      "title": "Pew Housing Zoning Study",
+      "outlet": "Pew Research",
+      "evidence": "Observed",
+      "summary": "Housing analysis showing how loosening city zoning rules expanded private construction and cooled local rents.",
+      "url": "https://www.pewtrusts.org/en/research-and-analysis/articles/2024/01/04/minneapolis-land-use-reforms-offer-a-blueprint-for-housing-affordability"
+    },
+    {
+      "slug": "pcc-2024-review",
+      "title": "Platform Co-op 2024 Review",
+      "outlet": "Platform Cooperativism Consortium",
+      "evidence": "Observed",
+      "summary": "Annual report tracking driver-owned ride apps, artist photo co-ops like Stocksy, and courier networks.",
+      "url": "https://platform.coop/blog/what-2024-built-together/"
+    },
+    {
+      "slug": "xz-maintainer-report",
+      "title": "Post-XZ Maintainer Report",
+      "outlet": "Cybersecurity Dive",
+      "evidence": "Observed",
+      "summary": "Reporting on unpaid open-source volunteer burnout following the 2024 XZ Utils supply-chain attack.",
+      "url": "https://www.cybersecuritydive.com/news/open-source-maintainers-unpaid-xz-utils/727216/"
+    },
+    {
+      "slug": "prosper-singapore-land",
+      "title": "Prosper on Singapore Land",
+      "outlet": "Prosper Australia",
+      "evidence": "Observed",
+      "summary": "Analysis of Singapore’s public land-lease revenue funding public housing and national budgets.",
+      "url": "https://www.prosper.org.au/2024/09/value-capture-singapore-henry-george-address/"
+    },
+    {
+      "slug": "purpose-steward-ownership",
+      "title": "Purpose Steward-Ownership",
+      "outlet": "Purpose Foundation",
+      "evidence": "Observed",
+      "summary": "Documentation of foundation-owned and trust-locked firms like Carl Zeiss, Bosch, and Patagonia.",
+      "url": "https://purpose-economy.org/en/steward-ownership/"
+    },
+    {
+      "slug": "qjae-walmart-planning",
+      "title": "QJAE Walmart Plan Critique",
+      "outlet": "Quarterly Journal of Austrian Economics",
+      "evidence": "Debated",
+      "summary": "Scholarly debate examining how Walmart plans internal inventory while still relying on outside market prices.",
+      "url": "https://www.researchgate.net/publication/341567781_Planned_Economy_and_Economic_Planning_What_The_People's_Republic_of_Walmart_Got_Wrong_about_the_Nature_of_Economic_Planning"
+    },
+    {
+      "slug": "radicalxchange-vtaiwan",
+      "title": "RadicalxChange on vTaiwan",
+      "outlet": "RadicalxChange",
+      "evidence": "Observed",
+      "summary": "Account of Taiwan’s online consensus tools helping citizens find broad agreement on tricky tech laws.",
+      "url": "https://www.radicalxchange.org/updates/blog/why-i-am-a-pluralist/"
+    },
+    {
+      "slug": "bruenig-social-wealth-fund",
+      "title": "Social Wealth Fund Plan",
+      "outlet": "People's Policy Project",
+      "evidence": "Theory",
+      "summary": "Matt Bruenig’s blueprint for a national public stock fund paying every resident an annual universal dividend.",
+      "url": "https://www.peoplespolicyproject.org/projects/social-wealth-fund/"
+    },
+    {
+      "slug": "socioeco-hansalim",
+      "title": "Socioeco Hansalim Profile",
+      "outlet": "Socioeco",
+      "evidence": "Observed",
+      "summary": "Profile of South Korea’s Hansalim and Japan’s Seikatsu Club linking households and local farmers directly.",
+      "url": "https://www.socioeco.org/bdf_fiche-document-1663_en.html"
+    },
+    {
+      "slug": "stockholm-housing-agency",
+      "title": "Stockholm Housing Agency",
+      "outlet": "Bostadsförmedlingen Stockholm",
+      "evidence": "Observed",
+      "summary": "Official Stockholm municipal queue data showing multi-year waits for regulated apartments across the city.",
+      "url": "https://bostad.stockholm.se/language/english/"
+    },
+    {
+      "slug": "stodder-wir-bank",
+      "title": "Stodder on Swiss WIR Bank",
+      "outlet": "Wikipedia / James Stodder",
+      "evidence": "Observed",
+      "summary": "Research summary showing how Switzerland’s WIR mutual-credit network stabilizes small firms in downturns.",
+      "url": "https://en.wikipedia.org/wiki/WIR_Bank"
+    },
+    {
+      "slug": "maori-economic-review",
+      "title": "Te Awa Tupua Review",
+      "outlet": "Māori Economic Research",
+      "evidence": "Observed",
+      "summary": "Review of New Zealand granting legal personhood and guardianship to the Whanganui River.",
+      "url": "https://static1.squarespace.com/static/6673515bfba9392e2fb0c7ab/t/6876bcb327c70b71e8f011d8/1752612081843/Amplifying+Maori+approaches.pdf"
+    },
+    {
+      "slug": "trekonomics",
+      "title": "Trekonomics (Star Trek)",
+      "outlet": "Manu Saadia",
+      "evidence": "Fiction",
+      "summary": "Book exploring Star Trek’s moneyless replicator society, shifting status drives, and what stays scarce.",
+      "url": "https://en.wikipedia.org/wiki/Trekonomics"
+    },
+    {
+      "slug": "unesco-bali-subak",
+      "title": "UNESCO Bali Subak Listing",
+      "outlet": "UNESCO",
+      "evidence": "Observed",
+      "summary": "World Heritage dossier detailing Bali’s temple-coordinated rice terrace water sharing system.",
+      "url": "https://whc.unesco.org/en/list/1194/"
+    },
+    {
+      "slug": "unu-wider-china-tves",
+      "title": "UNU-WIDER China TVE Paper",
+      "outlet": "UNU-WIDER",
+      "evidence": "Observed",
+      "summary": "Research analyzing China’s township and village enterprises that drove rapid rural industry growth in the 1980s.",
+      "url": "https://www.wider.unu.edu/sites/default/files/wp150.pdf"
+    },
+    {
+      "slug": "uvalic-yugoslavia",
+      "title": "Uvalić on Yugoslav Councils",
+      "outlet": "Milica Uvalić",
+      "evidence": "Observed",
+      "summary": "Economic history of Yugoslavia’s worker-managed firms, tracking rapid early growth followed by high inflation and joblessness.",
+      "url": "https://www.scribd.com/document/690677700/UvalicMarketsocialisminYugoslaviaMay2018"
+    },
+    {
+      "slug": "valencia-water-tribunal",
+      "title": "Valencia Water Court Site",
+      "outlet": "Tribunal de las Aguas",
+      "evidence": "Observed",
+      "summary": "Official documentation of Valencia’s weekly farmer-elected irrigation court operating for over a millennium.",
+      "url": "https://tribunaldelasaguas.org/en/"
+    },
+    {
+      "slug": "weall-case-studies",
+      "title": "WEAll Wellbeing Studies",
+      "outlet": "Wellbeing Economy Alliance",
+      "evidence": "Observed",
+      "summary": "Case collection tracking Bhutan’s Gross National Happiness framework alongside youth migration and job pressures.",
+      "url": "https://weall.org/systems-change-case-studies"
+    },
+    {
+      "slug": "wef-meidner-plan",
+      "title": "WEF Meidner Plan Review",
+      "outlet": "World Economic Forum",
+      "evidence": "Observed",
+      "summary": "Fifty-year retrospective on Sweden’s 1983 wage-earner funds, business pushback, and their repeal in 1991.",
+      "url": "https://initiatives.weforum.org/forum-spaces/policy-navigator/publications/what-will-it-take-to-revive-economic-democracy-50-years-after-the-meidner-plan%3F/fa7a3efd946c2cbe76598d42ccec607548b49616"
+    },
+    {
+      "slug": "wipo-global-innovation-index",
+      "title": "WIPO Innovation Rankings",
+      "outlet": "WIPO",
+      "evidence": "Observed",
+      "summary": "Annual global innovation rankings placing Sweden, Finland, and Denmark inside the top ten worldwide.",
+      "url": "https://www.wipo.int/gii-ranking/en/rank"
+    },
+    {
+      "slug": "worgl-archive",
+      "title": "Wörgl Currency Archive",
+      "outlet": "Wikipedia",
+      "evidence": "Observed",
+      "summary": "Historical record of Wörgl’s 1932 stamp-scrip notes that funded local jobs before Austria’s central bank banned them.",
+      "url": "https://en.wikipedia.org/wiki/W%C3%B6rgl#The_W%C3%B6rgl_Experiment"
+    },
+    {
+      "slug": "world-bank-poverty-pip",
+      "title": "World Bank Poverty Data",
+      "outlet": "World Bank",
+      "evidence": "Observed",
+      "summary": "Global household survey data tracking extreme poverty falling from over 40% in 1981 to under 10%.",
+      "url": "https://pip.worldbank.org/"
+    }
+  ]
+}
