@@ -10,6 +10,7 @@ Everything in `derickca/econ99` is built, tested, and verified locally for produ
 3. **Add GitHub Actions secrets on `derickca/econ99`:**
    - `CLOUDFLARE_API_TOKEN` (scoped to Worker `econ99-site`, custom-domain route `econ99.certifiable.media`, and queue `audit-econ99`).
    - `CLOUDFLARE_ACCOUNT_ID`.
+   - Worker secret `AGENT_COUNTER_KEY` (set on the `econ99-site` Worker in Cloudflare's secret store, not an Actions secret): the site's own key for the app-kit agent reporter, which sends agent-use counts to the MemberSpark counter (econ99 #3, MemberSpark #5750).
 4. **Attach the self-hosted runner on Certifiable99 and trigger deploy:**
    - Register a runner on `derickca/econ99` with labels `[self-hosted, linux, econ99]` (per `agents-policy/standards/engineering/self-hosted-runners.html`).
    - Trigger `.github/workflows/deploy.yml` (which builds, runs all 185 tests, verifies `check:pin` and `check:log`, deploys `econ99-site` via `npx wrangler deploy`, and runs `node scripts/smoke.mjs` read-back against `https://econ99.certifiable.media`).

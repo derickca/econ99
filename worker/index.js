@@ -4,8 +4,12 @@
 import etags from './etags.json' with { type: 'json' };
 import logging from '../logging.json' with { type: 'json' };
 import { init } from '../vendor/app-kit/services/index.js';
+import { withAgentReport } from '../vendor/app-kit/agent-report/agent-report.js';
 
 const COUNTER_PATHS = new Set(['/c/c.js', '/c/count']);
+// Agent use is reported to the fleet counter (econ99 #3, MemberSpark #5750): the counter
+// roads group as api, every other road this Worker answers is a page.
+const AGENT_ROUTES = [['/c/*', 'api'], [/^\//, 'page']];
 const PAGE_CACHE = 'max-age=0, must-revalidate, public';
 
 const logFor = env => init({ product: 'econ99', log: { logging, queue: env.AUDIT } }).log;
@@ -47,6 +51,6 @@ const handlers = {
 };
 
 export default {
-  fetch: (request, env, ctx) => logFor(env).wrap(handlers).fetch(request, env, ctx),
+  fetch: withAgentReport((request, env, ctx) => logFor(env).wrap(handlers).fetch(request, env, ctx), { routeMap: AGENT_ROUTES }),
   scheduled: (event, env, ctx) => logFor(env).wrap(handlers).scheduled(event, env, ctx),
 };
