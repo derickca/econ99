@@ -2065,6 +2065,126 @@
       "catch": "Fossil fuel firms accurately predicted global warming in the 1970s yet funded decades of public denial while emissions hit record highs.",
       "sourceName": "IEA — Global CO2 Emissions",
       "sourceUrl": "https://www.iea.org/reports/co2-emissions-in-2023"
+    },
+    {
+      "slug": "global-wealth-tax-havens",
+      "title": "Wealth gaps & tax havens",
+      "where": "Global",
+      "region": "Global",
+      "topic": "Wealth & Tax",
+      "years": "1980–present",
+      "status": "mixed",
+      "statusNote": "Mixed · Steep top capture",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "The richest 10% own 75% of global wealth while the bottom half holds 2%, widening since the 1980s.",
+      "worked": "Open capital markets mobilized huge private investment for new factories, infrastructure, and global trade.",
+      "catch": "Ultra-wealthy fortunes compound far faster than wages while multinationals shift nearly 40% of profits into offshore tax havens.",
+      "sourceName": "World Inequality Lab — World Inequality Report 2026",
+      "sourceUrl": "https://wir2026.wid.world/insight/executive-summary/"
+    },
+    {
+      "slug": "pfas-forever-chemicals",
+      "title": "PFAS & hidden toxicity",
+      "where": "United States & Global",
+      "region": "North America",
+      "topic": "Environment",
+      "years": "1970–present",
+      "status": "failed",
+      "statusNote": "Failed · Decades of secrecy",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Chemical makers knew PFAS forever chemicals were toxic by 1970 yet hid hazards for 40 years.",
+      "worked": "Nonstick coatings, stain guards, and firefighting foams solved practical industrial and consumer problems cheaply.",
+      "catch": "Internal studies were buried to protect profits, leaving persistent PFAS chemicals in roughly 45% of US tap water.",
+      "sourceName": "Annals of Global Health — PFAS Industry Documents",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/37273487/"
+    },
+    {
+      "slug": "empty-antibiotic-pipeline",
+      "title": "Empty antibiotic pipeline",
+      "where": "Global",
+      "region": "Global",
+      "topic": "Health & Innovation",
+      "years": "2000–present",
+      "status": "failed",
+      "statusNote": "Failed · Market neglect",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Drug-resistant infections claim millions of lives yearly, yet profit motives starved research into new antibiotics.",
+      "worked": "Private drug markets poured billions into daily chronic medicines and blockbuster biologic treatments.",
+      "catch": "Because antibiotics cure fast and get rationed carefully, major drugmakers exited and only two novel classes won approval since 2017.",
+      "sourceName": "WHO — 2024 Antibacterial Pipeline Review",
+      "sourceUrl": "https://www.who.int/news/item/14-06-2024-who-releases-report-on-state-of-development-of-antibacterials"
+    },
+    {
+      "slug": "housing-financialization",
+      "title": "Homes as investment assets",
+      "where": "United States & OECD",
+      "region": "North America",
+      "topic": "Housing",
+      "years": "2000–present",
+      "status": "mixed",
+      "statusNote": "Mixed · Priced out of shelter",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Treating homes as speculative investments pushed prices far ahead of local wages across wealthy cities.",
+      "worked": "Private builders and mortgages helped generations of middle-class owners build household equity.",
+      "catch": "US home price-to-income ratios sit near record highs while single-night homelessness reached 745,000 people in January 2025.",
+      "sourceName": "Harvard JCHS — State of the Nation’s Housing 2026",
+      "sourceUrl": "https://www.jchs.harvard.edu/state-nations-housing-2026"
+    },
+    {
+      "slug": "opioid-profit-crisis",
+      "title": "Profit-driven opioid crisis",
+      "where": "North America",
+      "region": "North America",
+      "topic": "Health & Safety",
+      "years": "1996–present",
+      "status": "failed",
+      "statusNote": "Failed · Addiction for profit",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Aggressive OxyContin marketing by Purdue Pharma helped trigger hundreds of thousands of North American overdose deaths.",
+      "worked": "Modern pain medicines brought genuine relief for cancer patients and acute post-surgical care.",
+      "catch": "Unsealed corporate records show sales targets drove heavy prescribing in loosely tracked states, doubling overdose mortality growth for two decades.",
+      "sourceName": "NBER — Origins of the Opioid Crisis (Alpert et al.)",
+      "sourceUrl": "https://www.nber.org/papers/w26500"
+    },
+    {
+      "slug": "digital-ad-monopolies",
+      "title": "Digital ad monopolies",
+      "where": "United States & Global",
+      "region": "North America",
+      "topic": "Media & Markets",
+      "years": "2008–present",
+      "status": "mixed",
+      "statusNote": "Mixed · Local news hollowed",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "A 2025 federal court ruled Google illegally monopolized open-web digital ads as local newsrooms shrank sharply.",
+      "worked": "Free ad-funded search and online tools gave billions of people instant access to global information.",
+      "catch": "Ad-tech dominance squeezed independent publishers while US newspaper ad revenue fell 70% and newsroom jobs dropped 26%.",
+      "sourceName": "US Department of Justice — U.S. v. Google (2025)",
+      "sourceUrl": "https://www.justice.gov/opa/pr/department-justice-prevails-landmark-antitrust-case-against-google"
     }
   ],
   "debates": [

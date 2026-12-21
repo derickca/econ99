@@ -188,7 +188,7 @@
       "outlet": "International Labour Organization",
       "evidence": "Observed",
       "summary": "Global survey estimating unpaid family childcare and eldercare above $10 trillion annually outside GDP.",
-      "url": "https://www.ilo.org/publications/care-work-and-care-jobs-future-decent-work"
+      "url": "https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work"
     },
     {
       "slug": "inca-economy-overview",
@@ -589,6 +589,70 @@
       "evidence": "Observed",
       "summary": "Peer-reviewed study showing Exxon scientists accurately predicted global warming from 1977 while company leaders publicly disputed it.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/36634176/"
+    },
+    {
+      "slug": "wir-2026-inequality",
+      "title": "World Inequality Report 2026",
+      "outlet": "World Inequality Lab",
+      "evidence": "Observed",
+      "summary": "Global study finding the richest 10% own 75% of world wealth while the bottom half holds just 2%.",
+      "url": "https://wir2026.wid.world/insight/executive-summary/"
+    },
+    {
+      "slug": "eu-tax-evasion-2024",
+      "title": "Global Tax Evasion Report",
+      "outlet": "EU Tax Observatory",
+      "evidence": "Observed",
+      "summary": "International tax audit tracking multinational profit shifting to havens and low effective tax rates on billionaires.",
+      "url": "https://taxobservatory.world/publication/global-tax-evasion-report-2024/"
+    },
+    {
+      "slug": "pubmed-pfas-secrecy",
+      "title": "PFAS Industry Secrecy Study",
+      "outlet": "Annals of Global Health",
+      "evidence": "Observed",
+      "summary": "Archive study showing DuPont and 3M knew PFAS chemicals were toxic by 1970 while hiding hazards for decades.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37273487/"
+    },
+    {
+      "slug": "who-antibiotic-pipeline",
+      "title": "WHO Antibiotic Pipeline 2024",
+      "outlet": "World Health Organization",
+      "evidence": "Observed",
+      "summary": "WHO review warning that low profit returns left only two novel-class antibiotics approved since 2017.",
+      "url": "https://www.who.int/news/item/14-06-2024-who-releases-report-on-state-of-development-of-antibacterials"
+    },
+    {
+      "slug": "harvard-jchs-housing",
+      "title": "Harvard Housing Report 2026",
+      "outlet": "Harvard JCHS",
+      "evidence": "Observed",
+      "summary": "Annual housing study tracking record home price-to-income ratios and rising cost burdens for renters and buyers.",
+      "url": "https://www.jchs.harvard.edu/state-nations-housing-2026"
+    },
+    {
+      "slug": "nber-purdue-opioids",
+      "title": "NBER Purdue Opioid Study",
+      "outlet": "NBER / QJE",
+      "evidence": "Observed",
+      "summary": "Causal study using unsealed Purdue Pharma records linking targeted OxyContin marketing to two decades of overdose deaths.",
+      "url": "https://www.nber.org/papers/w26500"
+    },
+    {
+      "slug": "doj-google-ad-monopoly",
+      "title": "US v. Google Ad Monopoly",
+      "outlet": "US Dept. of Justice",
+      "evidence": "Observed",
+      "summary": "April 2025 federal court ruling finding Google illegally monopolized open-web digital ad markets and harmed publishers.",
+      "url": "https://www.justice.gov/opa/pr/department-justice-prevails-landmark-antitrust-case-against-google"
+    },
+    {
+      "slug": "aflcio-ceo-paywatch",
+      "title": "AFL-CIO CEO Paywatch 2026",
+      "outlet": "AFL-CIO (SEC Filings)",
+      "evidence": "Observed",
+      "summary": "SEC proxy data showing average S&P 500 CEO pay reached 312 times median employee pay in 2025.",
+      "url": "https://aflcio.org/paywatch"
     }
   ]
 }

@@ -113,10 +113,10 @@
           "risk": {
             "category": "Housing",
             "evidence": "Observed",
-            "text": "Speculative private mortgage markets fueled the 2008 housing collapse and foreclosures.",
-            "citationSlug": "fed-great-recession",
-            "citeLabel": "2008 financial crash",
-            "caseSlug": "2008-financial-crisis"
+            "text": "Treating homes as speculative investments pushed US home prices to record income ratios while homelessness climbed.",
+            "citationSlug": "harvard-jchs-housing",
+            "citeLabel": "Harvard Housing",
+            "caseSlug": "housing-financialization"
           }
         },
         {
@@ -383,10 +383,10 @@
           "risk": {
             "category": "Control",
             "evidence": "Observed",
-            "text": "Extreme factory costs concentrated leading-edge chipmaking in a handful of giant companies.",
-            "citationSlug": "owid-tech-change",
-            "citeLabel": "Semiconductor boom",
-            "caseSlug": "semiconductor-boom"
+            "text": "A 2025 federal court ruled Google illegally monopolized open-web digital ads, squeezing independent publishers.",
+            "citationSlug": "doj-google-ad-monopoly",
+            "citeLabel": "US v. Google",
+            "caseSlug": "digital-ad-monopolies"
           }
         },
         {
@@ -568,9 +568,12 @@
         "semiconductor-boom"
       ],
       "hardStories": [
-        "2008-financial-crisis",
-        "us-healthcare-costs",
-        "fossil-fuel-emissions"
+        "fossil-fuel-emissions",
+        "global-wealth-tax-havens",
+        "pfas-forever-chemicals",
+        "empty-antibiotic-pipeline",
+        "housing-financialization",
+        "opioid-profit-crisis"
       ],
       "familyIds": [],
       "strengths": [
@@ -608,35 +611,66 @@
       ],
       "risks": [
         {
-          "category": "Conservation",
+          "category": "Innovation",
           "evidence": "Observed",
-          "text": "Unpriced carbon pollution drove global emissions to record highs under fossil-fueled growth.",
-          "citationSlug": "iea-co2-emissions",
-          "citeLabel": "Climate emissions",
-          "caseSlug": "fossil-fuel-emissions"
+          "text": "Profit motives starve short-course cures: only two novel-class antibiotics won approval since 2017 despite millions of resistant deaths.",
+          "citationSlug": "who-antibiotic-pipeline",
+          "citeLabel": "WHO antibiotics",
+          "caseSlug": "empty-antibiotic-pipeline"
         },
         {
-          "category": "Conservation",
+          "category": "Work",
           "evidence": "Observed",
-          "text": "Fossil fuel firms accurately predicted global warming in the 1970s while funding decades of public denial.",
-          "citationSlug": "science-exxon-climate",
-          "citeLabel": "Science climate study"
+          "text": "Average S&P 500 CEO pay hit 312 times median employee pay in 2025 alongside falling union membership.",
+          "citationSlug": "aflcio-ceo-paywatch",
+          "citeLabel": "CEO Paywatch"
+        },
+        {
+          "category": "Housing",
+          "evidence": "Observed",
+          "text": "Treating homes as speculative investments pushed US home prices to record income ratios while single-night homelessness reached 745,000.",
+          "citationSlug": "harvard-jchs-housing",
+          "citeLabel": "Harvard Housing",
+          "caseSlug": "housing-financialization"
         },
         {
           "category": "Care",
           "evidence": "Observed",
-          "text": "For-profit US healthcare spends nearly twice peer nations per person while trailing on life expectancy.",
-          "citationSlug": "oecd-health-at-a-glance",
-          "citeLabel": "US healthcare",
-          "caseSlug": "us-healthcare-costs"
+          "text": "Profit-driven OxyContin marketing by Purdue Pharma fueled North America’s overdose crisis, with tracked states seeing half the volume.",
+          "citationSlug": "nber-purdue-opioids",
+          "citeLabel": "NBER opioid study",
+          "caseSlug": "opioid-profit-crisis"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Observed",
+          "text": "The richest 10% own 75% of global wealth while the bottom half holds 2% and multinationals shift nearly 40% of profits offshore.",
+          "citationSlug": "wir-2026-inequality",
+          "citeLabel": "World Inequality Report",
+          "caseSlug": "global-wealth-tax-havens"
+        },
+        {
+          "category": "Conservation",
+          "evidence": "Observed",
+          "text": "Fossil fuel firms accurately predicted global warming in the 1970s while funding decades of public denial as emissions hit records.",
+          "citationSlug": "science-exxon-climate",
+          "citeLabel": "Science climate study"
         },
         {
           "category": "Resilience",
           "evidence": "Observed",
-          "text": "Unchecked mortgage lending and risky Wall Street bets triggered the 2008 global bank crash.",
+          "text": "Unchecked mortgage lending and risky Wall Street bets triggered the 2008 global bank crash and recurring credit panics.",
           "citationSlug": "fed-great-recession",
           "citeLabel": "2008 financial crash",
           "caseSlug": "2008-financial-crisis"
+        },
+        {
+          "category": "Control",
+          "evidence": "Observed",
+          "text": "A federal court ruled Google illegally monopolized open-web digital ads as local US newspaper ad revenue fell 70%.",
+          "citationSlug": "doj-google-ad-monopoly",
+          "citeLabel": "US v. Google",
+          "caseSlug": "digital-ad-monopolies"
         }
       ],
       "fiction": false,
