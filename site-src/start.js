@@ -1,6 +1,5 @@
 // Progressive enhancement on Start (/):
-// 1. Starter questions (pre-opens Question 1, shows direct multi-paragraph answers + matching Explore models).
-// 2. Interactive "Flip the rules of capitalism" explorer linking straight into Explore.
+// Starter questions (pre-opens Question 1, shows direct answers, examples, and matching Explore models).
 (function () {
   var dataEl = document.getElementById('start-data');
   if (!dataEl) return;
@@ -24,7 +23,7 @@
       .replace(/"/g, '&quot;');
   }
 
-  // 1. Starter questions (pre-open Question 0)
+  // Starter questions (pre-open Question 0)
   var resultBox = document.getElementById('question-result');
   var qBtns = Array.prototype.slice.call(document.querySelectorAll('[data-question-idx]'));
   var activeQ = 0;
@@ -105,89 +104,4 @@
   });
 
   renderQuestion();
-
-  // 2. Interactive "Flip the rules of capitalism"
-  var ruleBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rule-flip]'));
-  var ruleResult = document.getElementById('rule-flip-result');
-  var flipped = {};
-
-  function matchesRule(m, rule) {
-    if (m.id === 'capitalism') return false;
-    if (rule === 'ownership') return m.blocks.ownership !== 'private' || m.blocks.land !== 'private';
-    if (rule === 'decisions') return m.blocks.prices !== 'markets';
-    if (rule === 'work') return m.blocks.ownership === 'workers' || m.blocks.care === 'dividend' || m.blocks.care === 'mutual' || m.id === 'care-centered';
-    if (rule === 'growth') return m.id === 'ecological-limits' || m.id === 'shared-commons' || m.id === 'care-centered';
-    return false;
-  }
-
-  function renderRuleFlip() {
-    if (!ruleResult) return;
-    var activeRules = Object.keys(flipped).filter(function (k) { return flipped[k]; });
-    ruleBtns.forEach(function (btn) {
-      var r = btn.getAttribute('data-rule-flip');
-      var on = Boolean(flipped[r]);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      var badge = btn.querySelector('[data-rule-state]');
-      if (badge) badge.textContent = on ? 'Changed' : 'Standard';
-    });
-
-    if (!activeRules.length) {
-      ruleResult.classList.add('hidden');
-      ruleResult.innerHTML = '';
-      return;
-    }
-
-    var matches = payload.presets.filter(function (m) {
-      return activeRules.every(function (r) { return matchesRule(m, r); });
-    });
-
-    var ruleFlips = payload.ruleFlips || {};
-    var labels = { ownership: 'Ownership', decisions: 'Decisions', work: 'Work', growth: 'Growth' };
-    var chosen = activeRules.map(function (r) { return labels[r]; }).join(' + ');
-
-    var examplesHtml = '';
-    if (activeRules.length === 1 && ruleFlips[activeRules[0]]) {
-      var rf = ruleFlips[activeRules[0]];
-      examplesHtml =
-        '<p>' + esc(rf.intro) + '</p>' +
-        '<ul class="answer-list">' +
-          (rf.bullets || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') +
-        '</ul>';
-    } else if (activeRules.length > 1) {
-      examplesHtml =
-        '<ul class="answer-list">' +
-          activeRules.map(function (r) {
-            var rf = ruleFlips[r];
-            return rf ? '<li><strong>' + esc(rf.label) + ':</strong> ' + esc(rf.intro) + '</li>' : '';
-          }).join('') +
-        '</ul>';
-    }
-
-    if (!matches.length) {
-      ruleResult.innerHTML =
-        '<p class="fact-label">Changed: ' + esc(chosen) + '</p>' +
-        examplesHtml +
-        '<p>No single built-in model flips all of those at once.</p>' +
-        '<p>Build that exact mix yourself in <a class="card-link" href="/explore/">Explore →</a></p>';
-    } else {
-      ruleResult.innerHTML =
-        '<p class="fact-label">What changes when you flip ' + esc(chosen) + '</p>' +
-        examplesHtml +
-        '<p class="muted">Compare matching models in Explore (' + matches.length + ' matching):</p>' +
-        '<div class="story-row">' +
-        matches.map(function (m) {
-          return '<a class="btn" href="/explore/?left=capitalism&amp;right=' + esc(m.id) + '">' + esc(m.title) + ' →</a>';
-        }).join('') +
-        '</div>';
-    }
-    ruleResult.classList.remove('hidden');
-  }
-
-  ruleBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var r = btn.getAttribute('data-rule-flip');
-      flipped[r] = !flipped[r];
-      renderRuleFlip();
-    });
-  });
 })();

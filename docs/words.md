@@ -2,7 +2,7 @@
 
 The words this site uses across headings, labels, navigation, and prose (EV-PAGE-99, EV-PAGE-100, EV-PAGE-101).
 
-- **Start** — the welcoming front door (`/`), with starter questions and the interactive four-rule capitalism baseline.
+- **Start** — the welcoming front door (`/`), with the proportional economic history timeline and starter questions.
 - **Systems** — the directory (`/models/`) where readers browse broad families or all individual economic models.
 - **Stories** — the real-world gallery (`/cases/`) showing what happened when cities, villages, and countries tried these systems.
 - **Debates** — the open economic arguments (`/debates/`) showing plain-English stances and named scholars on both sides.

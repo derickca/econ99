@@ -365,49 +365,6 @@ const START_QUESTIONS = [
   },
 ];
 
-const START_RULE_FLIPS = {
-  ownership: {
-    label: 'Ownership',
-    intro: 'Land and companies do not have to belong only to private stockholders.',
-    bullets: [
-      'Workers own their firm together as a co-op or employee-owned business.',
-      'Cities and land trusts hold homes and ground off the market at cost.',
-      'Public utilities run power, water, and rail for service rather than profit.',
-      'Mission trusts lock a company to its purpose and block hostile buyouts.',
-    ],
-  },
-  decisions: {
-    label: 'Decisions',
-    intro: 'Profit is not the only way to decide what gets built or shared.',
-    bullets: [
-      'Neighbors vote directly on city budgets and local projects.',
-      'Urgent need guides emergency rooms, fire crews, and organ matching.',
-      'Open sharing powers public parks, libraries, weather data, and core web code.',
-      'Public plans and price caps steer essentials like transit, energy, and rent.',
-    ],
-  },
-  work: {
-    label: 'Work',
-    intro: 'Making a living does not have to mean taking orders for a flat wage.',
-    bullets: [
-      'Staff elect their own managers, cap executive pay, and split profits.',
-      'Care work at home earns real stipends, paid leave, and pension credits.',
-      'Shared dividends give everyone a cash floor so workers can turn down bad jobs.',
-      'Shorter weeks and neighbor time banks free up hours for family and local life.',
-    ],
-  },
-  growth: {
-    label: 'Growth',
-    intro: 'An economy can aim for steady wellbeing instead of endless expansion.',
-    bullets: [
-      'Firm caps limit carbon, water draw, and waste ahead of sales growth.',
-      'Right-to-repair laws keep goods working for decades instead of piling up in landfills.',
-      'Public dashboards track health, housing, and nature alongside money.',
-      'Public banks fund clean grids and homes without chasing short-term stock jumps.',
-    ],
-  },
-};
-
 function renderParagraphs(text) {
   return String(text)
     .split(/\n\s*\n/)
@@ -420,7 +377,6 @@ function renderParagraphs(text) {
 function buildStart() {
   const startPayload = {
     questions: START_QUESTIONS,
-    ruleFlips: START_RULE_FLIPS,
     presets: exploreData.presets.filter(p => !p.fiction).map(p => ({
       id: p.id,
       title: p.title,
@@ -487,31 +443,6 @@ function buildStart() {
     <noscript>
       <ul class="list-clean">${noScriptLinks}</ul>
     </noscript>
-  </section>
-
-  <section class="group-block" id="capitalism-baseline">
-    <h2>Flip the rules of capitalism</h2>
-    <p class="muted">Tap any rule to see models that change it.</p>
-    <div class="facts-dl">
-      <button type="button" class="rule-btn" data-rule-flip="ownership" aria-pressed="false">
-        <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">01</span><span class="fact-label">Ownership</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Private owners hold land and companies.</span>
-      </button>
-      <button type="button" class="rule-btn" data-rule-flip="decisions" aria-pressed="false">
-        <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">02</span><span class="fact-label">Decisions</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Prices and profit guide what gets built.</span>
-      </button>
-      <button type="button" class="rule-btn" data-rule-flip="work" aria-pressed="false">
-        <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">03</span><span class="fact-label">Work</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Most people work for a wage.</span>
-      </button>
-      <button type="button" class="rule-btn" data-rule-flip="growth" aria-pressed="false">
-        <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">04</span><span class="fact-label">Growth</span></div><span class="rule-state" data-rule-state>Standard</span></div>
-        <span>Banks and budgets expect constant growth.</span>
-      </button>
-    </div>
-    <div id="rule-flip-result" class="question-result hidden" aria-live="polite"></div>
-    <p class="muted" style="margin-top:0.5rem"><a class="card-link" href="/about/#capitalism-baseline">Why capitalism spread (and where we already break its rules) →</a></p>
   </section>
 
   <div class="cta-bar">

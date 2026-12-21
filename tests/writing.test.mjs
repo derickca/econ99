@@ -189,7 +189,7 @@ test('Start page stays short, plain (Grade <= 8.5), semicolon-free, and place-fr
     startProse.push(text);
   }
 
-  // Check starter questions, multi-paragraph answers, bullets, and rule-flip examples
+  // Check starter questions, multi-paragraph answers, and bullets
   for (const q of startData.questions) {
     if (PLACE_NAMES.test(q.label)) badQuestions.push(`Place name in Start question: "${q.label}"`);
     assert.ok(Array.isArray(q.paragraphs) && q.paragraphs.length >= 2, `Start question "${q.label}" should split distinct ideas into separate paragraphs`);
@@ -208,15 +208,6 @@ test('Start page stays short, plain (Grade <= 8.5), semicolon-free, and place-fr
         if (s.includes(';')) badStartSents.push(`semicolon in bullet of "${q.label}": "${s}"`);
       }
       startProse.push(b);
-    }
-  }
-  for (const [key, rf] of Object.entries(startData.ruleFlips || {})) {
-    for (const text of [rf.intro, ...(rf.bullets || [])]) {
-      for (const s of splitSentences(text)) {
-        if (wordCount(s) > 22) badStartSents.push(`${wordCount(s)}w in ruleFlip.${key}: "${s}"`);
-        if (s.includes(';')) badStartSents.push(`semicolon in ruleFlip.${key}: "${s}"`);
-      }
-      startProse.push(text);
     }
   }
 
@@ -323,10 +314,6 @@ test('Start answers, Quiz options/blurbs, and model taglines never bolt on downs
   for (const q of startData.questions) {
     q.paragraphs.forEach((p, i) => check(`start.${q.label}[${i}]`, p));
     (q.bullets || []).forEach((b, i) => check(`start.${q.label}.bullet[${i}]`, b));
-  }
-  for (const [key, rf] of Object.entries(startData.ruleFlips || {})) {
-    check(`ruleFlip.${key}.intro`, rf.intro);
-    (rf.bullets || []).forEach((b, i) => check(`ruleFlip.${key}.bullet[${i}]`, b));
   }
   for (const p of exp.presets) {
     check(`preset.${p.id}.tagline`, p.tagline);
