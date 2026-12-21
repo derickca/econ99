@@ -653,6 +653,110 @@
       "evidence": "Observed",
       "summary": "SEC proxy data showing average S&P 500 CEO pay reached 312 times median employee pay in 2025.",
       "url": "https://aflcio.org/paywatch"
+    },
+    {
+      "slug": "nbim-norway-fund",
+      "title": "Norway Oil Fund (NBIM)",
+      "outlet": "Norges Bank",
+      "evidence": "Observed",
+      "summary": "Official reports on Norway’s ~$2 trillion public wealth fund owning ~1.5% of global listed stocks.",
+      "url": "https://www.nbim.no/en/about-us/about-the-fund/"
+    },
+    {
+      "slug": "y-foundation-housing-first",
+      "title": "Finland Housing First",
+      "outlet": "Y-Foundation",
+      "evidence": "Observed",
+      "summary": "Documentation of Finland’s permanent-housing-first policy that cut shelter and hostel homelessness 76% from 2008 to 2017.",
+      "url": "https://ysaatio.fi/en/housing-first/"
+    },
+    {
+      "slug": "commonwealth-taiwan-nhi",
+      "title": "Taiwan Universal Health",
+      "outlet": "Commonwealth Fund",
+      "evidence": "Observed",
+      "summary": "Health policy profile showing Taiwan’s single-payer insurance covers 100% of residents for 7.3% of GDP.",
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/taiwan"
+    },
+    {
+      "slug": "commonwealth-england-nhs",
+      "title": "England NHS Health System",
+      "outlet": "Commonwealth Fund",
+      "evidence": "Observed",
+      "summary": "Profile of England’s free-at-care NHS showing universal coverage alongside real specialist waitlists under tight budgets.",
+      "url": "https://www.commonwealthfund.org/international-health-policy-center/countries/england"
+    },
+    {
+      "slug": "nber-german-codetermination",
+      "title": "German Worker Board Seats",
+      "outlet": "NBER",
+      "evidence": "Observed",
+      "summary": "Economic review finding German worker board seats cause zero harm to firms while modestly improving job stability.",
+      "url": "https://www.nber.org/papers/w28921"
+    },
+    {
+      "slug": "nber-quebec-childcare",
+      "title": "Quebec Universal Childcare",
+      "outlet": "NBER",
+      "evidence": "Debated",
+      "summary": "Studies showing Quebec’s $5-a-day childcare sharply boosted parent employment while rapid rollout strained early staffing quality.",
+      "url": "https://www.nber.org/papers/w11832"
+    },
+    {
+      "slug": "alda-iceland-four-day",
+      "title": "Iceland 4-Day Workweek",
+      "outlet": "Alda / Autonomy",
+      "evidence": "Observed",
+      "summary": "Evaluation of Iceland’s public shorter-workweek trials cutting burnout while holding productivity steady across 2,500 workers.",
+      "url": "https://en.alda.is/2021/07/04/going-public-icelands-journey-to-a-shorter-working-week/"
+    },
+    {
+      "slug": "gps-public-rd",
+      "title": "US Public GPS Network",
+      "outlet": "GPS.gov",
+      "evidence": "Observed",
+      "summary": "Official record of the publicly funded GPS satellite network open free worldwide for maps, shipping, and phones.",
+      "url": "https://www.gps.gov/"
+    },
+    {
+      "slug": "owid-uruguay-renewables",
+      "title": "OWID Uruguay Energy Data",
+      "outlet": "Our World in Data",
+      "evidence": "Observed",
+      "summary": "Energy dataset tracking Uruguay’s publicly steered grid transition to roughly 98% renewable electricity.",
+      "url": "https://ourworldindata.org/profile/energy/uruguay"
+    },
+    {
+      "slug": "nreca-electric-coops",
+      "title": "US Electric Co-ops Fact Sheet",
+      "outlet": "NRECA",
+      "evidence": "Observed",
+      "summary": "Data on 830+ US member-owned electric co-ops serving 42 million people and returning over $1.3 billion yearly.",
+      "url": "https://www.electric.coop/electric-cooperative-fact-sheet"
+    },
+    {
+      "slug": "estonia-land-tax",
+      "title": "Estonia National Land Tax",
+      "outlet": "Estonian Tax Board",
+      "evidence": "Observed",
+      "summary": "Official guide to Estonia’s national tax strictly on raw land value, with 10% annual caps protecting owners.",
+      "url": "https://www.emta.ee/en/private-client/taxes-and-payment/other-taxes/land-tax"
+    },
+    {
+      "slug": "estonia-x-road",
+      "title": "Estonia X-Road Platform",
+      "outlet": "e-Estonia",
+      "evidence": "Observed",
+      "summary": "Overview of Estonia’s open-source public data exchange linking government and private services securely across borders.",
+      "url": "https://e-estonia.com/service/interoperability-services/x-road/"
+    },
+    {
+      "slug": "who-voluntary-blood",
+      "title": "WHO Voluntary Blood Report",
+      "outlet": "World Health Organization",
+      "evidence": "Observed",
+      "summary": "Global WHO data showing 70 countries collect 99% to 100% of their blood supply from unpaid voluntary donors.",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/blood-safety-and-availability"
     }
   ]
 }

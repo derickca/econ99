@@ -48,6 +48,10 @@
       return '<p>' + esc(para) + '</p>';
     }).join('');
 
+    var bulletsHtml = (q.bullets && q.bullets.length)
+      ? '<ul class="answer-list">' + q.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
+      : '';
+
     var pills = q.picks.map(function (pid) {
       var m = presetById[pid];
       if (!m) return '';
@@ -72,6 +76,7 @@
     resultBox.innerHTML =
       '<p class="fact-label">' + esc(q.label) + '</p>' +
       answerHtml +
+      bulletsHtml +
       '<p class="muted">Explore a model that tries this:</p>' +
       '<div class="chips" role="group" aria-label="Matching models">' + pills + '</div>' +
       detailHtml;
@@ -108,9 +113,9 @@
 
   function matchesRule(m, rule) {
     if (m.id === 'capitalism') return false;
-    if (rule === 'ownership') return m.blocks.ownership !== 'private';
+    if (rule === 'ownership') return m.blocks.ownership !== 'private' || m.blocks.land !== 'private';
     if (rule === 'decisions') return m.blocks.prices !== 'markets';
-    if (rule === 'work') return m.blocks.ownership === 'workers' || m.id === 'care-centered' || m.id === 'automated-dividends';
+    if (rule === 'work') return m.blocks.ownership === 'workers' || m.blocks.care === 'dividend' || m.blocks.care === 'mutual' || m.id === 'care-centered';
     if (rule === 'growth') return m.id === 'ecological-limits' || m.id === 'shared-commons' || m.id === 'care-centered';
     return false;
   }
@@ -136,17 +141,39 @@
       return activeRules.every(function (r) { return matchesRule(m, r); });
     });
 
+    var ruleFlips = payload.ruleFlips || {};
     var labels = { ownership: 'Ownership', decisions: 'Decisions', work: 'Work', growth: 'Growth' };
     var chosen = activeRules.map(function (r) { return labels[r]; }).join(' + ');
+
+    var examplesHtml = '';
+    if (activeRules.length === 1 && ruleFlips[activeRules[0]]) {
+      var rf = ruleFlips[activeRules[0]];
+      examplesHtml =
+        '<p>' + esc(rf.intro) + '</p>' +
+        '<ul class="answer-list">' +
+          (rf.bullets || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') +
+        '</ul>';
+    } else if (activeRules.length > 1) {
+      examplesHtml =
+        '<ul class="answer-list">' +
+          activeRules.map(function (r) {
+            var rf = ruleFlips[r];
+            return rf ? '<li><strong>' + esc(rf.label) + ':</strong> ' + esc(rf.intro) + '</li>' : '';
+          }).join('') +
+        '</ul>';
+    }
 
     if (!matches.length) {
       ruleResult.innerHTML =
         '<p class="fact-label">Changed: ' + esc(chosen) + '</p>' +
+        examplesHtml +
         '<p>No single built-in model flips all of those at once.</p>' +
-        '<p>Build that exact mix yourself in <a href="/explore/">Explore</a>.</p>';
+        '<p>Build that exact mix yourself in <a class="card-link" href="/explore/">Explore →</a></p>';
     } else {
       ruleResult.innerHTML =
-        '<p class="fact-label">Models that change ' + esc(chosen) + ' (' + matches.length + ' matching)</p>' +
+        '<p class="fact-label">What changes when you flip ' + esc(chosen) + '</p>' +
+        examplesHtml +
+        '<p class="muted">Compare matching models in Explore (' + matches.length + ' matching):</p>' +
         '<div class="story-row">' +
         matches.map(function (m) {
           return '<a class="btn" href="/explore/?left=capitalism&amp;right=' + esc(m.id) + '">' + esc(m.title) + ' →</a>';

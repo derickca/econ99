@@ -272,53 +272,141 @@ ${script ? `<script src="${script}"></script>` : ''}
 const START_QUESTIONS = [
   {
     label: 'How do we keep housing affordable?',
-    picks: ['nordic-mixed', 'land-wealth'],
+    picks: ['democratic-socialism', 'nordic-mixed', 'land-wealth', 'shared-commons'],
     paragraphs: [
-      'Build homes at cost so rent only pays for building and repairs.',
-      'Keeping land public also stops buyers from flipping homes for quick profit.',
+      'Cities keep homes affordable by treating them as places to live, not bets to flip.',
+      'Most lasting plans mix several of these proven tools at once:',
+    ],
+    bullets: [
+      'Public and nonprofit apartments built at cost so rent only covers building and upkeep.',
+      'Housing co-ops where neighbors own their building together and vote on repairs.',
+      'Community land trusts that hold the ground off the market so every resale stays fair.',
+      'Zoning reform that allows apartments and duplexes near transit and jobs.',
+      'Taxes on empty lots and raw land so owners build homes instead of hoarding dirt.',
+      'Rent caps paired with steady new building, plus Housing First homes for unhoused neighbors.',
     ],
   },
   {
     label: 'What if workers owned their workplace?',
-    picks: ['worker-owned', 'mission-firms'],
+    picks: ['worker-owned', 'mission-firms', 'shared-commons'],
     paragraphs: [
-      'Workers pick their own bosses and share the profits instead of paying outside owners.',
-      'They can also keep top pay fair and protect jobs during slow years.',
+      'Staff share the profits and help steer the company instead of answering only to outside investors.',
+      'Millions of people already work under shared-ownership rules like these:',
+    ],
+    bullets: [
+      'Worker co-ops where staff hold one vote each, pick leaders, and cap top pay.',
+      'Employee stock plans where workers gradually buy a real stake in their grocery store or firm.',
+      'Worker seats on company boards so staff help decide big layoffs and pay.',
+      'Mission-locked trusts that keep firms independent so Wall Street cannot strip them for parts.',
+      'Member-owned credit unions, farm co-ops, and rural power co-ops run for users.',
     ],
   },
   {
     label: 'Can an economy protect the planet?',
-    picks: ['ecological-limits', 'shared-commons'],
+    picks: ['ecological-limits', 'shared-commons', 'democratic-socialism'],
     paragraphs: [
-      'Yes, by setting strict limits on pollution instead of chasing nonstop growth.',
-      'Local towns can also guard shared forests, rivers, and farmland.',
+      'Yes, by setting firm limits on pollution and waste ahead of nonstop growth.',
+      'Towns and nations already pair those limits with practical tools:',
+    ],
+    bullets: [
+      'Carbon fees that charge polluters and mail rebates to families or fund clean power.',
+      'Right-to-repair rules so phones, bikes, and appliances get fixed instead of trashed.',
+      'Fast public trains, buses, and walkable neighborhoods that cut daily car trips.',
+      'Local and Indigenous stewards guarding shared forests, fisheries, and rivers.',
+      'City budgets that track clean air, water, and health alongside money.',
     ],
   },
   {
     label: 'Could an economy work without prices?',
-    picks: ['democratic-planning', 'shared-commons'],
+    picks: ['shared-commons', 'democratic-planning', 'care-centered'],
     paragraphs: [
-      'Parts of it already do, like public libraries and Wikipedia.',
-      'Even giant companies move goods between their own stores without prices.',
+      'Large parts of daily life already run without price tags or profit.',
+      'You likely used several of these non-price systems this week:',
+    ],
+    bullets: [
+      'Family care, where parents cook, clean, and raise kids out of love, not invoices.',
+      'Firefighters and emergency rooms that help the worst crisis first, never the highest bidder.',
+      'Blood drives and kidney swaps that match donors to patients with zero cash.',
+      'Public parks, sidewalks, libraries, and tool shares open free to everyone.',
+      'GPS, weather alerts, Wikipedia, and the open-source code that runs the internet.',
+      'Big firms and hospitals that move supplies between branches using live stock data.',
     ],
   },
   {
     label: 'Who pays for childcare and eldercare?',
-    picks: ['care-centered', 'nordic-mixed'],
+    picks: ['care-centered', 'nordic-mixed', 'shared-commons'],
     paragraphs: [
-      'Today, families do most of this care for free or pay steep bills.',
-      'Cities can fund local care centers, or neighbors can trade hours of help.',
+      'Today, families do most care work for free or face steep monthly bills.',
+      'Societies can share that load instead of leaving each home on its own:',
+    ],
+    bullets: [
+      'Public daycares and pre-K funded by taxes, just like neighborhood schools.',
+      'Paid family leave so parents and adult children keep their paycheck during care months.',
+      'Public long-term care insurance so home aides do not drain family savings.',
+      'Small local nurse teams who care for seniors at home without billing middlemen.',
+      'Neighborhood care hubs offering free laundry and meals while neighbor time banks trade hours.',
+      'Caregiver stipends and pension credits that count unpaid care years toward retirement.',
     ],
   },
   {
     label: 'Who shares the profits from AI?',
-    picks: ['automated-dividends', 'land-wealth'],
+    picks: ['automated-dividends', 'worker-owned', 'shared-commons', 'land-wealth'],
     paragraphs: [
-      'Right now, those profits go mostly to the owners of big AI companies.',
-      'Instead, a public fund could own a slice of them and send everyone yearly checks.',
+      'Right now, AI windfalls flow mostly to the owners of a few giant tech firms.',
+      'New rules can spread those gains across everyone who helped build our shared knowledge:',
+    ],
+    bullets: [
+      'Public wealth funds that hold a stake in big AI firms and mail yearly cash checks.',
+      'Shorter workweeks at full pay so time saved by AI gives workers more free days.',
+      'Public data centers and open AI models that schools, clinics, and small shops can use free.',
+      'Data co-ops and creator royalties that pay writers, artists, and users for training data.',
+      'Taxes on automation profits that fund healthcare, schools, and hands-on care jobs.',
     ],
   },
 ];
+
+const START_RULE_FLIPS = {
+  ownership: {
+    label: 'Ownership',
+    intro: 'Land and companies do not have to belong only to private stockholders.',
+    bullets: [
+      'Workers own their firm together as a co-op or employee-owned business.',
+      'Cities and land trusts hold homes and ground off the market at cost.',
+      'Public utilities run power, water, and rail for service rather than profit.',
+      'Mission trusts lock a company to its purpose and block hostile buyouts.',
+    ],
+  },
+  decisions: {
+    label: 'Decisions',
+    intro: 'Profit is not the only way to decide what gets built or shared.',
+    bullets: [
+      'Neighbors vote directly on city budgets and local projects.',
+      'Urgent need guides emergency rooms, fire crews, and organ matching.',
+      'Open sharing powers public parks, libraries, weather data, and core web code.',
+      'Public plans and price caps steer essentials like transit, energy, and rent.',
+    ],
+  },
+  work: {
+    label: 'Work',
+    intro: 'Making a living does not have to mean taking orders for a flat wage.',
+    bullets: [
+      'Staff elect their own managers, cap executive pay, and split profits.',
+      'Care work at home earns real stipends, paid leave, and pension credits.',
+      'Shared dividends give everyone a cash floor so workers can turn down bad jobs.',
+      'Shorter weeks and neighbor time banks free up hours for family and local life.',
+    ],
+  },
+  growth: {
+    label: 'Growth',
+    intro: 'An economy can aim for steady wellbeing instead of endless expansion.',
+    bullets: [
+      'Firm caps limit carbon, water draw, and waste ahead of sales growth.',
+      'Right-to-repair laws keep goods working for decades instead of piling up in landfills.',
+      'Public dashboards track health, housing, and nature alongside money.',
+      'Public banks fund clean grids and homes without chasing short-term stock jumps.',
+    ],
+  },
+};
 
 function renderParagraphs(text) {
   return String(text)
@@ -332,6 +420,7 @@ function renderParagraphs(text) {
 function buildStart() {
   const startPayload = {
     questions: START_QUESTIONS,
+    ruleFlips: START_RULE_FLIPS,
     presets: exploreData.presets.filter(p => !p.fiction).map(p => ({
       id: p.id,
       title: p.title,
@@ -346,7 +435,7 @@ function buildStart() {
   ).join('');
 
   const noScriptLinks = START_QUESTIONS.map(q =>
-    `<li class="src-item"><strong>${esc(q.label)}</strong>${q.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}<p>${q.picks.map(pid => `<a href="/explore/?left=capitalism&amp;right=${pid}">${esc(presetById[pid].title)}</a>`).join(' · ')}</p></li>`
+    `<li class="src-item"><strong>${esc(q.label)}</strong>${q.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}<ul class="answer-list">${(q.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul><p>${q.picks.map(pid => `<a href="/explore/?left=capitalism&amp;right=${pid}">${esc(presetById[pid].title)}</a>`).join(' · ')}</p></li>`
   ).join('');
 
   const body = `<div>
@@ -386,7 +475,7 @@ function buildStart() {
       <div class="tl-era is-next">
         <div class="tl-era-head"><span class="tl-swatch is-next" aria-hidden="true"></span>What comes next</div>
         <div class="tl-era-span">Starting now</div>
-        <p>Countries already test upgrades, and AI opens bigger choices.</p>
+        <p>Cities already test public housing and co-ops, while AI opens bigger choices.</p>
       </div>
     </div>
   </section>
@@ -1114,7 +1203,7 @@ function buildAbout() {
   const body = `<div>
     <h1>About ${esc(data.siteName)}</h1>
     <p class="lede">Humanity has upgraded its economic rules before. ${esc(data.siteName)} helps everyday people explore what should come after capitalism.</p>
-    <p>Industrial capitalism brought rapid tech breakthroughs alongside severe inequality and decades of hidden climate harm. Countries are already testing upgrades, and AI is forcing bigger choices.</p>
+    <p>Industrial capitalism brought rapid tech breakthroughs alongside severe inequality and decades of hidden climate harm. Cities already test public housing, worker co-ops, and shared funds, while AI forces bigger choices.</p>
     <p>Every model links to documented evidence—both what worked and what broke—so anyone can help design what comes next.</p>
   </div>
 
@@ -1126,10 +1215,16 @@ function buildAbout() {
     </div>
     <h3>Non-market rules you already use</h3>
     <div class="facts-dl">
-      <div class="fact-box"><div class="fact-label">Household care</div><p>Families share meals, childcare, and eldercare out of love and duty, not price. That unpaid work is worth over $10 trillion a year worldwide.</p></div>
-      <div class="fact-box"><div class="fact-label">Public libraries</div><p>Local taxes pay for books and tools once, then everyone borrows them free at the counter.</p></div>
+      <div class="fact-box"><div class="fact-label">Household care</div><p>Families cook, clean, and care for kids and elders out of love and duty, not invoices. That unpaid work is worth over $10 trillion a year worldwide.</p></div>
+      <div class="fact-box"><div class="fact-label">Emergency rooms and firefighters</div><p>Fire crews, 911, and ER triage help the most urgent case first, never the highest bidder. Nobody haggles over price while a house burns.</p></div>
+      <div class="fact-box"><div class="fact-label">Blood drives and kidney swaps</div><p>Volunteers give blood for free, and hospitals match donated kidneys across chains of strangers with zero cash changing hands.</p></div>
+      <div class="fact-box"><div class="fact-label">Public parks, roads, and schools</div><p>Towns pool taxes to keep parks, sidewalks, local roads, and K–12 schools open to everyone at the door.</p></div>
+      <div class="fact-box"><div class="fact-label">Public libraries and tool shares</div><p>Local taxes pay for books, drills, bikes, and gear once, then neighbors borrow them free at the counter.</p></div>
+      <div class="fact-box"><div class="fact-label">GPS, weather alerts, and open science</div><p>Public satellites guide every phone map, national agencies share storm warnings free, and public grants fund basic medical science.</p></div>
       <div class="fact-box"><div class="fact-label">Wikipedia and open software</div><p>Open licenses run Wikipedia, Linux, and the internet’s core plumbing. Tech firms still fund over 80% of Linux kernel work.</p></div>
-      <div class="fact-box"><div class="fact-label">Inside big companies</div><p>Walmart and Amazon move stock between warehouses by software, not internal auctions. They still rely on outside market prices for wages and sales (Ronald Coase; Friedrich Hayek).</p></div>
+      <div class="fact-box"><div class="fact-label">Inside big companies</div><p>Walmart and Amazon move stock between warehouses by live data, not internal auctions. They still rely on outside market prices for wages and sales (Ronald Coase and Friedrich Hayek).</p></div>
+      <div class="fact-box"><div class="fact-label">Mutual aid and co-ops</div><p>Neighbors stock food pantries, join member-owned credit unions, and step in first with food and shelter after floods or storms.</p></div>
+      <div class="fact-box"><div class="fact-label">Voting and juries</div><p>Democracies give each person one vote on laws and trials. Buying a vote or a jury seat is illegal.</p></div>
     </div>
   </section>
 

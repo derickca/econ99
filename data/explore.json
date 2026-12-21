@@ -76,12 +76,12 @@
           "label": "Public ownership",
           "summary": "Elected governments own major industries like power, rail, and banks.",
           "strength": {
-            "category": "Housing",
+            "category": "Wealth",
             "evidence": "Observed",
-            "text": "Vienna’s municipal apartments house roughly 220,000 households at far lower rents than peer capitals.",
-            "citationSlug": "irpp-vienna-housing",
-            "citeLabel": "Vienna housing",
-            "caseSlug": "vienna-public-housing"
+            "text": "Norway’s ~$2 trillion public wealth fund owns ~1.5% of global listed stocks and funds nearly 20% of budgets.",
+            "citationSlug": "nbim-norway-fund",
+            "citeLabel": "Norway oil fund",
+            "caseSlug": "norway-sovereign-fund"
           },
           "risk": {
             "category": "Resilience",
@@ -106,7 +106,7 @@
           "strength": {
             "category": "Housing",
             "evidence": "Observed",
-            "text": "Loosening private building rules in cities like Austin expanded supply and cooled rents.",
+            "text": "Loosening private zoning rules in cities like Minneapolis expanded apartment supply and slowed rent growth.",
             "citationSlug": "pew-minneapolis-housing",
             "citeLabel": "Pew Research"
           },
@@ -215,10 +215,11 @@
           "summary": "Land stays private, but heavy taxes fall on land value rather than buildings.",
           "strength": {
             "category": "Housing",
-            "evidence": "Debated",
-            "text": "Taxing raw land rather than buildings encourages construction on idle urban lots.",
-            "citationSlug": "lincoln-land-value-tax",
-            "citeLabel": "Lincoln Institute"
+            "evidence": "Observed",
+            "text": "Estonia taxes raw land value rather than buildings, rewarding construction on idle lots while capping yearly jumps at 10%.",
+            "citationSlug": "estonia-land-tax",
+            "citeLabel": "Estonia land tax",
+            "caseSlug": "estonia-land-tax-xroad"
           },
           "risk": {
             "category": "Wealth",
@@ -303,20 +304,20 @@
           "label": "Markets with price caps",
           "summary": "Normal markets run everyday shops while public rules cap key bills.",
           "strength": {
-            "category": "Housing",
+            "category": "Care",
             "evidence": "Observed",
-            "text": "Pairing private retail with cost-capped housing keeps everyday city bills manageable.",
-            "citationSlug": "irpp-vienna-housing",
-            "citeLabel": "Vienna housing",
-            "caseSlug": "vienna-public-housing"
+            "text": "Taiwan’s single-payer fee schedules cover 100% of residents for 7.3% of GDP, less than half US healthcare spending.",
+            "citationSlug": "commonwealth-taiwan-nhi",
+            "citeLabel": "Taiwan health care",
+            "caseSlug": "taiwan-single-payer"
           },
           "risk": {
-            "category": "Housing",
+            "category": "Care",
             "evidence": "Observed",
-            "text": "Regulated rents without enough new construction created 21-year downtown waits in Stockholm.",
-            "citationSlug": "stockholm-housing-agency",
-            "citeLabel": "Stockholm queue",
-            "caseSlug": "stockholm-housing-queue"
+            "text": "Tight public health budgets under England’s NHS keep care free at the door yet produce long specialist waitlists.",
+            "citationSlug": "commonwealth-england-nhs",
+            "citeLabel": "England NHS",
+            "caseSlug": "england-nhs-waits"
           }
         },
         {
@@ -394,12 +395,12 @@
           "label": "Elected government",
           "summary": "Voters elect leaders who tax, regulate, and steer major public budgets.",
           "strength": {
-            "category": "Care",
+            "category": "Housing",
             "evidence": "Observed",
-            "text": "Bogotá’s elected city government built free Care Blocks in low-income neighborhoods.",
-            "citationSlug": "oecd-bogota-care-blocks",
-            "citeLabel": "Bogotá Care Blocks",
-            "caseSlug": "bogota-care-blocks"
+            "text": "Finland’s national Housing First policy cut shelter and hostel homelessness 76% by offering permanent apartments first.",
+            "citationSlug": "y-foundation-housing-first",
+            "citeLabel": "Finland Housing First",
+            "caseSlug": "finland-housing-first"
           },
           "risk": {
             "category": "Resilience",
@@ -417,10 +418,10 @@
           "strength": {
             "category": "Control",
             "evidence": "Observed",
-            "text": "Kerala’s village assemblies let residents set local development priorities directly.",
-            "citationSlug": "kerala-coops-dossier",
-            "citeLabel": "Kerala planning",
-            "caseSlug": "kerala-local-planning"
+            "text": "German law gives employees up to half of supervisory board seats at major companies without harming firm performance.",
+            "citationSlug": "nber-german-codetermination",
+            "citeLabel": "German board seats",
+            "caseSlug": "germany-codetermination"
           },
           "risk": {
             "category": "Resilience",
@@ -487,18 +488,18 @@
           "strength": {
             "category": "Care",
             "evidence": "Observed",
-            "text": "Self-managed Buurtzorg nurse teams run home care with almost no middle management.",
-            "citationSlug": "buurtzorg-story",
-            "citeLabel": "Buurtzorg nursing",
-            "caseSlug": "buurtzorg-nursing"
+            "text": "Taiwan’s universal health insurance covers every resident for 7.3% of GDP with fast doctor access and low copays.",
+            "citationSlug": "commonwealth-taiwan-nhi",
+            "citeLabel": "Taiwan health care",
+            "caseSlug": "taiwan-single-payer"
           },
           "risk": {
-            "category": "Resilience",
+            "category": "Care",
             "evidence": "Observed",
-            "text": "Public wellbeing programs face cuts or repeal when inflation squeezes national budgets.",
-            "citationSlug": "nz-wellbeing-archive",
-            "citeLabel": "NZ Wellbeing Budget",
-            "caseSlug": "nz-wellbeing-budget"
+            "text": "Years of tight public funding under England’s NHS left millions waiting months for elective hospital procedures.",
+            "citationSlug": "commonwealth-england-nhs",
+            "citeLabel": "England NHS",
+            "caseSlug": "england-nhs-waits"
           }
         },
         {
@@ -529,10 +530,9 @@
           "strength": {
             "category": "Care",
             "evidence": "Observed",
-            "text": "Japan’s Fureai Kippu let volunteers bank eldercare hours for aging parents in other cities.",
-            "citationSlug": "monneta-fureai-kippu",
-            "citeLabel": "Japan care credits",
-            "caseSlug": "fureai-kippu"
+            "text": "Seventy countries collect 99% to 100% of their medical blood supply purely from voluntary unpaid donors.",
+            "citationSlug": "who-voluntary-blood",
+            "citeLabel": "WHO blood supply"
           },
           "risk": {
             "category": "Care",
@@ -693,11 +693,13 @@
       },
       "goodStories": [
         "vienna-public-housing",
-        "france-indicative-plan",
-        "kerala-local-planning"
+        "taiwan-single-payer",
+        "public-rd-gps-internet",
+        "uruguay-renewable-grid"
       ],
       "hardStories": [
         "stockholm-housing-queue",
+        "england-nhs-waits",
         "sweden-meidner-plan",
         "yugoslav-market-socialism"
       ],
@@ -707,6 +709,14 @@
       ],
       "strengths": [
         {
+          "category": "Innovation",
+          "evidence": "Observed",
+          "text": "Public agencies funded ARPANET and built the global GPS network, giving everyone free navigation and web plumbing.",
+          "citationSlug": "gps-public-rd",
+          "citeLabel": "Public GPS & R&D",
+          "caseSlug": "public-rd-gps-internet"
+        },
+        {
           "category": "Housing",
           "evidence": "Observed",
           "text": "Vienna’s 220,000 municipal and 200,000 nonprofit flats keep rents far below peer capitals.",
@@ -715,12 +725,20 @@
           "caseSlug": "vienna-public-housing"
         },
         {
-          "category": "Resilience",
+          "category": "Care",
           "evidence": "Observed",
-          "text": "France’s post-war planning board guided public credit across three decades of ~5% annual growth.",
-          "citationSlug": "paris1-indicative-plan",
-          "citeLabel": "France planning",
-          "caseSlug": "france-indicative-plan"
+          "text": "Taiwan’s single-payer insurance covers 100% of residents for 7.3% of GDP, less than half US spending.",
+          "citationSlug": "commonwealth-taiwan-nhi",
+          "citeLabel": "Taiwan health care",
+          "caseSlug": "taiwan-single-payer"
+        },
+        {
+          "category": "Conservation",
+          "evidence": "Observed",
+          "text": "Public utility planning shifted Uruguay to roughly 98% renewable electricity in under a decade.",
+          "citationSlug": "owid-uruguay-renewables",
+          "citeLabel": "Uruguay green grid",
+          "caseSlug": "uruguay-renewable-grid"
         },
         {
           "category": "Control",
@@ -734,19 +752,18 @@
       "risks": [
         {
           "category": "Housing",
-          "evidence": "Observed",
-          "text": "Stockholm’s regulated housing queue reached 9-year average waits—and 21 years downtown.",
-          "citationSlug": "stockholm-housing-agency",
-          "citeLabel": "Stockholm queue",
-          "caseSlug": "stockholm-housing-queue"
+          "evidence": "Debated",
+          "text": "San Francisco rent caps kept tenants housed longer yet shrank rental housing supply 15% and nudged citywide rents higher.",
+          "citationSlug": "aer-sf-rent-control",
+          "citeLabel": "AER rent-control study"
         },
         {
-          "category": "Control",
+          "category": "Care",
           "evidence": "Observed",
-          "text": "Employer opposition narrowed Sweden’s collective worker funds and helped repeal them in 1991.",
-          "citationSlug": "wef-meidner-plan",
-          "citeLabel": "Sweden Meidner Plan",
-          "caseSlug": "sweden-meidner-plan"
+          "text": "Years of budget restraint under England’s public NHS left millions waiting months for elective hospital care.",
+          "citationSlug": "commonwealth-england-nhs",
+          "citeLabel": "England NHS",
+          "caseSlug": "england-nhs-waits"
         },
         {
           "category": "Resilience",
@@ -757,11 +774,12 @@
           "caseSlug": "yugoslav-market-socialism"
         },
         {
-          "category": "Housing",
-          "evidence": "Debated",
-          "text": "San Francisco rent caps kept tenants housed longer yet shrank rental housing supply 15% and nudged citywide rents higher.",
-          "citationSlug": "aer-sf-rent-control",
-          "citeLabel": "AER rent-control study"
+          "category": "Control",
+          "evidence": "Observed",
+          "text": "Employer opposition narrowed Sweden’s collective worker funds and helped repeal them in 1991.",
+          "citationSlug": "wef-meidner-plan",
+          "citeLabel": "Sweden Meidner Plan",
+          "caseSlug": "sweden-meidner-plan"
         }
       ],
       "fiction": false,
@@ -783,13 +801,15 @@
         "care": "public"
       },
       "goodStories": [
-        "vienna-public-housing",
-        "bogota-care-blocks",
-        "preston-model"
+        "norway-sovereign-fund",
+        "finland-housing-first",
+        "iceland-four-day-week",
+        "vienna-public-housing"
       ],
       "hardStories": [
         "stockholm-housing-queue",
-        "nz-wellbeing-budget",
+        "england-nhs-waits",
+        "quebec-universal-childcare",
         "sweden-meidner-plan"
       ],
       "familyIds": [
@@ -798,35 +818,35 @@
       ],
       "strengths": [
         {
-          "category": "Housing",
-          "evidence": "Observed",
-          "text": "Pairing private retail with Vienna’s cost-capped housing keeps big monthly bills low.",
-          "citationSlug": "irpp-vienna-housing",
-          "citeLabel": "Vienna housing",
-          "caseSlug": "vienna-public-housing"
-        },
-        {
-          "category": "Care",
-          "evidence": "Observed",
-          "text": "Publicly funded city Care Blocks in Bogotá free up family caregivers for work and study.",
-          "citationSlug": "oecd-bogota-care-blocks",
-          "citeLabel": "Bogotá Care Blocks",
-          "caseSlug": "bogota-care-blocks"
-        },
-        {
-          "category": "Wealth",
-          "evidence": "Observed",
-          "text": "Preston kept millions in local public procurement circulating inside its own regional economy.",
-          "citationSlug": "cles-preston-model",
-          "citeLabel": "Preston Model",
-          "caseSlug": "preston-model"
-        },
-        {
           "category": "Innovation",
           "evidence": "Observed",
           "text": "Sweden, Finland, and Denmark all rank in the global top ten on WIPO’s Global Innovation Index.",
           "citationSlug": "wipo-global-innovation-index",
           "citeLabel": "WIPO Innovation Index"
+        },
+        {
+          "category": "Work",
+          "evidence": "Observed",
+          "text": "Iceland’s shorter-workweek trials cut burnout while holding output steady, expanding to 86% of the workforce.",
+          "citationSlug": "alda-iceland-four-day",
+          "citeLabel": "Iceland 4-day week",
+          "caseSlug": "iceland-four-day-week"
+        },
+        {
+          "category": "Housing",
+          "evidence": "Observed",
+          "text": "Finland’s Housing First program cut shelter and hostel homelessness 76% by offering permanent apartments first.",
+          "citationSlug": "y-foundation-housing-first",
+          "citeLabel": "Finland Housing First",
+          "caseSlug": "finland-housing-first"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Observed",
+          "text": "Norway’s ~$2 trillion public oil fund owns ~1.5% of global stocks and funds nearly 20% of national budgets.",
+          "citationSlug": "nbim-norway-fund",
+          "citeLabel": "Norway oil fund",
+          "caseSlug": "norway-sovereign-fund"
         }
       ],
       "risks": [
@@ -837,6 +857,14 @@
           "citationSlug": "stockholm-housing-agency",
           "citeLabel": "Stockholm queue",
           "caseSlug": "stockholm-housing-queue"
+        },
+        {
+          "category": "Care",
+          "evidence": "Observed",
+          "text": "Tight public health budgets under England’s NHS keep care free at the door yet produce long specialist waitlists.",
+          "citationSlug": "commonwealth-england-nhs",
+          "citeLabel": "England NHS",
+          "caseSlug": "england-nhs-waits"
         },
         {
           "category": "Resilience",
@@ -853,13 +881,6 @@
           "citationSlug": "wef-meidner-plan",
           "citeLabel": "Sweden Meidner Plan",
           "caseSlug": "sweden-meidner-plan"
-        },
-        {
-          "category": "Housing",
-          "evidence": "Debated",
-          "text": "San Francisco rent caps protected existing tenants yet cut rental housing supply 15% as landlords converted units.",
-          "citationSlug": "aer-sf-rent-control",
-          "citeLabel": "AER rent-control study"
         }
       ],
       "fiction": false,
@@ -882,8 +903,9 @@
       },
       "goodStories": [
         "mondragon-federation",
-        "emilia-romagna-coops",
-        "hansalim-korea"
+        "germany-codetermination",
+        "us-electric-coops",
+        "emilia-romagna-coops"
       ],
       "hardStories": [
         "fagor-mondragon",
@@ -924,6 +946,22 @@
           "text": "International data shows worker cooperatives match conventional firms on productivity and survive downturns at higher rates.",
           "citationSlug": "perotin-worker-coops",
           "citeLabel": "Pérotin co-op review"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Observed",
+          "text": "Over 830 US member-owned electric co-ops serve 42 million people and return over $1.3 billion yearly.",
+          "citationSlug": "nreca-electric-coops",
+          "citeLabel": "US electric co-ops",
+          "caseSlug": "us-electric-coops"
+        },
+        {
+          "category": "Control",
+          "evidence": "Observed",
+          "text": "German law gives employees up to half of supervisory board seats at major firms with zero harm to profits.",
+          "citationSlug": "nber-german-codetermination",
+          "citeLabel": "German board seats",
+          "caseSlug": "germany-codetermination"
         }
       ],
       "risks": [
@@ -973,7 +1011,7 @@
       "goodStories": [
         "zeiss-bosch-foundations",
         "patagonia-purpose-trust",
-        "stocksy-coopcycle"
+        "germany-codetermination"
       ],
       "hardStories": [
         "ampled-coop",
@@ -1054,9 +1092,10 @@
         "care": "dividend"
       },
       "goodStories": [
-        "alaska-permanent-fund",
+        "norway-sovereign-fund",
         "singapore-public-land",
-        "champlain-housing-trust"
+        "alaska-permanent-fund",
+        "estonia-land-tax-xroad"
       ],
       "hardStories": [
         "stockholm-housing-queue",
@@ -1090,6 +1129,22 @@
           "citationSlug": "lincoln-champlain-clt",
           "citeLabel": "Champlain Trust",
           "caseSlug": "champlain-housing-trust"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Observed",
+          "text": "Norway’s ~$2 trillion public wealth fund owns ~1.5% of global stocks and funds nearly 20% of national budgets.",
+          "citationSlug": "nbim-norway-fund",
+          "citeLabel": "Norway oil fund",
+          "caseSlug": "norway-sovereign-fund"
+        },
+        {
+          "category": "Housing",
+          "evidence": "Observed",
+          "text": "Estonia taxes raw land value rather than buildings, with 10% annual caps shielding longtime owners.",
+          "citationSlug": "estonia-land-tax",
+          "citeLabel": "Estonia land tax",
+          "caseSlug": "estonia-land-tax-xroad"
         }
       ],
       "risks": [
@@ -1136,13 +1191,14 @@
         "care": "public"
       },
       "goodStories": [
+        "uruguay-renewable-grid",
+        "iceland-four-day-week",
         "amsterdam-doughnut",
-        "haida-stewardship",
-        "tool-libraries"
+        "haida-stewardship"
       ],
       "hardStories": [
+        "bhutan-gnh",
         "nz-wellbeing-budget",
-        "fossil-fuel-emissions",
         "bristol-pound"
       ],
       "familyIds": [
@@ -1172,6 +1228,22 @@
           "citationSlug": "localtools-directory",
           "citeLabel": "Tool libraries",
           "caseSlug": "tool-libraries"
+        },
+        {
+          "category": "Conservation",
+          "evidence": "Observed",
+          "text": "Public utility planning shifted Uruguay to roughly 98% renewable electricity without waiting for carbon markets alone.",
+          "citationSlug": "owid-uruguay-renewables",
+          "citeLabel": "Uruguay green grid",
+          "caseSlug": "uruguay-renewable-grid"
+        },
+        {
+          "category": "Work",
+          "evidence": "Observed",
+          "text": "Iceland’s shorter-workweek trials cut burnout while holding output steady across 2,500 public workers.",
+          "citationSlug": "alda-iceland-four-day",
+          "citeLabel": "Iceland 4-day week",
+          "caseSlug": "iceland-four-day-week"
         }
       ],
       "risks": [
@@ -1226,8 +1298,9 @@
         "care": "mutual"
       },
       "goodStories": [
+        "wikipedia-linux",
         "valencia-water-court",
-        "torbel-commons",
+        "swiss-wir-bank",
         "champlain-housing-trust"
       ],
       "hardStories": [
@@ -1263,9 +1336,32 @@
           "citationSlug": "lincoln-champlain-clt",
           "citeLabel": "Champlain Trust",
           "caseSlug": "champlain-housing-trust"
+        },
+        {
+          "category": "Innovation",
+          "evidence": "Observed",
+          "text": "Open sharing built Wikipedia, Linux, and core internet software that billions rely on free every day.",
+          "citationSlug": "benkler-peer-production",
+          "citeLabel": "Wikipedia & Linux",
+          "caseSlug": "wikipedia-linux"
+        },
+        {
+          "category": "Care",
+          "evidence": "Observed",
+          "text": "Seventy countries collect 99% to 100% of their medical blood supply purely from voluntary unpaid donors.",
+          "citationSlug": "who-voluntary-blood",
+          "citeLabel": "WHO blood supply"
         }
       ],
       "risks": [
+        {
+          "category": "Control",
+          "evidence": "Observed",
+          "text": "Tight local commons rules in Swiss villages can restrict grazing and land access for outsiders and newcomers.",
+          "citationSlug": "swiss-torbel-archive",
+          "citeLabel": "Törbel commons",
+          "caseSlug": "torbel-commons"
+        },
         {
           "category": "Resilience",
           "evidence": "Observed",
@@ -1281,14 +1377,6 @@
           "citationSlug": "ijccr-bristol-pound",
           "citeLabel": "Bristol Pound",
           "caseSlug": "bristol-pound"
-        },
-        {
-          "category": "Resilience",
-          "evidence": "Observed",
-          "text": "Rojava’s local councils face extreme survival pressure under war and regional embargoes.",
-          "citationSlug": "commons-network-rojava",
-          "citeLabel": "Rojava communes",
-          "caseSlug": "rojava-communes"
         }
       ],
       "fiction": false,
@@ -1310,14 +1398,15 @@
         "care": "public"
       },
       "goodStories": [
+        "finland-housing-first",
+        "taiwan-single-payer",
         "bogota-care-blocks",
-        "buurtzorg-nursing",
-        "fureai-kippu"
+        "buurtzorg-nursing"
       ],
       "hardStories": [
-        "nz-wellbeing-budget",
-        "us-healthcare-costs",
-        "stockholm-housing-queue"
+        "england-nhs-waits",
+        "quebec-universal-childcare",
+        "nz-wellbeing-budget"
       ],
       "familyIds": [
         "care-centered"
@@ -1346,9 +1435,41 @@
           "citationSlug": "monneta-fureai-kippu",
           "citeLabel": "Japan care credits",
           "caseSlug": "fureai-kippu"
+        },
+        {
+          "category": "Housing",
+          "evidence": "Observed",
+          "text": "Finland’s Housing First policy cut shelter and hostel homelessness 76% by offering permanent apartments first.",
+          "citationSlug": "y-foundation-housing-first",
+          "citeLabel": "Finland Housing First",
+          "caseSlug": "finland-housing-first"
+        },
+        {
+          "category": "Work",
+          "evidence": "Debated",
+          "text": "Quebec’s $5-a-day universal childcare sharply raised mothers’ employment and cut monthly family bills.",
+          "citationSlug": "nber-quebec-childcare",
+          "citeLabel": "Quebec childcare",
+          "caseSlug": "quebec-universal-childcare"
         }
       ],
       "risks": [
+        {
+          "category": "Care",
+          "evidence": "Observed",
+          "text": "Tight budgets and staffing shortages under England’s NHS left millions waiting months for elective hospital procedures.",
+          "citationSlug": "commonwealth-england-nhs",
+          "citeLabel": "England NHS",
+          "caseSlug": "england-nhs-waits"
+        },
+        {
+          "category": "Care",
+          "evidence": "Debated",
+          "text": "Rapid rollout of Quebec’s low-fee childcare strained early classroom quality when trained staffing lagged behind demand.",
+          "citationSlug": "nber-quebec-childcare",
+          "citeLabel": "Quebec childcare",
+          "caseSlug": "quebec-universal-childcare"
+        },
         {
           "category": "Resilience",
           "evidence": "Observed",
@@ -1356,21 +1477,6 @@
           "citationSlug": "nz-wellbeing-archive",
           "citeLabel": "NZ Wellbeing Budget",
           "caseSlug": "nz-wellbeing-budget"
-        },
-        {
-          "category": "Care",
-          "evidence": "Observed",
-          "text": "Japan’s volunteer care credits shrank sharply after formal public care insurance launched in 2000.",
-          "citationSlug": "monneta-fureai-kippu",
-          "citeLabel": "Japan care credits",
-          "caseSlug": "fureai-kippu"
-        },
-        {
-          "category": "Wealth",
-          "evidence": "Observed",
-          "text": "Unpaid family care tops $10 trillion worldwide yet still sits outside standard GDP budgets.",
-          "citationSlug": "ilo-care-work-report",
-          "citeLabel": "ILO Care Report"
         }
       ],
       "fiction": false,
@@ -1392,9 +1498,10 @@
         "care": "dividend"
       },
       "goodStories": [
+        "norway-sovereign-fund",
         "alaska-permanent-fund",
-        "blood-kidney-matching",
-        "vtaiwan-deliberation"
+        "estonia-land-tax-xroad",
+        "wikipedia-linux"
       ],
       "hardStories": [
         "oss-burnout-relicensing",
@@ -1443,6 +1550,14 @@
           "text": "A national social wealth fund could hold broad corporate shares and distribute universal dividends to every resident.",
           "citationSlug": "bruenig-social-wealth-fund",
           "citeLabel": "Social Wealth Fund"
+        },
+        {
+          "category": "Innovation",
+          "evidence": "Observed",
+          "text": "Estonia’s open-source X-Road links public and private digital services securely for every resident.",
+          "citationSlug": "estonia-x-road",
+          "citeLabel": "Estonia X-Road",
+          "caseSlug": "estonia-land-tax-xroad"
         }
       ],
       "risks": [
@@ -1490,14 +1605,15 @@
         "care": "public"
       },
       "goodStories": [
+        "public-rd-gps-internet",
+        "uruguay-renewable-grid",
         "france-indicative-plan",
-        "walmart-logistics",
-        "project-cybersyn"
+        "walmart-logistics"
       ],
       "hardStories": [
         "soviet-gosplan",
         "tanzania-ujamaa",
-        "catalonia-collectives"
+        "china-tves"
       ],
       "familyIds": [
         "democratic-planning"
@@ -1526,6 +1642,14 @@
           "citationSlug": "mit-project-cybersyn",
           "citeLabel": "Project Cybersyn",
           "caseSlug": "project-cybersyn"
+        },
+        {
+          "category": "Conservation",
+          "evidence": "Observed",
+          "text": "Public utility planning moved Uruguay to roughly 98% renewable electricity in under a decade.",
+          "citationSlug": "owid-uruguay-renewables",
+          "citeLabel": "Uruguay green grid",
+          "caseSlug": "uruguay-renewable-grid"
         }
       ],
       "risks": [

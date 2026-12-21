@@ -51,8 +51,8 @@
     "title": "Standard capitalism",
     "short": "Capitalism",
     "oneLine": "Private owners hold land and firms. Competitive markets set prices. Most people work for wages.",
-    "whyDominant": "Prices turn local scarcity into a clear signal without committees (Friedrich Hayek). Bankruptcy clears out failing firms (János Kornai). Stock markets fund risky inventions like semiconductors and medicine (Joseph Schumpeter). Since 1800, markets spread alongside steep drops in extreme poverty.",
-    "limits": "Markets ignore unpaid care work and pollution unless regulated. They favor short-term gains, concentrate wealth, and leave workers exposed during downturns.",
+    "whyDominant": "Markets let millions of strangers coordinate prices without a central planner. Anyone can also open a shop or trade freely without asking a guild or state office. Private investment rewards rapid invention and funded massive leaps in medicine, computing, and global living standards.",
+    "limits": "Markets ignore unpaid care work, carbon pollution, and toxic waste unless laws step in. Profit rules can also turn homes into investor bets and starve new antibiotics. Left unchecked, they grow monopolies, widen wealth gaps, and leave workers exposed in downturns.",
     "scores": {
       "markets": 1,
       "owners": 1,
@@ -2185,6 +2185,273 @@
       "catch": "Ad-tech dominance squeezed independent publishers while US newspaper ad revenue fell 70% and newsroom jobs dropped 26%.",
       "sourceName": "US Department of Justice — U.S. v. Google (2025)",
       "sourceUrl": "https://www.justice.gov/opa/pr/department-justice-prevails-landmark-antitrust-case-against-google"
+    },
+    {
+      "slug": "norway-sovereign-fund",
+      "title": "Norway’s $2T oil wealth fund",
+      "where": "Norway",
+      "region": "Europe",
+      "topic": "Public Wealth",
+      "years": "1990–present",
+      "status": "active",
+      "statusNote": "Active · ~$2T public fund",
+      "families": [
+        "land-wealth"
+      ],
+      "models": [],
+      "exploreModels": [
+        "nordic-mixed",
+        "land-wealth",
+        "automated-dividends"
+      ],
+      "summary": "Norway saved its oil revenue in a public fund owning ~1.5% of global listed stocks, funding nearly 20% of national budgets.",
+      "worked": "Strict spending caps turned temporary fossil fuel revenue into lasting wealth for schools, pensions, and public services.",
+      "catch": "The fund still relies on global stock-market returns and began from rare North Sea oil windfalls.",
+      "sourceName": "Norges Bank — Government Pension Fund Global",
+      "sourceUrl": "https://www.nbim.no/en/about-us/about-the-fund/"
+    },
+    {
+      "slug": "finland-housing-first",
+      "title": "Finland’s Housing First",
+      "where": "Finland",
+      "region": "Europe",
+      "topic": "Housing",
+      "years": "2007–present",
+      "status": "active",
+      "statusNote": "Active · 76% shelter drop",
+      "families": [
+        "basic-services"
+      ],
+      "models": [],
+      "exploreModels": [
+        "nordic-mixed",
+        "democratic-socialism",
+        "care-centered"
+      ],
+      "summary": "Finland offers permanent apartments to unhoused people before requiring sobriety or treatment, cutting shelter homelessness 76%.",
+      "worked": "Cities and nonprofits like Y-Foundation replaced temporary shelters with permanent rentals paired with voluntary support staff.",
+      "catch": "Sustaining low homelessness still requires steady public construction and rising mental-health and youth housing budgets.",
+      "sourceName": "Y-Foundation — Housing First in Finland",
+      "sourceUrl": "https://ysaatio.fi/en/housing-first/"
+    },
+    {
+      "slug": "taiwan-single-payer",
+      "title": "Taiwan universal health care",
+      "where": "Taiwan",
+      "region": "Asia",
+      "topic": "Health",
+      "years": "1995–present",
+      "status": "active",
+      "statusNote": "Active · 100% covered",
+      "families": [
+        "basic-services"
+      ],
+      "models": [],
+      "exploreModels": [
+        "democratic-socialism",
+        "nordic-mixed",
+        "care-centered"
+      ],
+      "summary": "Taiwan’s single-payer insurance covers 100% of residents for 7.3% of GDP, less than half US spending per person.",
+      "worked": "One smart-card public payer keeps admin costs tiny and lets residents see doctors quickly with low copays.",
+      "catch": "Tight global hospital budgets strain nurse workloads and force frequent premium debates as Taiwan ages rapidly.",
+      "sourceName": "Commonwealth Fund — Taiwan Health System",
+      "sourceUrl": "https://www.commonwealthfund.org/international-health-policy-center/countries/taiwan"
+    },
+    {
+      "slug": "england-nhs-waits",
+      "title": "England’s NHS & waitlists",
+      "where": "England",
+      "region": "Europe",
+      "topic": "Health",
+      "years": "1948–present",
+      "status": "mixed",
+      "statusNote": "Mixed · Free care, long waits",
+      "families": [
+        "basic-services"
+      ],
+      "models": [],
+      "exploreModels": [
+        "nordic-mixed",
+        "democratic-socialism",
+        "care-centered"
+      ],
+      "summary": "England’s public NHS delivers universal health care free at the door, yet tight budgets have created long specialist waits.",
+      "worked": "No resident faces medical bankruptcy, and total health spending sits around 11.1% of GDP versus 18% in the US.",
+      "catch": "Years of budget restraint and staffing shortages left millions waiting months for elective hospital procedures.",
+      "sourceName": "Commonwealth Fund — England Health System",
+      "sourceUrl": "https://www.commonwealthfund.org/international-health-policy-center/countries/england"
+    },
+    {
+      "slug": "germany-codetermination",
+      "title": "German worker board seats",
+      "where": "Germany",
+      "region": "Europe",
+      "topic": "Workplace Governance",
+      "years": "1951–present",
+      "status": "active",
+      "statusNote": "Active · Half of big boards",
+      "families": [
+        "worker-owned"
+      ],
+      "models": [],
+      "exploreModels": [
+        "worker-owned",
+        "nordic-mixed",
+        "mission-firms"
+      ],
+      "summary": "German law lets workers elect up to half of supervisory board seats at major companies alongside shareholder delegates.",
+      "worked": "NBER studies find worker board seats cause zero harm to firm profits while improving job stability and long-term training.",
+      "catch": "Shareholders retain the tie-breaking chair vote, and smaller firms or gig contractors fall outside board rules.",
+      "sourceName": "NBER — What Does Codetermination Do?",
+      "sourceUrl": "https://www.nber.org/papers/w28921"
+    },
+    {
+      "slug": "quebec-universal-childcare",
+      "title": "Quebec $5-a-day childcare",
+      "where": "Quebec, Canada",
+      "region": "North America",
+      "topic": "Care & Family",
+      "years": "1997–present",
+      "status": "mixed",
+      "statusNote": "Mixed · Big jobs gain, tight spots",
+      "families": [
+        "care-centered"
+      ],
+      "models": [],
+      "exploreModels": [
+        "care-centered",
+        "nordic-mixed",
+        "democratic-socialism"
+      ],
+      "summary": "Quebec built low-fee universal public childcare that sharply boosted maternal employment while facing early staffing strain.",
+      "worked": "Affordable daily fees saved families thousands a year and raised mothers’ workforce participation well above neighboring provinces.",
+      "catch": "NBER follow-ups found fast expansion strained early classroom quality and left waiting lists in high-demand neighborhoods.",
+      "sourceName": "NBER — Universal Childcare in Quebec",
+      "sourceUrl": "https://www.nber.org/papers/w11832"
+    },
+    {
+      "slug": "iceland-four-day-week",
+      "title": "Iceland’s 4-day workweek",
+      "where": "Iceland",
+      "region": "Europe",
+      "topic": "Work & Time",
+      "years": "2015–present",
+      "status": "active",
+      "statusNote": "Active · 86% hold shorter hours",
+      "families": [
+        "ecological-limits",
+        "care-centered"
+      ],
+      "models": [],
+      "exploreModels": [
+        "ecological-limits",
+        "care-centered",
+        "nordic-mixed"
+      ],
+      "summary": "Iceland’s public trials cut work hours at full pay for 2,500 staff, cutting burnout while holding service output steady.",
+      "worked": "Union contracts expanded shorter weeks across roughly 86% of Iceland’s workforce with strong gains in family wellbeing.",
+      "catch": "Round-the-clock hospital and care shifts still needed extra hiring and careful scheduling to cover all hours.",
+      "sourceName": "Alda / Autonomy — Iceland Shorter Workweek",
+      "sourceUrl": "https://en.alda.is/2021/07/04/going-public-icelands-journey-to-a-shorter-working-week/"
+    },
+    {
+      "slug": "public-rd-gps-internet",
+      "title": "Public R&D: GPS & internet",
+      "where": "United States & Global",
+      "region": "North America",
+      "topic": "Innovation",
+      "years": "1969–present",
+      "status": "active",
+      "statusNote": "Active · Free global backbone",
+      "families": [
+        "open-collaboration",
+        "democratic-planning"
+      ],
+      "models": [],
+      "exploreModels": [
+        "democratic-socialism",
+        "democratic-planning",
+        "nordic-mixed"
+      ],
+      "summary": "Public agencies funded ARPANET and built the global GPS satellite network, giving everyone free navigation and web plumbing.",
+      "worked": "Patient public funding absorbed decades of early risk that private investors would not touch, powering modern smartphones.",
+      "catch": "Private tech giants captured most consumer profits built atop public breakthroughs without sharing equity returns.",
+      "sourceName": "GPS.gov — Global Positioning System",
+      "sourceUrl": "https://www.gps.gov/"
+    },
+    {
+      "slug": "uruguay-renewable-grid",
+      "title": "Uruguay’s 98% green grid",
+      "where": "Uruguay",
+      "region": "Latin America",
+      "topic": "Energy & Climate",
+      "years": "2008–present",
+      "status": "active",
+      "statusNote": "Active · ~98% renewable power",
+      "families": [
+        "ecological-limits",
+        "democratic-planning"
+      ],
+      "models": [],
+      "exploreModels": [
+        "ecological-limits",
+        "democratic-socialism",
+        "democratic-planning"
+      ],
+      "summary": "Public utility planning and long-term clean power contracts moved Uruguay to roughly 98% renewable electricity in under a decade.",
+      "worked": "Combining wind, solar, and hydro slashed oil imports and stabilized national power bills without waiting for carbon markets.",
+      "catch": "Severe dry years still cut hydro dams, requiring gas backup plants and future grid-scale battery storage.",
+      "sourceName": "Our World in Data — Uruguay Energy Profile",
+      "sourceUrl": "https://ourworldindata.org/profile/energy/uruguay"
+    },
+    {
+      "slug": "us-electric-coops",
+      "title": "US rural electric co-ops",
+      "where": "United States",
+      "region": "North America",
+      "topic": "Utilities & Co-ops",
+      "years": "1936–present",
+      "status": "active",
+      "statusNote": "Active · 42M members served",
+      "families": [
+        "worker-owned",
+        "shared-commons"
+      ],
+      "models": [],
+      "exploreModels": [
+        "worker-owned",
+        "shared-commons"
+      ],
+      "summary": "Over 830 member-owned not-for-profit electric co-ops power 42 million Americans across 48 states and return surplus cash.",
+      "worked": "Rural neighbors electrified farms investor utilities ignored, returning over $1.3 billion in member margins each year.",
+      "catch": "Low voter turnout in some co-op board elections can leave boards slow to drop legacy coal contracts.",
+      "sourceName": "NRECA — Electric Co-op Fact Sheet",
+      "sourceUrl": "https://www.electric.coop/electric-cooperative-fact-sheet"
+    },
+    {
+      "slug": "estonia-land-tax-xroad",
+      "title": "Estonia land tax & X-Road",
+      "where": "Estonia",
+      "region": "Europe",
+      "topic": "Land & Digital Goods",
+      "years": "1993–present",
+      "status": "active",
+      "statusNote": "Active · National raw-land tax",
+      "families": [
+        "land-wealth",
+        "open-collaboration"
+      ],
+      "models": [],
+      "exploreModels": [
+        "land-wealth",
+        "automated-dividends"
+      ],
+      "summary": "Estonia taxes raw land value instead of buildings while running open-source X-Road rails for secure public digital services.",
+      "worked": "Taxing raw land encourages building on idle lots, and a 10% yearly cap shields longtime owners from sudden spikes.",
+      "catch": "Land tax rates remain modest, so they fund local budgets rather than replacing income or sales taxes.",
+      "sourceName": "Estonian Tax Board — Land Tax Guide",
+      "sourceUrl": "https://www.emta.ee/en/private-client/taxes-and-payment/other-taxes/land-tax"
     }
   ],
   "debates": [
