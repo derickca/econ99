@@ -1524,6 +1524,11 @@
       "fiction": true,
       "inQuiz": false,
       "inStories": false,
+      "assumptions": [
+        "Near-free clean energy",
+        "Atomic matter replicators",
+        "Instant global logistics"
+      ],
       "quizBlurb": "Imagined sci-fi future where near-free energy and replicators replace money.",
       "blocks": {
         "ownership": "public",
@@ -1540,21 +1545,21 @@
         {
           "category": "Innovation",
           "evidence": "Fiction",
-          "text": "Free energy and replicators remove survival bills, freeing citizens to pursue science, art, and exploration.",
+          "text": "Scientists, artists, and explorers collaborate openly on long-term breakthroughs without chasing investor payback.",
           "citationSlug": "trekonomics",
           "citeLabel": "Trekonomics"
         },
         {
           "category": "Work",
           "evidence": "Fiction",
-          "text": "Without paychecks, mastery and reputation motivate people to join Starfleet crews or run family vineyards.",
+          "text": "Mastery, curiosity, and social reputation replace paychecks as the drive behind crews, chefs, and scholars.",
           "citationSlug": "trekonomics",
           "citeLabel": "Trekonomics"
         },
         {
-          "category": "Wealth",
+          "category": "Care",
           "evidence": "Fiction",
-          "text": "Zero-cost material replication wipes out material poverty and everyday money across core Federation worlds.",
+          "text": "Ending survival fear removes poverty stress, letting citizens choose careers, study, or family care freely.",
           "citationSlug": "trekonomics",
           "citeLabel": "Trekonomics"
         }
@@ -1563,21 +1568,21 @@
         {
           "category": "Housing",
           "evidence": "Fiction",
-          "text": "Unique land, historic homes, and prime locations stay scarce and require non-price allocation rules.",
+          "text": "Historic estates, waterfront vineyards, and iconic neighborhoods stay scarce and need non-price rationing rules.",
           "citationSlug": "trekonomics",
           "citeLabel": "Trekonomics"
         },
         {
           "category": "Control",
           "evidence": "Fiction",
-          "text": "Prestige roles like Starfleet command seats remain limited and gated by strict academy selection.",
+          "text": "Elite roles like Starfleet command seats remain limited and gated by fierce academy selection.",
           "citationSlug": "trekonomics",
           "citeLabel": "Trekonomics"
         },
         {
-          "category": "Resilience",
+          "category": "Wealth",
           "evidence": "Fiction",
-          "text": "The whole society depends on cheap fusion power and atomic replicators that remain far beyond current physics.",
+          "text": "Trading with outside neighbors who still use money creates currency friction, black markets, and smuggling.",
           "citationSlug": "trekonomics",
           "citeLabel": "Trekonomics"
         }
@@ -1591,6 +1596,11 @@
       "fiction": true,
       "inQuiz": false,
       "inStories": false,
+      "assumptions": [
+        "Benevolent superintelligent AIs",
+        "Self-maintaining space habitats",
+        "Post-aging universal medicine"
+      ],
       "quizBlurb": "Imagined sci-fi future where superintelligent AIs manage abundance for everyone.",
       "blocks": {
         "ownership": "public",
@@ -1605,23 +1615,23 @@
       "familyIds": [],
       "strengths": [
         {
-          "category": "Care",
+          "category": "Control",
           "evidence": "Fiction",
-          "text": "Superintelligent Minds supply universal health, long life, and safe orbital habitats to every citizen automatically.",
+          "text": "Radical exit freedom lets any resident walk away from a group, project, or habitat with zero survival penalty.",
           "citationSlug": "banks-culture-notes",
           "citeLabel": "Culture essay"
         },
         {
           "category": "Work",
           "evidence": "Fiction",
-          "text": "No person has to sell labor to live, leaving people free to travel, play, create, or volunteer.",
+          "text": "People pursue games, art, sports, or volunteer diplomacy purely for joy rather than income.",
           "citationSlug": "banks-culture-notes",
           "citeLabel": "Culture essay"
         },
         {
           "category": "Resilience",
           "evidence": "Fiction",
-          "text": "Distributed AI Minds balance energy and materials across millions of habitats without human supply bottlenecks.",
+          "text": "Decentralized habitats absorb local shocks and cultural disputes without pulling down the wider civilization.",
           "citationSlug": "banks-culture-notes",
           "citeLabel": "Culture essay"
         }
@@ -1630,7 +1640,7 @@
         {
           "category": "Control",
           "evidence": "Fiction",
-          "text": "Human citizens hold little real power over strategic choices made by vastly smarter AI Minds.",
+          "text": "Humans live comfortably while vastly smarter AIs quietly make every civilization-scale strategic choice.",
           "citationSlug": "banks-culture-notes",
           "citeLabel": "Culture essay"
         },
@@ -1644,7 +1654,7 @@
         {
           "category": "Resilience",
           "evidence": "Fiction",
-          "text": "An unaligned or indifferent superintelligence would leave dependent humans with no way to take back control.",
+          "text": "Life without material stakes can breed restless boredom, extreme thrill-seeking, and meddling in outside societies.",
           "citationSlug": "banks-culture-notes",
           "citeLabel": "Culture essay"
         }

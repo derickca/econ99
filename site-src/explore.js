@@ -216,6 +216,17 @@
         '</form>';
     }
 
+    var assumesHtml = '';
+    if (preset && Array.isArray(preset.assumptions) && preset.assumptions.length && !side.dirty) {
+      assumesHtml =
+        '<div class="assumes-box" aria-label="Starting assumptions">' +
+          '<div class="assumes-label">Assumes</div>' +
+          '<ul class="assumes-list">' +
+            preset.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') +
+          '</ul>' +
+        '</div>';
+    }
+
     return '<section class="model-head-card" aria-label="' + (key === 'left' ? 'Left model' : 'Right model') + '">' +
       '<div class="model-pick-row">' +
         '<label class="sr" for="pick-' + key + '">Choose ' + key + ' model</label>' +
@@ -225,6 +236,7 @@
         badge +
       '</div>' +
       '<p class="model-tagline">' + esc(side.dirty ? 'Custom mix—edit any building block below to see how Strengths and Risks shift.' : side.tagline) + '</p>' +
+      assumesHtml +
       '<div class="action-row">' +
         '<button type="button" class="btn' + (side.editing ? ' primary' : '') + '" data-toggle-edit="' + key + '" aria-pressed="' + (side.editing ? 'true' : 'false') + '">' +
           (side.editing ? 'Done editing' : 'Edit blocks') +

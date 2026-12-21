@@ -142,6 +142,8 @@ test('explore.json defines 6 building blocks, evidence badges, valid citations, 
     if (p.fiction) {
       assert.equal(p.inQuiz, false, `Fiction preset ${p.id} must never appear in Quiz`);
       assert.equal(p.inStories, false, `Fiction preset ${p.id} must never appear in Stories`);
+      assert.ok(Array.isArray(p.assumptions) && p.assumptions.length >= 2, `Fiction preset ${p.id} needs >=2 starting assumptions`);
+      for (const a of p.assumptions) assert.ok(typeof a === 'string' && a.trim().length >= 6, `Fiction preset ${p.id} has empty assumption`);
       assert.deepEqual(p.goodStories, [], `Fiction preset ${p.id} must have no real-world stories`);
       assert.deepEqual(p.hardStories, [], `Fiction preset ${p.id} must have no real-world stories`);
     } else {

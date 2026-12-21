@@ -13,6 +13,7 @@ Every page, card, question, and answer on Econ99 must follow these rules.
 - **No specific place names in `Start` questions.** Hook questions on `/` must be universal. Specific cities and countries belong inside examples, family pages, and `Stories`.
 - **Zero AI-slop words.** Follow `agents-policy/standards/how-we-work/writing.html` (enforced by `tests/writing.test.mjs`).
 - **Calm, non-partisan tone.** No Occupy or activist slogans. Steel-man standard capitalism fairly alongside alternatives.
+- **Fiction models grant their premise up front.** Every Fiction model lists its starting `assumptions` (2–3 concrete tech or social premises) in its header card. Strengths and Risks must examine human, social, and economic dynamics inside that world—never repeat an assumption as a Strength or fault unproven tech as a Risk.
 
 ## 2. Automated CI Guardrails (`tests/writing.test.mjs`)
 

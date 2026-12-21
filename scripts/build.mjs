@@ -449,6 +449,7 @@ function buildExplore() {
       tagline: p.tagline,
       fiction: Boolean(p.fiction),
       inStories: p.inStories !== false && !p.fiction,
+      assumptions: Array.isArray(p.assumptions) ? p.assumptions : [],
       blocks: p.blocks,
       strengths: p.strengths,
       risks: p.risks,
