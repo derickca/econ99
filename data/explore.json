@@ -1590,8 +1590,8 @@
     },
     {
       "id": "the-culture",
-      "title": "The Culture (AI Abundance)",
-      "short": "The Culture",
+      "title": "AI-Run Abundance (The Culture)",
+      "short": "AI Abundance",
       "tagline": "Benevolent superintelligent AIs run all production so humans live free of required work.",
       "fiction": true,
       "inQuiz": false,
@@ -1657,6 +1657,222 @@
           "text": "Life without material stakes can breed restless boredom, extreme thrill-seeking, and meddling in outside societies.",
           "citationSlug": "banks-culture-notes",
           "citeLabel": "Culture essay"
+        }
+      ]
+    },
+    {
+      "id": "carbon-coin",
+      "title": "Carbon Coin Economy",
+      "short": "Carbon Coin",
+      "tagline": "Central banks mint a climate currency that pays people and nations to remove carbon and leave fossil fuels underground.",
+      "fiction": true,
+      "inQuiz": false,
+      "inStories": false,
+      "assumptions": [
+        "Central banks back a guaranteed carbon currency",
+        "Global sensors verify stored carbon accurately",
+        "Treaty agencies coordinate climate finance"
+      ],
+      "quizBlurb": "Imagined near-future economy where central banks pay directly for verified carbon removal.",
+      "blocks": {
+        "ownership": "mission",
+        "housing": "nonprofit",
+        "land": "leases",
+        "prices": "guardrails",
+        "governance": "elected",
+        "care": "public"
+      },
+      "goodStories": [],
+      "hardStories": [],
+      "familyIds": [],
+      "strengths": [
+        {
+          "category": "Conservation",
+          "evidence": "Fiction",
+          "text": "Paying directly for carbon removal redirects private investors, farmers, and energy firms toward restoring forests and soils.",
+          "citationSlug": "ministry-for-the-future",
+          "citeLabel": "Ministry for the Future"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Fiction",
+          "text": "Strict pay-ratio caps, worker co-ops, and a public job guarantee spread green transition gains across everyday households.",
+          "citationSlug": "ministry-for-the-future",
+          "citeLabel": "Ministry for the Future"
+        },
+        {
+          "category": "Innovation",
+          "evidence": "Fiction",
+          "text": "A predictable price floor for climate work triggers rapid breakthroughs in clean batteries, soil farming, and ocean cooling.",
+          "citationSlug": "ministry-for-the-future",
+          "citeLabel": "Ministry for the Future"
+        }
+      ],
+      "risks": [
+        {
+          "category": "Control",
+          "evidence": "Fiction",
+          "text": "Giving central banks and treaty officials vast monetary power breeds voter anger over unelected global technocrats.",
+          "citationSlug": "ministry-for-the-future",
+          "citeLabel": "Ministry for the Future"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Fiction",
+          "text": "Paying oil-rich states to leave fuel underground sparks fierce moral outrage over rewarding past polluters.",
+          "citationSlug": "ministry-for-the-future",
+          "citeLabel": "Ministry for the Future"
+        },
+        {
+          "category": "Resilience",
+          "evidence": "Fiction",
+          "text": "When slow policy frustrates victims of extreme heat, impatient activists turn to sabotage that threatens fragile cooperation.",
+          "citationSlug": "ministry-for-the-future",
+          "citeLabel": "Ministry for the Future"
+        }
+      ]
+    },
+    {
+      "id": "gift-scarcity",
+      "title": "Shared-Scarcity Gift Economy",
+      "short": "Gift Economy",
+      "tagline": "A resource-poor world runs without money or bosses, using voluntary work crews and shared housing.",
+      "fiction": true,
+      "inQuiz": false,
+      "inStories": false,
+      "assumptions": [
+        "Deep shared anti-property civic culture",
+        "Open boards match urgent and everyday work shifts",
+        "Communal dorms, kitchens, and clinics cover everyone"
+      ],
+      "quizBlurb": "Imagined moneyless economy sharing scarce resources through voluntary work crews.",
+      "blocks": {
+        "ownership": "workers",
+        "housing": "coops",
+        "land": "commons",
+        "prices": "open",
+        "governance": "councils",
+        "care": "mutual"
+      },
+      "goodStories": [],
+      "hardStories": [],
+      "familyIds": [],
+      "strengths": [
+        {
+          "category": "Care",
+          "evidence": "Fiction",
+          "text": "Removing rent, wages, and debt ends personal poverty and makes neighbors share scarce food during hard years.",
+          "citationSlug": "the-dispossessed",
+          "citeLabel": "The Dispossessed"
+        },
+        {
+          "category": "Work",
+          "evidence": "Fiction",
+          "text": "Rotating crews share dirty or dangerous shifts so no permanent underclass gets trapped in grim labor.",
+          "citationSlug": "the-dispossessed",
+          "citeLabel": "The Dispossessed"
+        },
+        {
+          "category": "Resilience",
+          "evidence": "Fiction",
+          "text": "Simple shared habits let lean desert towns survive droughts without financial panics or mass evictions.",
+          "citationSlug": "the-dispossessed",
+          "citeLabel": "The Dispossessed"
+        }
+      ],
+      "risks": [
+        {
+          "category": "Control",
+          "evidence": "Fiction",
+          "text": "Informal cliques quietly capture the job-posting office and steer unpopular critics toward distant, lonely posts.",
+          "citationSlug": "the-dispossessed",
+          "citeLabel": "The Dispossessed"
+        },
+        {
+          "category": "Innovation",
+          "evidence": "Fiction",
+          "text": "Heavy pressure to conform punishes eccentric thinkers whose risky projects look selfish to their peers.",
+          "citationSlug": "the-dispossessed",
+          "citeLabel": "The Dispossessed"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Fiction",
+          "text": "Cutting ties with richer money-using neighbors slows scientific exchange and leaves thin buffers during famine.",
+          "citationSlug": "the-dispossessed",
+          "citeLabel": "The Dispossessed"
+        }
+      ]
+    },
+    {
+      "id": "solarpunk-repair",
+      "title": "Solarpunk Repair & Care",
+      "short": "Solarpunk",
+      "tagline": "Half the planet returns to wild nature while towns thrive on craft guilds, repair, and public care.",
+      "fiction": true,
+      "inQuiz": false,
+      "inStories": false,
+      "assumptions": [
+        "Half the landmass stays untouched wilderness",
+        "Clean local tools sustain towns without heavy mining",
+        "Free hospitality and light favor tallies guide sharing"
+      ],
+      "quizBlurb": "Imagined solarpunk future built on craft guilds, repair, wild nature, and public care.",
+      "blocks": {
+        "ownership": "workers",
+        "housing": "coops",
+        "land": "commons",
+        "prices": "guardrails",
+        "governance": "community",
+        "care": "mutual"
+      },
+      "goodStories": [],
+      "hardStories": [],
+      "familyIds": [],
+      "strengths": [
+        {
+          "category": "Conservation",
+          "evidence": "Fiction",
+          "text": "Giving half the land back to wilderness and fixing old goods ends industrial sprawl and heals ecosystems.",
+          "citationSlug": "psalm-for-the-wild-built",
+          "citeLabel": "Psalm for the Wild-Built"
+        },
+        {
+          "category": "Care",
+          "evidence": "Fiction",
+          "text": "Trained traveling listeners treat everyday loneliness and emotional burnout as public work on par with farming.",
+          "citationSlug": "psalm-for-the-wild-built",
+          "citeLabel": "Psalm for the Wild-Built"
+        },
+        {
+          "category": "Work",
+          "evidence": "Fiction",
+          "text": "Small craft guilds and flexible career switches let residents pick unhurried trades based on curiosity.",
+          "citationSlug": "psalm-for-the-wild-built",
+          "citeLabel": "Psalm for the Wild-Built"
+        }
+      ],
+      "risks": [
+        {
+          "category": "Work",
+          "evidence": "Fiction",
+          "text": "Meeting every physical need comfortably does not cure quiet restlessness or the ache for deeper purpose.",
+          "citationSlug": "psalm-for-the-wild-built",
+          "citeLabel": "Psalm for the Wild-Built"
+        },
+        {
+          "category": "Innovation",
+          "evidence": "Fiction",
+          "text": "Strict limits on new mining and heavy industry slow large-scale infrastructure upgrades and long-distance travel.",
+          "citationSlug": "psalm-for-the-wild-built",
+          "citeLabel": "Psalm for the Wild-Built"
+        },
+        {
+          "category": "Wealth",
+          "evidence": "Fiction",
+          "text": "Informal community favor tallies rely on high personal trust and can blur kindness into unspoken social debt.",
+          "citationSlug": "psalm-for-the-wild-built",
+          "citeLabel": "Psalm for the Wild-Built"
         }
       ]
     }

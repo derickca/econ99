@@ -557,6 +557,30 @@
       "evidence": "Observed",
       "summary": "Global household survey data tracking extreme poverty falling from over 40% in 1981 to under 10%.",
       "url": "https://pip.worldbank.org/"
+    },
+    {
+      "slug": "ministry-for-the-future",
+      "title": "The Ministry for the Future",
+      "outlet": "Kim Stanley Robinson",
+      "evidence": "Fiction",
+      "summary": "Near-future novel exploring a central-bank Carbon Coin that pays people and nations to remove carbon.",
+      "url": "https://en.wikipedia.org/wiki/The_Ministry_for_the_Future"
+    },
+    {
+      "slug": "the-dispossessed",
+      "title": "The Dispossessed (Le Guin)",
+      "outlet": "Ursula K. Le Guin",
+      "evidence": "Fiction",
+      "summary": "Classic novel imagining a resource-poor moon run without money or bosses through shared work crews.",
+      "url": "https://en.wikipedia.org/wiki/The_Dispossessed"
+    },
+    {
+      "slug": "psalm-for-the-wild-built",
+      "title": "A Psalm for the Wild-Built",
+      "outlet": "Becky Chambers",
+      "evidence": "Fiction",
+      "summary": "Solarpunk novella imagining a half-wild world thriving on craft guilds, repair, and public emotional care.",
+      "url": "https://en.wikipedia.org/wiki/A_Psalm_for_the_Wild-Built"
     }
   ]
 }
