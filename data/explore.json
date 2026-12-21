@@ -12,29 +12,69 @@
           "id": "private",
           "label": "Private investors",
           "summary": "Founders and shareholders own companies and keep the profits.",
-          "win": "Attracts startup cash fast and rewards risky new inventions.",
-          "risk": "Short-term profit pressure can squeeze wages and widen wealth gaps."
+          "strength": {
+            "category": "Innovation",
+            "text": "Private venture capital and drug labs scaled mRNA COVID-19 vaccines in under a year.",
+            "caseSlug": "mrna-vaccine-sprint",
+            "citeLabel": "mRNA vaccines"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "Unchecked Wall Street mortgage bets triggered the 2008 global banking crash.",
+            "caseSlug": "2008-financial-crisis",
+            "citeLabel": "2008 financial crash"
+          }
         },
         {
           "id": "mission",
           "label": "Mission-locked firms",
           "summary": "Companies compete in markets, but legal rules block buyouts.",
-          "win": "Protects long-term quality and purpose from hostile takeovers.",
-          "risk": "Harder to raise huge outside investment when growing fast."
+          "strength": {
+            "category": "Control",
+            "text": "Foundation ownership keeps Carl Zeiss and Bosch independent of hostile stock buyouts.",
+            "caseSlug": "zeiss-bosch-foundations",
+            "citeLabel": "Zeiss & Bosch"
+          },
+          "risk": {
+            "category": "Wealth",
+            "text": "Blocking outside stock sales makes raising rapid venture capital harder.",
+            "caseSlug": "ampled-coop",
+            "citeLabel": "Ampled co-op"
+          }
         },
         {
           "id": "workers",
           "label": "Worker-owned firms",
           "summary": "Employees elect leaders, cap top pay, and share company profits.",
-          "win": "Builds strong job security and fairer pay inside the workplace.",
-          "risk": "Raising startup money is harder without outside stock investors."
+          "strength": {
+            "category": "Work",
+            "text": "Mondragon caps Basque executive pay around 6–9× the lowest wage and relocates laid-off members.",
+            "caseSlug": "mondragon-federation",
+            "citeLabel": "Mondragon"
+          },
+          "risk": {
+            "category": "Control",
+            "text": "Overseas subsidiary staff at Fagor held no member votes or relocation guarantees.",
+            "caseSlug": "fagor-mondragon",
+            "citeLabel": "Fagor bankruptcy"
+          }
         },
         {
           "id": "public",
           "label": "Public ownership",
           "summary": "Elected governments own major industries like power, rail, and banks.",
-          "win": "Keeps vital services focused on public access instead of private profit.",
-          "risk": "State-run firms can grow slow, bureaucratic, or swayed by politics."
+          "strength": {
+            "category": "Housing",
+            "text": "Vienna’s municipal apartments house roughly 220,000 households at far lower rents than peer capitals.",
+            "caseSlug": "vienna-public-housing",
+            "citeLabel": "Vienna housing"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "Guaranteed state bailouts in Soviet industry bred factory hoarding and retail queues.",
+            "caseSlug": "soviet-gosplan",
+            "citeLabel": "Soviet Gosplan"
+          }
         }
       ]
     },
@@ -47,29 +87,69 @@
           "id": "private",
           "label": "Private market",
           "summary": "Private builders and landlords set rents and home prices.",
-          "win": "Builders move fast when housing demand rises and rules allow construction.",
-          "risk": "Popular cities can get priced out for teachers, nurses, and young families."
+          "strength": {
+            "category": "Housing",
+            "text": "Loosening private building rules in cities like Austin expanded supply and cooled rents.",
+            "sourceUrl": "https://www.pewtrusts.org/en/research-and-analysis/articles/2024/01/04/minneapolis-land-use-reforms-offer-a-blueprint-for-housing-affordability",
+            "citeLabel": "Pew Research"
+          },
+          "risk": {
+            "category": "Housing",
+            "text": "Speculative private mortgage markets fueled the 2008 housing collapse and foreclosures.",
+            "caseSlug": "2008-financial-crisis",
+            "citeLabel": "2008 financial crash"
+          }
         },
         {
           "id": "nonprofit",
           "label": "Capped rents & nonprofits",
           "summary": "Nonprofit builders and rent caps keep apartments close to cost.",
-          "win": "Keeps longtime renters stable while private builders still operate.",
-          "risk": "Strict rent caps can slow private construction if cities do not build too."
+          "strength": {
+            "category": "Housing",
+            "text": "Vienna’s 200,000 subsidized nonprofit flats keep rents affordable alongside private shops.",
+            "caseSlug": "vienna-public-housing",
+            "citeLabel": "Vienna housing"
+          },
+          "risk": {
+            "category": "Housing",
+            "text": "Strict regulated queues in Stockholm reached 9-year average waits, shutting out newcomers.",
+            "caseSlug": "stockholm-housing-queue",
+            "citeLabel": "Stockholm queue"
+          }
         },
         {
           "id": "public",
           "label": "Public housing",
           "summary": "Cities build and own large shares of apartments rented at cost.",
-          "win": "Cuts monthly rent sharply and mixes income levels across neighborhoods.",
-          "risk": "Newcomers can face multi-year waitlists when cities fall behind on building."
+          "strength": {
+            "category": "Housing",
+            "text": "Singapore houses ~80% of residents in public flats built on leased public land.",
+            "caseSlug": "singapore-public-land",
+            "citeLabel": "Singapore public land"
+          },
+          "risk": {
+            "category": "Housing",
+            "text": "Residency rules and tight supply leave ~25,000 people queued for Vienna municipal flats.",
+            "caseSlug": "vienna-public-housing",
+            "citeLabel": "Vienna housing"
+          }
         },
         {
           "id": "coops",
           "label": "Resident-owned buildings",
           "summary": "Tenants own their apartment buildings together and cap resale windfalls.",
-          "win": "Gives residents permanent control over upkeep and stable monthly costs.",
-          "risk": "Takes upfront public help to buy buildings and active member participation."
+          "strength": {
+            "category": "Housing",
+            "text": "Champlain Housing Trust keeps over 3,000 homes permanently affordable across resales.",
+            "caseSlug": "champlain-housing-trust",
+            "citeLabel": "Champlain Trust"
+          },
+          "risk": {
+            "category": "Wealth",
+            "text": "Capping resale windfalls limits how much equity departing residents can cash out.",
+            "caseSlug": "champlain-housing-trust",
+            "citeLabel": "Champlain Trust"
+          }
         }
       ]
     },
@@ -82,29 +162,69 @@
           "id": "private",
           "label": "Private land",
           "summary": "Individuals and firms buy, hold, and sell land freely.",
-          "win": "Clear deeds make buying, building, and borrowing against land simple.",
-          "risk": "Landowners pocket windfalls created by public transit and city growth."
+          "strength": {
+            "category": "Wealth",
+            "text": "Clear private deeds make buying, building, and borrowing against property straightforward.",
+            "caseSlug": "global-poverty-drop",
+            "citeLabel": "World Bank"
+          },
+          "risk": {
+            "category": "Wealth",
+            "text": "Private landowners pocket unearned location windfalls created by public transit and city growth.",
+            "sourceUrl": "https://www.oecd.org/en/topics/sub-issues/property-taxes.html",
+            "citeLabel": "OECD Tax Policy"
+          }
         },
         {
           "id": "lvt",
           "label": "Tax on raw land",
           "summary": "Land stays private, but heavy taxes fall on land value rather than buildings.",
-          "win": "Discourages holding empty lots and encourages building more homes.",
-          "risk": "Longtime owners in booming areas face rising yearly land bills."
+          "strength": {
+            "category": "Housing",
+            "text": "Taxing raw land rather than buildings encourages construction on idle urban lots.",
+            "sourceUrl": "https://www.lincolninst.edu/publications/policy-focus-reports/assessing-theory-practice-land-value-taxation",
+            "citeLabel": "Lincoln Institute"
+          },
+          "risk": {
+            "category": "Wealth",
+            "text": "Rising yearly land assessments can squeeze cash-poor longtime owners in booming areas.",
+            "sourceUrl": "https://www.lincolninst.edu/publications/policy-focus-reports/assessing-theory-practice-land-value-taxation",
+            "citeLabel": "Lincoln Institute"
+          }
         },
         {
           "id": "leases",
           "label": "City-leased public land",
           "summary": "The public owns the land and leases it out for decades at a time.",
-          "win": "Lease revenue funds public budgets, transit, and affordable housing.",
-          "risk": "Long leases lose value near the end, creating tough renewal fights."
+          "strength": {
+            "category": "Wealth",
+            "text": "Public land-reserve returns fund ~18%–20% of Singapore’s annual national budget.",
+            "caseSlug": "singapore-public-land",
+            "citeLabel": "Singapore public land"
+          },
+          "risk": {
+            "category": "Housing",
+            "text": "Aging 99-year public land leases lose value as terms expire, creating renewal headaches.",
+            "caseSlug": "singapore-public-land",
+            "citeLabel": "Singapore public land"
+          }
         },
         {
           "id": "commons",
           "label": "Shared community land",
           "summary": "Neighborhood trusts or local groups hold land permanently off the market.",
-          "win": "Stops outside speculators from buying up village or city neighborhoods.",
-          "risk": "Harder to scale quickly across huge, fast-growing metro regions."
+          "strength": {
+            "category": "Conservation",
+            "text": "A Swiss mountain village has kept shared pastures healthy since 1483 without buyouts.",
+            "caseSlug": "torbel-commons",
+            "citeLabel": "Törbel commons"
+          },
+          "risk": {
+            "category": "Control",
+            "text": "Tight local commons rules can restrict access for outsiders and newcomers.",
+            "caseSlug": "torbel-commons",
+            "citeLabel": "Törbel commons"
+          }
         }
       ]
     },
@@ -117,29 +237,69 @@
           "id": "markets",
           "label": "Open market prices",
           "summary": "Supply, demand, and competition set prices across almost everything.",
-          "win": "Spots shortages quickly and coordinates millions of goods automatically.",
-          "risk": "Ignores costs that lack a price tag, like carbon pollution or unpaid care."
+          "strength": {
+            "category": "Innovation",
+            "text": "Fierce private competition cut computing costs by millions of times since the 1960s.",
+            "caseSlug": "semiconductor-boom",
+            "citeLabel": "Semiconductor boom"
+          },
+          "risk": {
+            "category": "Conservation",
+            "text": "Unpriced carbon pollution drove global emissions to record highs under market growth.",
+            "caseSlug": "fossil-fuel-emissions",
+            "citeLabel": "Climate emissions"
+          }
         },
         {
           "id": "guardrails",
           "label": "Markets with price caps",
           "summary": "Normal markets run everyday shops while public rules cap key bills.",
-          "win": "Keeps everyday market variety while shielding families from sudden spikes.",
-          "risk": "Poorly set price caps can cause shortages or black markets."
+          "strength": {
+            "category": "Housing",
+            "text": "Pairing private retail with cost-capped housing keeps everyday city bills manageable.",
+            "caseSlug": "vienna-public-housing",
+            "citeLabel": "Vienna housing"
+          },
+          "risk": {
+            "category": "Housing",
+            "text": "Regulated rents without enough new construction created 21-year downtown waits in Stockholm.",
+            "caseSlug": "stockholm-housing-queue",
+            "citeLabel": "Stockholm queue"
+          }
         },
         {
           "id": "planned",
           "label": "Set by public plan",
           "summary": "Public budgets and live inventory data decide what factories produce.",
-          "win": "Can direct resources straight toward grids, clinics, or climate goals.",
-          "risk": "Central planners struggle to track local tastes and shifting daily needs."
+          "strength": {
+            "category": "Resilience",
+            "text": "France’s post-war planning board coordinated public credit across three decades of ~5% growth.",
+            "caseSlug": "france-indicative-plan",
+            "citeLabel": "France planning"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "Soviet physical quotas distorted quality, bred hoarding, and drained the Aral Sea.",
+            "caseSlug": "soviet-gosplan",
+            "citeLabel": "Soviet Gosplan"
+          }
         },
         {
           "id": "open",
           "label": "Free & open sharing",
           "summary": "Digital tools, knowledge, and shared goods stay free under open licenses.",
-          "win": "Anyone on Earth can copy, learn from, and improve shared work for free.",
-          "risk": "Volunteers burn out unless public or business money funds maintenance."
+          "strength": {
+            "category": "Innovation",
+            "text": "Open licenses built Wikipedia, Linux, and the core internet rules anyone can use free.",
+            "caseSlug": "wikipedia-linux",
+            "citeLabel": "Wikipedia & Linux"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "Heartbleed and XZ Utils exposed vital open software resting on exhausted volunteer maintainers.",
+            "caseSlug": "oss-burnout-relicensing",
+            "citeLabel": "Open-source burnout"
+          }
         }
       ]
     },
@@ -152,29 +312,69 @@
           "id": "boards",
           "label": "Company boards",
           "summary": "Private boards and investors steer firms inside light national rules.",
-          "win": "Fast decisions and quick experiments without waiting on committees.",
-          "risk": "Wealthy firms can outspend voters and shape laws in their own favor."
+          "strength": {
+            "category": "Innovation",
+            "text": "Competing chipmakers invested hundreds of billions into tiny transistors and personal computers.",
+            "caseSlug": "semiconductor-boom",
+            "citeLabel": "Semiconductor boom"
+          },
+          "risk": {
+            "category": "Control",
+            "text": "Extreme factory costs concentrated leading-edge chipmaking in a handful of giant companies.",
+            "caseSlug": "semiconductor-boom",
+            "citeLabel": "Semiconductor boom"
+          }
         },
         {
           "id": "elected",
           "label": "Elected government",
           "summary": "Voters elect leaders who tax, regulate, and steer major public budgets.",
-          "win": "Large enough to fund national healthcare, transit, and climate rules.",
-          "risk": "Policies can shift or be repealed completely after a single election."
+          "strength": {
+            "category": "Care",
+            "text": "Bogotá’s elected city government built free Care Blocks in low-income neighborhoods.",
+            "caseSlug": "bogota-care-blocks",
+            "citeLabel": "Bogotá Care Blocks"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "New Zealand’s 2024 coalition repealed its Wellbeing Budget after inflation and deficits.",
+            "caseSlug": "nz-wellbeing-budget",
+            "citeLabel": "NZ Wellbeing Budget"
+          }
         },
         {
           "id": "councils",
           "label": "Worker & local votes",
           "summary": "Workplaces and towns vote directly on budgets and local priorities.",
-          "win": "People closest to a problem have real power over decisions affecting them.",
-          "risk": "Local groups can disagree when allocating shared regional resources."
+          "strength": {
+            "category": "Control",
+            "text": "Kerala’s village assemblies let residents set local development priorities directly.",
+            "caseSlug": "kerala-local-planning",
+            "citeLabel": "Kerala planning"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "Politically backed wage hikes in Yugoslav worker councils fueled chronic inflation before 1991.",
+            "caseSlug": "yugoslav-market-socialism",
+            "citeLabel": "Yugoslav councils"
+          }
         },
         {
           "id": "community",
           "label": "Local community groups",
           "summary": "Neighbors govern shared land, water, and services face to face.",
-          "win": "High trust and flexible local rules that can last for centuries.",
-          "risk": "Can exclude outsiders and struggles to coordinate across big countries."
+          "strength": {
+            "category": "Conservation",
+            "text": "Valencia’s elected farmers have resolved canal disputes face to face for over 1,000 years.",
+            "caseSlug": "valencia-water-court",
+            "citeLabel": "Valencia water court"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "Debt crises forced ~84% of Israeli kibbutzim to shift away from strictly communal pay.",
+            "caseSlug": "israeli-kibbutzim",
+            "citeLabel": "Israeli kibbutzim"
+          }
         }
       ]
     },
@@ -187,29 +387,69 @@
           "id": "private",
           "label": "Family & private pay",
           "summary": "Families pay for childcare, eldercare, and health mostly out of pocket or via jobs.",
-          "win": "Keeps taxes lower and gives higher-income households wide private choice.",
-          "risk": "Leaves caregivers unpaid and hits families with steep medical or care bills."
+          "strength": {
+            "category": "Innovation",
+            "text": "High US healthcare spending funds rapid drug research and top specialty hospitals.",
+            "caseSlug": "us-healthcare-costs",
+            "citeLabel": "US healthcare"
+          },
+          "risk": {
+            "category": "Care",
+            "text": "The US spends nearly twice peer nations on healthcare while trailing on life expectancy.",
+            "caseSlug": "us-healthcare-costs",
+            "citeLabel": "US healthcare"
+          }
         },
         {
           "id": "public",
           "label": "Free public basics",
           "summary": "Taxes fund free or low-cost healthcare, transit, childcare, and eldercare.",
-          "win": "Removes fear of sudden bills and frees family caregivers to work or rest.",
-          "risk": "Requires higher taxes and steady funding so services do not get stretched."
+          "strength": {
+            "category": "Care",
+            "text": "Self-managed Buurtzorg nurse teams run home care with almost no middle management.",
+            "caseSlug": "buurtzorg-nursing",
+            "citeLabel": "Buurtzorg nursing"
+          },
+          "risk": {
+            "category": "Resilience",
+            "text": "Public wellbeing programs face cuts or repeal when inflation squeezes national budgets.",
+            "caseSlug": "nz-wellbeing-budget",
+            "citeLabel": "NZ Wellbeing Budget"
+          }
         },
         {
           "id": "dividend",
           "label": "Cash checks for all",
           "summary": "Shared funds from land, oil, or AI profits send every resident yearly cash.",
-          "win": "Simple, low-bureaucracy help that lets families spend money where they need it.",
-          "risk": "Cash alone cannot fix expensive housing or doctor shortages."
+          "strength": {
+            "category": "Wealth",
+            "text": "Alaska’s Permanent Fund mails every eligible resident an annual cash oil dividend.",
+            "caseSlug": "alaska-permanent-fund",
+            "citeLabel": "Alaska oil fund"
+          },
+          "risk": {
+            "category": "Wealth",
+            "text": "Resource dividends swing with oil or asset markets and do not cap local rents.",
+            "caseSlug": "alaska-permanent-fund",
+            "citeLabel": "Alaska oil fund"
+          }
         },
         {
           "id": "mutual",
           "label": "Neighbors helping neighbors",
           "summary": "Local networks pool care hours, tool libraries, and interest-free savings.",
-          "win": "Builds strong community ties and catches needs big agencies miss.",
-          "risk": "Uneven across neighborhoods and relies on steady volunteer time."
+          "strength": {
+            "category": "Care",
+            "text": "Japan’s Fureai Kippu let volunteers bank eldercare hours for aging parents in other cities.",
+            "caseSlug": "fureai-kippu",
+            "citeLabel": "Japan care credits"
+          },
+          "risk": {
+            "category": "Care",
+            "text": "Usage of Japan’s eldercare time credits shrank once public long-term care insurance launched.",
+            "caseSlug": "fureai-kippu",
+            "citeLabel": "Japan care credits"
+          }
         }
       ]
     }
@@ -230,19 +470,57 @@
         "governance": "boards",
         "care": "private"
       },
-      "wins": [
-        "Drives fast medical, tech, and business invention through strong rewards for risk.",
-        "Coordinates millions of everyday goods automatically through competing prices.",
-        "Helped lift over a billion people out of extreme poverty as trade expanded."
+      "goodStories": [
+        "global-poverty-drop",
+        "mrna-vaccine-sprint",
+        "semiconductor-boom"
+      ],
+      "hardStories": [
+        "2008-financial-crisis",
+        "us-healthcare-costs",
+        "fossil-fuel-emissions"
+      ],
+      "familyIds": [],
+      "strengths": [
+        {
+          "category": "Innovation",
+          "text": "Private venture capital and drug labs delivered mRNA COVID-19 vaccines in under a year.",
+          "caseSlug": "mrna-vaccine-sprint",
+          "citeLabel": "mRNA vaccines"
+        },
+        {
+          "category": "Innovation",
+          "text": "Competing chipmakers cut computing costs by millions of times, fueling modern phones and medicine.",
+          "caseSlug": "semiconductor-boom",
+          "citeLabel": "Semiconductor boom"
+        },
+        {
+          "category": "Wealth",
+          "text": "Expanded trade and market growth helped cut extreme global poverty from over 40% to under 10%.",
+          "caseSlug": "global-poverty-drop",
+          "citeLabel": "Global poverty drop"
+        }
       ],
       "risks": [
-        "Ignores costs without a price tag—especially carbon pollution and unpaid family care.",
-        "Housing, healthcare, and wealth gaps can climb fast in popular cities.",
-        "Unchecked financial bets can trigger severe crashes that hit ordinary households."
-      ],
-      "goodStories": ["global-poverty-drop", "mrna-vaccine-sprint", "semiconductor-boom"],
-      "hardStories": ["2008-financial-crisis", "us-healthcare-costs", "fossil-fuel-emissions"],
-      "familyIds": []
+        {
+          "category": "Conservation",
+          "text": "Unpriced carbon pollution drove global emissions to record highs under fossil-fueled growth.",
+          "caseSlug": "fossil-fuel-emissions",
+          "citeLabel": "Climate emissions"
+        },
+        {
+          "category": "Care",
+          "text": "For-profit US healthcare spends nearly twice peer nations per person while trailing on life expectancy.",
+          "caseSlug": "us-healthcare-costs",
+          "citeLabel": "US healthcare"
+        },
+        {
+          "category": "Resilience",
+          "text": "Unchecked mortgage lending and risky Wall Street bets triggered the 2008 global bank crash.",
+          "caseSlug": "2008-financial-crisis",
+          "citeLabel": "2008 financial crash"
+        }
+      ]
     },
     {
       "id": "democratic-socialism",
@@ -259,19 +537,60 @@
         "governance": "elected",
         "care": "public"
       },
-      "wins": [
-        "Takes essentials like housing, power, and healthcare off the profit-maximizing market.",
-        "Uses elected budgets to narrow wealth gaps and guarantee a strong floor for everyone.",
-        "Can mobilize national investment quickly for transit, grids, and clean energy."
+      "goodStories": [
+        "vienna-public-housing",
+        "france-indicative-plan",
+        "kerala-local-planning"
+      ],
+      "hardStories": [
+        "stockholm-housing-queue",
+        "sweden-meidner-plan",
+        "yugoslav-market-socialism"
+      ],
+      "familyIds": [
+        "basic-services",
+        "democratic-planning"
+      ],
+      "strengths": [
+        {
+          "category": "Housing",
+          "text": "Vienna’s 220,000 municipal and 200,000 nonprofit flats keep rents far below peer capitals.",
+          "caseSlug": "vienna-public-housing",
+          "citeLabel": "Vienna housing"
+        },
+        {
+          "category": "Resilience",
+          "text": "France’s post-war planning board guided public credit across three decades of ~5% annual growth.",
+          "caseSlug": "france-indicative-plan",
+          "citeLabel": "France planning"
+        },
+        {
+          "category": "Control",
+          "text": "Kerala’s village assemblies put local voters directly in charge of regional development budgets.",
+          "caseSlug": "kerala-local-planning",
+          "citeLabel": "Kerala planning"
+        }
       ],
       "risks": [
-        "Higher taxes and tighter rules can slow private startups and business investment.",
-        "Public housing and services can build long waitlists when budgets get squeezed.",
-        "Employer pushback or election swings can stall or repeal major programs."
-      ],
-      "goodStories": ["vienna-public-housing", "france-indicative-plan", "kerala-local-planning"],
-      "hardStories": ["stockholm-housing-queue", "sweden-meidner-plan", "yugoslav-market-socialism"],
-      "familyIds": ["basic-services", "democratic-planning"]
+        {
+          "category": "Housing",
+          "text": "Stockholm’s regulated housing queue reached 9-year average waits—and 21 years downtown.",
+          "caseSlug": "stockholm-housing-queue",
+          "citeLabel": "Stockholm queue"
+        },
+        {
+          "category": "Control",
+          "text": "Employer opposition narrowed Sweden’s collective worker funds and helped repeal them in 1991.",
+          "caseSlug": "sweden-meidner-plan",
+          "citeLabel": "Sweden Meidner Plan"
+        },
+        {
+          "category": "Resilience",
+          "text": "Politically backed wage hikes in Yugoslavia fueled chronic inflation and regional joblessness.",
+          "caseSlug": "yugoslav-market-socialism",
+          "citeLabel": "Yugoslav councils"
+        }
+      ]
     },
     {
       "id": "nordic-mixed",
@@ -288,19 +607,60 @@
         "governance": "elected",
         "care": "public"
       },
-      "wins": [
-        "Keeps thriving private startups and exports right beside universal healthcare and education.",
-        "High public trust and strong safety nets cushion workers when industries shift.",
-        "Proven for decades across millions of people with high living standards."
+      "goodStories": [
+        "vienna-public-housing",
+        "bogota-care-blocks",
+        "preston-model"
+      ],
+      "hardStories": [
+        "stockholm-housing-queue",
+        "nz-wellbeing-budget",
+        "sweden-meidner-plan"
+      ],
+      "familyIds": [
+        "basic-services",
+        "land-wealth"
+      ],
+      "strengths": [
+        {
+          "category": "Housing",
+          "text": "Pairing private retail with Vienna’s cost-capped housing keeps big monthly bills low.",
+          "caseSlug": "vienna-public-housing",
+          "citeLabel": "Vienna housing"
+        },
+        {
+          "category": "Care",
+          "text": "Publicly funded city Care Blocks in Bogotá free up family caregivers for work and study.",
+          "caseSlug": "bogota-care-blocks",
+          "citeLabel": "Bogotá Care Blocks"
+        },
+        {
+          "category": "Wealth",
+          "text": "Preston kept millions in local public procurement circulating inside its own regional economy.",
+          "caseSlug": "preston-model",
+          "citeLabel": "Preston Model"
+        }
       ],
       "risks": [
-        "Needs high everyday taxes across the middle class—not just on billionaires.",
-        "Aging populations and rising housing costs strain public budgets over time.",
-        "Regulated rental queues can lock newcomers out of popular city centers."
-      ],
-      "goodStories": ["vienna-public-housing", "bogota-care-blocks", "preston-model"],
-      "hardStories": ["stockholm-housing-queue", "nz-wellbeing-budget", "sweden-meidner-plan"],
-      "familyIds": ["basic-services", "land-wealth"]
+        {
+          "category": "Housing",
+          "text": "Regulated rental queues in Stockholm lock newcomers out of central neighborhoods for years.",
+          "caseSlug": "stockholm-housing-queue",
+          "citeLabel": "Stockholm queue"
+        },
+        {
+          "category": "Resilience",
+          "text": "New Zealand ended its Wellbeing Budget in 2024 after post-pandemic inflation and deficits.",
+          "caseSlug": "nz-wellbeing-budget",
+          "citeLabel": "NZ Wellbeing Budget"
+        },
+        {
+          "category": "Control",
+          "text": "Sustained business pushback shrank and repealed Sweden’s 1983 collective worker funds.",
+          "caseSlug": "sweden-meidner-plan",
+          "citeLabel": "Sweden Meidner Plan"
+        }
+      ]
     },
     {
       "id": "worker-owned",
@@ -317,19 +677,59 @@
         "governance": "councils",
         "care": "public"
       },
-      "wins": [
-        "Keeps executive pay fair and protects worker jobs during economic slumps.",
-        "Operates inside normal markets with zero need for central state planners.",
-        "Large networks like Mondragon prove worker co-ops can compete in robotics and retail."
+      "goodStories": [
+        "mondragon-federation",
+        "emilia-romagna-coops",
+        "hansalim-korea"
+      ],
+      "hardStories": [
+        "fagor-mondragon",
+        "ampled-coop",
+        "yugoslav-market-socialism"
+      ],
+      "familyIds": [
+        "worker-owned"
+      ],
+      "strengths": [
+        {
+          "category": "Work",
+          "text": "Mondragon’s 80+ co-ops cap Basque executive pay around 6–9× the lowest wage and retrain members.",
+          "caseSlug": "mondragon-federation",
+          "citeLabel": "Mondragon"
+        },
+        {
+          "category": "Wealth",
+          "text": "Emilia-Romagna’s cooperative network generates roughly a third of the Italian region’s GDP.",
+          "caseSlug": "emilia-romagna-coops",
+          "citeLabel": "Emilia-Romagna"
+        },
+        {
+          "category": "Control",
+          "text": "South Korea’s Hansalim network lets a million households and 2,300 farms set food prices together.",
+          "caseSlug": "hansalim-korea",
+          "citeLabel": "Hansalim Korea"
+        }
       ],
       "risks": [
-        "Harder to raise big startup cash without selling voting stock to outside investors.",
-        "Successful co-ops often hire non-member staff in overseas branches without member votes.",
-        "Building custom tech platforms from scratch can strain co-ops competing with venture-funded rivals."
-      ],
-      "goodStories": ["mondragon-federation", "emilia-romagna-coops", "hansalim-korea"],
-      "hardStories": ["fagor-mondragon", "ampled-coop", "yugoslav-market-socialism"],
-      "familyIds": ["worker-owned"]
+        {
+          "category": "Control",
+          "text": "When Fagor went bankrupt in 2013, overseas subsidiary staff had no member votes or job guarantees.",
+          "caseSlug": "fagor-mondragon",
+          "citeLabel": "Fagor bankruptcy"
+        },
+        {
+          "category": "Wealth",
+          "text": "Artist co-op Ampled closed in 2024 citing too little startup capital against venture rivals.",
+          "caseSlug": "ampled-coop",
+          "citeLabel": "Ampled co-op"
+        },
+        {
+          "category": "Resilience",
+          "text": "Federal unemployment in Yugoslavia’s worker-council system hit 15%–20% alongside chronic inflation.",
+          "caseSlug": "yugoslav-market-socialism",
+          "citeLabel": "Yugoslav councils"
+        }
+      ]
     },
     {
       "id": "mission-firms",
@@ -346,19 +746,59 @@
         "governance": "boards",
         "care": "private"
       },
-      "wins": [
-        "Delivers world-class engineering and medicine without Wall Street takeover pressure.",
-        "Channels profits into research, workers, and charities for over a century.",
-        "Works cleanly inside ordinary market economies with zero new bureaucracy."
+      "goodStories": [
+        "zeiss-bosch-foundations",
+        "patagonia-purpose-trust",
+        "stocksy-coopcycle"
+      ],
+      "hardStories": [
+        "ampled-coop",
+        "fagor-mondragon",
+        "us-healthcare-costs"
+      ],
+      "familyIds": [
+        "mission-firms"
+      ],
+      "strengths": [
+        {
+          "category": "Control",
+          "text": "Foundation ownership keeps Zeiss (since 1889), Bosch, and Novo Nordisk safe from hostile buyouts.",
+          "caseSlug": "zeiss-bosch-foundations",
+          "citeLabel": "Zeiss & Bosch"
+        },
+        {
+          "category": "Conservation",
+          "text": "Patagonia placed voting control in a purpose trust channeling profits into climate work.",
+          "caseSlug": "patagonia-purpose-trust",
+          "citeLabel": "Patagonia trust"
+        },
+        {
+          "category": "Work",
+          "text": "Platform co-ops like Stocksy share ownership and royalties directly with contributing artists.",
+          "caseSlug": "stocksy-coopcycle",
+          "citeLabel": "Stocksy & CoopCycle"
+        }
       ],
       "risks": [
-        "Blocking stock sales makes raising rapid venture capital much harder.",
-        "Still relies on founders choosing to lock the firm's mission voluntarily.",
-        "Workers and customers still have no formal vote over company leadership."
-      ],
-      "goodStories": ["zeiss-bosch-foundations", "patagonia-purpose-trust", "stocksy-coopcycle"],
-      "hardStories": ["ampled-coop", "fagor-mondragon", "us-healthcare-costs"],
-      "familyIds": ["mission-firms"]
+        {
+          "category": "Wealth",
+          "text": "Blocking outside stock sales makes raising rapid venture capital harder when scaling software.",
+          "caseSlug": "ampled-coop",
+          "citeLabel": "Ampled co-op"
+        },
+        {
+          "category": "Control",
+          "text": "Foundation charters still depend on founders choosing to lock mission rules voluntarily.",
+          "caseSlug": "zeiss-bosch-foundations",
+          "citeLabel": "Zeiss & Bosch"
+        },
+        {
+          "category": "Control",
+          "text": "Subsidiary workers in mission or co-op groups can still lack formal voting rights.",
+          "caseSlug": "fagor-mondragon",
+          "citeLabel": "Fagor bankruptcy"
+        }
+      ]
     },
     {
       "id": "land-wealth",
@@ -375,19 +815,59 @@
         "governance": "elected",
         "care": "dividend"
       },
-      "wins": [
-        "Lets wages and business profits grow while capturing unearned land and oil windfalls.",
-        "Funds public housing, lower payroll taxes, or yearly cash checks for every resident.",
-        "Already proven at huge scale in Alaska and Singapore."
+      "goodStories": [
+        "alaska-permanent-fund",
+        "singapore-public-land",
+        "champlain-housing-trust"
+      ],
+      "hardStories": [
+        "stockholm-housing-queue",
+        "nz-wellbeing-budget",
+        "2008-financial-crisis"
+      ],
+      "familyIds": [
+        "land-wealth"
+      ],
+      "strengths": [
+        {
+          "category": "Wealth",
+          "text": "Alaska’s Permanent Fund has paid every eligible resident a yearly oil dividend since 1982.",
+          "caseSlug": "alaska-permanent-fund",
+          "citeLabel": "Alaska oil fund"
+        },
+        {
+          "category": "Housing",
+          "text": "Singapore uses public land leases to house ~80% of residents and fund ~18%–20% of budgets.",
+          "caseSlug": "singapore-public-land",
+          "citeLabel": "Singapore public land"
+        },
+        {
+          "category": "Housing",
+          "text": "Champlain Housing Trust keeps over 3,000 community-land homes permanently affordable.",
+          "caseSlug": "champlain-housing-trust",
+          "citeLabel": "Champlain Trust"
+        }
       ],
       "risks": [
-        "Longtime homeowners in booming neighborhoods resist steep annual land taxes.",
-        "Public land leases create looming renewal headaches as 99-year terms expire.",
-        "Resource funds depend on oil or land values that can swing over decades."
-      ],
-      "goodStories": ["alaska-permanent-fund", "singapore-public-land", "champlain-housing-trust"],
-      "hardStories": ["stockholm-housing-queue", "nz-wellbeing-budget", "2008-financial-crisis"],
-      "familyIds": ["land-wealth"]
+        {
+          "category": "Housing",
+          "text": "Singapore’s aging 99-year public land leases create looming value loss as terms wind down.",
+          "caseSlug": "singapore-public-land",
+          "citeLabel": "Singapore public land"
+        },
+        {
+          "category": "Wealth",
+          "text": "Longtime owners in booming cities often push back against higher yearly land assessments.",
+          "sourceUrl": "https://www.lincolninst.edu/publications/policy-focus-reports/assessing-theory-practice-land-value-taxation",
+          "citeLabel": "Lincoln Institute"
+        },
+        {
+          "category": "Resilience",
+          "text": "Resource dividends shrink or turn politically contentious whenever commodity prices drop.",
+          "caseSlug": "alaska-permanent-fund",
+          "citeLabel": "Alaska oil fund"
+        }
+      ]
     },
     {
       "id": "ecological-limits",
@@ -404,19 +884,59 @@
         "governance": "elected",
         "care": "public"
       },
-      "wins": [
-        "Builds cities around repairable goods, rail transit, clean air, and shorter workweeks.",
-        "Measures health, housing, and nature directly instead of only counting GDP.",
-        "Cities like Amsterdam and Indigenous stewards already test pieces of it."
+      "goodStories": [
+        "amsterdam-doughnut",
+        "haida-stewardship",
+        "tool-libraries"
+      ],
+      "hardStories": [
+        "nz-wellbeing-budget",
+        "fossil-fuel-emissions",
+        "bristol-pound"
+      ],
+      "familyIds": [
+        "ecological-limits"
+      ],
+      "strengths": [
+        {
+          "category": "Conservation",
+          "text": "Amsterdam adopted Doughnut metrics to guide circular building and cut raw material use.",
+          "caseSlug": "amsterdam-doughnut",
+          "citeLabel": "Amsterdam Doughnut"
+        },
+        {
+          "category": "Conservation",
+          "text": "Haida Nation co-management restored local fisheries and protected old-growth cedar forests.",
+          "caseSlug": "haida-stewardship",
+          "citeLabel": "Haida stewardship"
+        },
+        {
+          "category": "Wealth",
+          "text": "Member tool libraries let one shared drill or ladder serve dozens of homes for tiny annual dues.",
+          "caseSlug": "tool-libraries",
+          "citeLabel": "Tool libraries"
+        }
       ],
       "risks": [
-        "Slower economic output strains tax revenues needed for hospitals and pensions.",
-        "Voters often punish leaders when green policies raise everyday costs or slow growth.",
-        "No wealthy country has yet kept full employment while shrinking GDP."
-      ],
-      "goodStories": ["amsterdam-doughnut", "haida-stewardship", "tool-libraries"],
-      "hardStories": ["nz-wellbeing-budget", "fossil-fuel-emissions", "bristol-pound"],
-      "familyIds": ["ecological-limits"]
+        {
+          "category": "Resilience",
+          "text": "New Zealand’s 2024 coalition ended the Wellbeing Budget to refocus on GDP after inflation.",
+          "caseSlug": "nz-wellbeing-budget",
+          "citeLabel": "NZ Wellbeing Budget"
+        },
+        {
+          "category": "Conservation",
+          "text": "Global carbon emissions keep climbing wherever industrial growth runs on unpriced fossil fuels.",
+          "caseSlug": "fossil-fuel-emissions",
+          "citeLabel": "Climate emissions"
+        },
+        {
+          "category": "Resilience",
+          "text": "Local green currency Bristol Pound dropped paper notes in 2021 as bank cards won out.",
+          "caseSlug": "bristol-pound",
+          "citeLabel": "Bristol Pound"
+        }
+      ]
     },
     {
       "id": "shared-commons",
@@ -433,19 +953,60 @@
         "governance": "community",
         "care": "mutual"
       },
-      "wins": [
-        "Local water courts and village pastures have thrived for 500 to 1,000+ years.",
-        "Stops outside investors from buying out neighborhood homes or natural resources.",
-        "Builds deep local trust through face-to-face rules and shared upkeep."
+      "goodStories": [
+        "valencia-water-court",
+        "torbel-commons",
+        "champlain-housing-trust"
+      ],
+      "hardStories": [
+        "israeli-kibbutzim",
+        "bristol-pound",
+        "rojava-communes"
+      ],
+      "familyIds": [
+        "shared-commons",
+        "community-finance"
+      ],
+      "strengths": [
+        {
+          "category": "Conservation",
+          "text": "Valencia’s elected farmer water court has settled canal disputes for over 1,000 years.",
+          "caseSlug": "valencia-water-court",
+          "citeLabel": "Valencia water court"
+        },
+        {
+          "category": "Conservation",
+          "text": "Törbel’s 480 villagers have kept shared Alpine grazing meadows healthy since 1483.",
+          "caseSlug": "torbel-commons",
+          "citeLabel": "Törbel commons"
+        },
+        {
+          "category": "Housing",
+          "text": "Community land trusts like Champlain keep homes off the speculative resale market permanently.",
+          "caseSlug": "champlain-housing-trust",
+          "citeLabel": "Champlain Trust"
+        }
       ],
       "risks": [
-        "Works best at village or neighborhood scale—hard to run across giant nations.",
-        "Tight local rules can shut out newcomers and migrants.",
-        "Small community currencies and local networks struggle against big modern banks."
-      ],
-      "goodStories": ["valencia-water-court", "torbel-commons", "champlain-housing-trust"],
-      "hardStories": ["israeli-kibbutzim", "bristol-pound", "rojava-communes"],
-      "familyIds": ["shared-commons", "community-finance"]
+        {
+          "category": "Resilience",
+          "text": "A 1980s debt crisis pushed ~84% of Israeli kibbutzim from communal pay to market wages.",
+          "caseSlug": "israeli-kibbutzim",
+          "citeLabel": "Israeli kibbutzim"
+        },
+        {
+          "category": "Resilience",
+          "text": "Contactless bank cards cut shopper use of the Bristol Pound below printing costs by 2021.",
+          "caseSlug": "bristol-pound",
+          "citeLabel": "Bristol Pound"
+        },
+        {
+          "category": "Resilience",
+          "text": "Rojava’s local councils face extreme survival pressure under war and regional embargoes.",
+          "caseSlug": "rojava-communes",
+          "citeLabel": "Rojava communes"
+        }
+      ]
     },
     {
       "id": "care-centered",
@@ -462,19 +1023,59 @@
         "governance": "councils",
         "care": "public"
       },
-      "wins": [
-        "Brings over $10 trillion of unpaid family care into real public budgets and support.",
-        "Self-managed nurse teams like Buurtzorg cut bureaucracy while improving patient care.",
-        "City care hubs free up family caregivers—especially women—for education and jobs."
+      "goodStories": [
+        "bogota-care-blocks",
+        "buurtzorg-nursing",
+        "fureai-kippu"
+      ],
+      "hardStories": [
+        "nz-wellbeing-budget",
+        "us-healthcare-costs",
+        "stockholm-housing-queue"
+      ],
+      "familyIds": [
+        "care-centered"
+      ],
+      "strengths": [
+        {
+          "category": "Care",
+          "text": "Bogotá’s free Care Blocks bring laundry, training, and respite directly to unpaid family caregivers.",
+          "caseSlug": "bogota-care-blocks",
+          "citeLabel": "Bogotá Care Blocks"
+        },
+        {
+          "category": "Work",
+          "text": "Buurtzorg’s 14,000 self-managed Dutch nurses run home care with almost no middle management.",
+          "caseSlug": "buurtzorg-nursing",
+          "citeLabel": "Buurtzorg nursing"
+        },
+        {
+          "category": "Care",
+          "text": "Japan’s Fureai Kippu let volunteers earn eldercare hours transferable to parents in other cities.",
+          "caseSlug": "fureai-kippu",
+          "citeLabel": "Japan care credits"
+        }
       ],
       "risks": [
-        "Needs steady public tax funding that gets cut fast during budget crunches.",
-        "Volunteer time banks shrink when formal insurance or paid work competes for hours.",
-        "High-touch human care cannot easily be automated to lower costs."
-      ],
-      "goodStories": ["bogota-care-blocks", "buurtzorg-nursing", "fureai-kippu"],
-      "hardStories": ["nz-wellbeing-budget", "us-healthcare-costs", "stockholm-housing-queue"],
-      "familyIds": ["care-centered"]
+        {
+          "category": "Resilience",
+          "text": "Wellbeing budgets face quick repeal when inflation or deficits hit, as in New Zealand in 2024.",
+          "caseSlug": "nz-wellbeing-budget",
+          "citeLabel": "NZ Wellbeing Budget"
+        },
+        {
+          "category": "Care",
+          "text": "Japan’s volunteer care credits shrank sharply after formal public care insurance launched in 2000.",
+          "caseSlug": "fureai-kippu",
+          "citeLabel": "Japan care credits"
+        },
+        {
+          "category": "Wealth",
+          "text": "Unpaid family care tops $10 trillion worldwide yet still sits outside standard GDP budgets.",
+          "sourceUrl": "https://www.ilo.org/publications/care-work-and-care-jobs-future-decent-work",
+          "citeLabel": "ILO Care Report"
+        }
+      ]
     },
     {
       "id": "automated-dividends",
@@ -491,19 +1092,60 @@
         "governance": "elected",
         "care": "dividend"
       },
-      "wins": [
-        "Keeps high-speed private tech innovation alive while sharing gains across society.",
-        "Yearly cash checks are simple, transparent, and let families choose their own priorities.",
-        "Builds directly on proven public-fund models like Alaska and Singapore."
+      "goodStories": [
+        "alaska-permanent-fund",
+        "blood-kidney-matching",
+        "vtaiwan-deliberation"
+      ],
+      "hardStories": [
+        "oss-burnout-relicensing",
+        "2008-financial-crisis",
+        "sweden-meidner-plan"
+      ],
+      "familyIds": [
+        "automated-dividends",
+        "open-collaboration"
+      ],
+      "strengths": [
+        {
+          "category": "Wealth",
+          "text": "Alaska’s Permanent Fund proves a shared public trust can pay every resident a yearly dividend.",
+          "caseSlug": "alaska-permanent-fund",
+          "citeLabel": "Alaska oil fund"
+        },
+        {
+          "category": "Care",
+          "text": "Alvin Roth’s cashless matching algorithms arrange life-saving multi-family kidney swaps.",
+          "caseSlug": "blood-kidney-matching",
+          "citeLabel": "Kidney-swap math"
+        },
+        {
+          "category": "Control",
+          "text": "vTaiwan’s online consensus tools let citizens find broad agreement on tough tech rules.",
+          "caseSlug": "vtaiwan-deliberation",
+          "citeLabel": "vTaiwan"
+        }
       ],
       "risks": [
-        "Big tech firms fight hard against giving up ownership shares and may move abroad.",
-        "Yearly checks do not guarantee affordable rent or fix broken healthcare markets.",
-        "Full-scale AI public equity funds are still a blueprint, not yet tested nationally."
-      ],
-      "goodStories": ["alaska-permanent-fund", "blood-kidney-matching", "vtaiwan-deliberation"],
-      "hardStories": ["oss-burnout-relicensing", "2008-financial-crisis", "sweden-meidner-plan"],
-      "familyIds": ["automated-dividends", "open-collaboration"]
+        {
+          "category": "Control",
+          "text": "Employer opposition shrank and repealed Sweden’s 1983 collective corporate equity funds.",
+          "caseSlug": "sweden-meidner-plan",
+          "citeLabel": "Sweden Meidner Plan"
+        },
+        {
+          "category": "Resilience",
+          "text": "Open-source infrastructure faced burnout and relicensing once cloud giants captured hosting revenue.",
+          "caseSlug": "oss-burnout-relicensing",
+          "citeLabel": "Open-source burnout"
+        },
+        {
+          "category": "Wealth",
+          "text": "Cash dividends alone do not guarantee affordable housing or rein in private healthcare bills.",
+          "caseSlug": "us-healthcare-costs",
+          "citeLabel": "US healthcare"
+        }
+      ]
     },
     {
       "id": "democratic-planning",
@@ -520,19 +1162,59 @@
         "governance": "elected",
         "care": "public"
       },
-      "wins": [
-        "Can mobilize heavy industry, transit, and infrastructure quickly around big national goals.",
-        "Giant firms like Walmart already prove software can route millions of items without internal prices.",
-        "Removes stock-market speculation from core industrial investment."
+      "goodStories": [
+        "france-indicative-plan",
+        "walmart-logistics",
+        "project-cybersyn"
+      ],
+      "hardStories": [
+        "soviet-gosplan",
+        "tanzania-ujamaa",
+        "catalonia-collectives"
+      ],
+      "familyIds": [
+        "democratic-planning"
+      ],
+      "strengths": [
+        {
+          "category": "Resilience",
+          "text": "France’s post-war indicative plan coordinated credit and targets across three decades of ~5% growth.",
+          "caseSlug": "france-indicative-plan",
+          "citeLabel": "France planning"
+        },
+        {
+          "category": "Innovation",
+          "text": "Walmart and Amazon route millions of warehouse items using live inventory software without internal auctions.",
+          "caseSlug": "walmart-logistics",
+          "citeLabel": "Walmart logistics"
+        },
+        {
+          "category": "Innovation",
+          "text": "Chile’s Project Cybersyn linked 150+ factories by telex in 1973 to spot bottlenecks in real time.",
+          "caseSlug": "project-cybersyn",
+          "citeLabel": "Project Cybersyn"
+        }
       ],
       "risks": [
-        "Physical quotas in the Soviet Union bred hoarding, poor quality, and retail queues.",
-        "Planners struggle to spot shifting local needs without market prices.",
-        "Even Walmart still depends on outside market prices for wages and store sales."
-      ],
-      "goodStories": ["france-indicative-plan", "walmart-logistics", "project-cybersyn"],
-      "hardStories": ["soviet-gosplan", "tanzania-ujamaa", "catalonia-collectives"],
-      "familyIds": ["democratic-planning"]
+        {
+          "category": "Resilience",
+          "text": "Soviet physical quotas bred factory hoarding, poor quality, retail queues, and drained the Aral Sea.",
+          "caseSlug": "soviet-gosplan",
+          "citeLabel": "Soviet Gosplan"
+        },
+        {
+          "category": "Control",
+          "text": "Tanzania’s Ujamaa village plan turned coercive in 1973, relocating millions and cutting crop output.",
+          "caseSlug": "tanzania-ujamaa",
+          "citeLabel": "Tanzania Ujamaa"
+        },
+        {
+          "category": "Resilience",
+          "text": "Even Walmart’s internal planning relies on outside market prices for wages and store sales.",
+          "caseSlug": "walmart-logistics",
+          "citeLabel": "Walmart logistics"
+        }
+      ]
     }
   ],
   "quiz": {
@@ -546,22 +1228,37 @@
           {
             "id": "a",
             "text": "Fast invention of new cures, tools, and businesses.",
-            "weights": { "capitalism": 3, "automated-dividends": 2, "mission-firms": 1 }
+            "weights": {
+              "capitalism": 3,
+              "automated-dividends": 2,
+              "mission-firms": 1
+            }
           },
           {
             "id": "b",
             "text": "Making sure hard work buys a stable, secure life for everyone.",
-            "weights": { "democratic-socialism": 3, "nordic-mixed": 2, "land-wealth": 2 }
+            "weights": {
+              "democratic-socialism": 3,
+              "nordic-mixed": 2,
+              "land-wealth": 2
+            }
           },
           {
             "id": "c",
             "text": "Protecting steady jobs and time to care for family.",
-            "weights": { "care-centered": 3, "mission-firms": 3, "worker-owned": 2 }
+            "weights": {
+              "care-centered": 3,
+              "mission-firms": 3,
+              "worker-owned": 2
+            }
           },
           {
             "id": "d",
             "text": "Keeping our economy safely inside what Earth can handle.",
-            "weights": { "ecological-limits": 3, "shared-commons": 2 }
+            "weights": {
+              "ecological-limits": 3,
+              "shared-commons": 2
+            }
           }
         ]
       },
@@ -572,22 +1269,37 @@
           {
             "id": "a",
             "text": "Let private builders put up lots of homes quickly.",
-            "weights": { "capitalism": 3, "mission-firms": 1, "automated-dividends": 1 }
+            "weights": {
+              "capitalism": 3,
+              "mission-firms": 1,
+              "automated-dividends": 1
+            }
           },
           {
             "id": "b",
             "text": "Have the city build affordable homes rented at cost.",
-            "weights": { "democratic-socialism": 3, "nordic-mixed": 3, "care-centered": 1 }
+            "weights": {
+              "democratic-socialism": 3,
+              "nordic-mixed": 3,
+              "care-centered": 1
+            }
           },
           {
             "id": "c",
             "text": "Tax raw land so owners build instead of holding empty lots.",
-            "weights": { "land-wealth": 3, "ecological-limits": 1 }
+            "weights": {
+              "land-wealth": 3,
+              "ecological-limits": 1
+            }
           },
           {
             "id": "d",
             "text": "Let residents own their apartment buildings and land together.",
-            "weights": { "shared-commons": 3, "worker-owned": 2, "ecological-limits": 1 }
+            "weights": {
+              "shared-commons": 3,
+              "worker-owned": 2,
+              "ecological-limits": 1
+            }
           }
         ]
       },
@@ -598,22 +1310,37 @@
           {
             "id": "a",
             "text": "The founders and investors who risked money to build the firm.",
-            "weights": { "capitalism": 3, "land-wealth": 2, "automated-dividends": 2, "nordic-mixed": 1 }
+            "weights": {
+              "capitalism": 3,
+              "land-wealth": 2,
+              "automated-dividends": 2,
+              "nordic-mixed": 1
+            }
           },
           {
             "id": "b",
             "text": "The people who work there, choosing leaders and sharing profits.",
-            "weights": { "worker-owned": 3, "shared-commons": 1 }
+            "weights": {
+              "worker-owned": 3,
+              "shared-commons": 1
+            }
           },
           {
             "id": "c",
             "text": "Independent leaders locked by law into the company's mission.",
-            "weights": { "mission-firms": 3, "ecological-limits": 1, "care-centered": 1 }
+            "weights": {
+              "mission-firms": 3,
+              "ecological-limits": 1,
+              "care-centered": 1
+            }
           },
           {
             "id": "d",
             "text": "Elected public boards for big essentials like power and transit.",
-            "weights": { "democratic-socialism": 3, "nordic-mixed": 2 }
+            "weights": {
+              "democratic-socialism": 3,
+              "nordic-mixed": 2
+            }
           }
         ]
       },
@@ -624,22 +1351,36 @@
           {
             "id": "a",
             "text": "Push rapid private clean-tech invention to replace fossil fuels.",
-            "weights": { "capitalism": 3, "automated-dividends": 2, "mission-firms": 2 }
+            "weights": {
+              "capitalism": 3,
+              "automated-dividends": 2,
+              "mission-firms": 2
+            }
           },
           {
             "id": "b",
             "text": "Use strong green rules and carbon taxes to steer markets.",
-            "weights": { "nordic-mixed": 3, "democratic-socialism": 2 }
+            "weights": {
+              "nordic-mixed": 3,
+              "democratic-socialism": 2
+            }
           },
           {
             "id": "c",
             "text": "Put hard limits on carbon and waste ahead of nonstop growth.",
-            "weights": { "ecological-limits": 3, "care-centered": 2 }
+            "weights": {
+              "ecological-limits": 3,
+              "care-centered": 2
+            }
           },
           {
             "id": "d",
             "text": "Charge fees for using shared air and land, then split the cash evenly.",
-            "weights": { "land-wealth": 3, "shared-commons": 2, "automated-dividends": 1 }
+            "weights": {
+              "land-wealth": 3,
+              "shared-commons": 2,
+              "automated-dividends": 1
+            }
           }
         ]
       },
@@ -650,22 +1391,36 @@
           {
             "id": "a",
             "text": "Keep taxes low and prices competitive so paychecks go further.",
-            "weights": { "capitalism": 3, "mission-firms": 2 }
+            "weights": {
+              "capitalism": 3,
+              "mission-firms": 2
+            }
           },
           {
             "id": "b",
             "text": "Fund free or low-cost healthcare, childcare, and transit for all.",
-            "weights": { "nordic-mixed": 3, "democratic-socialism": 3, "care-centered": 3 }
+            "weights": {
+              "nordic-mixed": 3,
+              "democratic-socialism": 3,
+              "care-centered": 3
+            }
           },
           {
             "id": "c",
             "text": "Send every resident a yearly check from shared land or AI profits.",
-            "weights": { "automated-dividends": 3, "land-wealth": 3 }
+            "weights": {
+              "automated-dividends": 3,
+              "land-wealth": 3
+            }
           },
           {
             "id": "d",
             "text": "Back local networks where neighbors share tools, savings, and care.",
-            "weights": { "shared-commons": 3, "worker-owned": 2, "ecological-limits": 1 }
+            "weights": {
+              "shared-commons": 3,
+              "worker-owned": 2,
+              "ecological-limits": 1
+            }
           }
         ]
       },
@@ -676,22 +1431,36 @@
           {
             "id": "a",
             "text": "Keep AI markets open so new industries and careers grow fast.",
-            "weights": { "capitalism": 3, "mission-firms": 1 }
+            "weights": {
+              "capitalism": 3,
+              "mission-firms": 1
+            }
           },
           {
             "id": "b",
             "text": "Put a slice of big AI firms into a public fund paying yearly checks.",
-            "weights": { "automated-dividends": 3, "land-wealth": 2 }
+            "weights": {
+              "automated-dividends": 3,
+              "land-wealth": 2
+            }
           },
           {
             "id": "c",
             "text": "Shorten the workweek and invest heavily in teaching and care work.",
-            "weights": { "care-centered": 3, "ecological-limits": 3, "nordic-mixed": 2 }
+            "weights": {
+              "care-centered": 3,
+              "ecological-limits": 3,
+              "nordic-mixed": 2
+            }
           },
           {
             "id": "d",
             "text": "Give workers and communities a voice and ownership stake in AI.",
-            "weights": { "worker-owned": 3, "democratic-socialism": 2, "shared-commons": 2 }
+            "weights": {
+              "worker-owned": 3,
+              "democratic-socialism": 2,
+              "shared-commons": 2
+            }
           }
         ]
       },
@@ -702,25 +1471,50 @@
           {
             "id": "a",
             "text": "Competing businesses racing to invent a better solution.",
-            "weights": { "capitalism": 3, "mission-firms": 1 }
+            "weights": {
+              "capitalism": 3,
+              "mission-firms": 1
+            }
           },
           {
             "id": "b",
             "text": "Elected government with the reach to run national programs.",
-            "weights": { "democratic-socialism": 3, "nordic-mixed": 3 }
+            "weights": {
+              "democratic-socialism": 3,
+              "nordic-mixed": 3
+            }
           },
           {
             "id": "c",
             "text": "Local communities and workers solving problems up close.",
-            "weights": { "shared-commons": 3, "worker-owned": 3, "care-centered": 2 }
+            "weights": {
+              "shared-commons": 3,
+              "worker-owned": 3,
+              "care-centered": 2
+            }
           },
           {
             "id": "d",
             "text": "Clear shared rules, like open software or public trust funds.",
-            "weights": { "mission-firms": 3, "land-wealth": 2, "automated-dividends": 2, "ecological-limits": 1 }
+            "weights": {
+              "mission-firms": 3,
+              "land-wealth": 2,
+              "automated-dividends": 2,
+              "ecological-limits": 1
+            }
           }
         ]
       }
     ]
-  }
+  },
+  "categories": [
+    "Innovation",
+    "Work",
+    "Housing",
+    "Care",
+    "Wealth",
+    "Conservation",
+    "Resilience",
+    "Control"
+  ]
 }

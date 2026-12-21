@@ -1,6 +1,7 @@
 // Progressive enhancement on Explore (/explore/):
-// Head-to-head economic model comparison with two-tap switching on both sides,
-// live 6-block customization, and localStorage persistence for saved custom models.
+// Paired row-by-row head-to-head comparison so Left and Right align horizontally
+// across pickers, all 6 building blocks, Strengths, and Risks—with one-word
+// category tags, verified citations, live editing, and localStorage custom saving.
 (function () {
   var dataEl = document.getElementById('explore-data');
   var root = document.getElementById('explore-app');
@@ -15,13 +16,14 @@
   }
 
   var STORAGE_KEY = 'econ99_custom_models_v1';
+  var CAT_ORDER = {};
+  (payload.categories || []).forEach(function (c, i) { CAT_ORDER[c] = i; });
+
   var presetById = {};
   payload.presets.forEach(function (p) { presetById[p.id] = p; });
 
-  var blockById = {};
   var optByBlock = {};
   payload.blocks.forEach(function (b) {
-    blockById[b.id] = b;
     optByBlock[b.id] = {};
     b.options.forEach(function (o) { optByBlock[b.id][o.id] = o; });
   });
@@ -107,21 +109,42 @@
     }
   }
 
-  function computeProsCons(side) {
+  function sortByCategory(items) {
+    return items.slice().sort(function (a, b) {
+      var ia = CAT_ORDER[a.category] !== undefined ? CAT_ORDER[a.category] : 99;
+      var ib = CAT_ORDER[b.category] !== undefined ? CAT_ORDER[b.category] : 99;
+      return ia - ib;
+    });
+  }
+
+  function computeEvidence(side) {
     var preset = !side.dirty && presetById[side.sourceId];
-    if (preset && preset.wins && preset.risks) {
-      return { wins: preset.wins, risks: preset.risks };
+    if (preset && preset.strengths && preset.risks) {
+      return {
+        strengths: sortByCategory(preset.strengths),
+        risks: sortByCategory(preset.risks),
+      };
     }
-    var wins = [];
+    var strengths = [];
     var risks = [];
+    var seenS = {};
+    var seenR = {};
     payload.blocks.forEach(function (blk) {
       var opt = optByBlock[blk.id][side.blocks[blk.id]];
-      if (opt) {
-        if (wins.length < 4 && wins.indexOf(opt.win) === -1) wins.push(opt.win);
-        if (risks.length < 4 && risks.indexOf(opt.risk) === -1) risks.push(opt.risk);
+      if (!opt) return;
+      if (opt.strength && !seenS[opt.strength.text] && strengths.length < 4) {
+        seenS[opt.strength.text] = true;
+        strengths.push(opt.strength);
+      }
+      if (opt.risk && !seenR[opt.risk.text] && risks.length < 4) {
+        seenR[opt.risk.text] = true;
+        risks.push(opt.risk);
       }
     });
-    return { wins: wins, risks: risks };
+    return {
+      strengths: sortByCategory(strengths),
+      risks: sortByCategory(risks),
+    };
   }
 
   function buildPickerOptions(selectedId) {
@@ -138,34 +161,26 @@
     return builtIn + saved;
   }
 
-  function renderSide(key, side, other) {
+  function renderEvidenceItem(item) {
+    var citeHtml = item.caseSlug
+      ? '<a class="cite-link" href="/case/' + esc(item.caseSlug) + '/">Source: ' + esc(item.citeLabel) + ' →</a>'
+      : '<a class="cite-link" href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener">Source: ' + esc(item.citeLabel) + ' ↗</a>';
+
+    return '<li class="ev-item">' +
+      '<div class="ev-top">' +
+        '<span class="cat-tag">' + esc(item.category) + '</span>' +
+        citeHtml +
+      '</div>' +
+      '<p class="ev-text">' + esc(item.text) + '</p>' +
+    '</li>';
+  }
+
+  function renderHeadCard(key, side) {
     var isCustomSaved = !presetById[side.sourceId] && Boolean(getModelById(side.sourceId));
-    var pc = computeProsCons(side);
     var storiesHref = presetById[side.sourceId] ? '/cases/?model=' + encodeURIComponent(side.sourceId) : '/cases/';
-
-    var blocksHtml = payload.blocks.map(function (blk) {
-      var val = side.blocks[blk.id];
-      var otherVal = other.blocks[blk.id];
-      var isDiff = val !== otherVal;
-      var opt = optByBlock[blk.id][val] || blk.options[0];
-
-      var controlHtml = side.editing
-        ? '<select class="select block-select" data-block-edit="' + key + ':' + esc(blk.id) + '" aria-label="' + esc(blk.label) + ' for ' + esc(side.title) + '">' +
-            blk.options.map(function (o) {
-              return '<option value="' + esc(o.id) + '"' + (o.id === val ? ' selected' : '') + '>' + esc(o.label) + '</option>';
-            }).join('') +
-          '</select>'
-        : '<div class="block-val">' + esc(opt.label) + '</div>';
-
-      return '<div class="block-row' + (isDiff ? ' is-diff' : '') + '">' +
-        '<div class="block-head">' +
-          '<span class="block-name">' + esc(blk.label) + '</span>' +
-          (isDiff ? '<span class="diff-pill">Different</span>' : '<span class="same-pill">Same</span>') +
-        '</div>' +
-        controlHtml +
-        '<p class="muted block-desc">' + esc(opt.summary) + '</p>' +
-      '</div>';
-    }).join('');
+    var badge = side.dirty
+      ? '<span class="status mixed">Edited</span>'
+      : (isCustomSaved ? '<span class="status active">Saved locally</span>' : '');
 
     var saveFormHtml = '';
     if (side.saving) {
@@ -184,50 +199,65 @@
         '</form>';
     }
 
-    var badge = side.dirty
-      ? '<span class="status mixed">Edited</span>'
-      : (isCustomSaved ? '<span class="status active">Saved locally</span>' : '');
-
-    return '<section class="model-col" aria-label="' + (key === 'left' ? 'Left model' : 'Right model') + '">' +
-      '<div class="model-col-head">' +
-        '<div class="model-pick-row">' +
-          '<label class="sr" for="pick-' + key + '">Choose ' + key + ' model</label>' +
-          '<select class="select model-select" id="pick-' + key + '" data-side-pick="' + key + '">' +
-            buildPickerOptions(side.sourceId) +
-          '</select>' +
-          badge +
-        '</div>' +
-        '<p class="model-tagline">' + esc(side.dirty ? 'Custom mix—edit any block below to see how pros and cons shift.' : side.tagline) + '</p>' +
-        '<div class="action-row">' +
-          '<button type="button" class="btn' + (side.editing ? ' primary' : '') + '" data-toggle-edit="' + key + '" aria-pressed="' + (side.editing ? 'true' : 'false') + '">' +
-            (side.editing ? 'Done editing' : 'Edit blocks') +
-          '</button>' +
-          (side.dirty || side.editing ? '<button type="button" class="btn" data-open-save="' + key + '">Save custom</button>' : '') +
-          (side.dirty ? '<button type="button" class="btn" data-reset-side="' + key + '">Reset</button>' : '') +
-          (isCustomSaved && !side.dirty ? '<button type="button" class="btn" data-delete-custom="' + key + '">Delete saved</button>' : '') +
-          '<a class="card-link" href="' + storiesHref + '">Stories →</a>' +
-        '</div>' +
-        saveFormHtml +
+    return '<section class="model-head-card" aria-label="' + (key === 'left' ? 'Left model' : 'Right model') + '">' +
+      '<div class="model-pick-row">' +
+        '<label class="sr" for="pick-' + key + '">Choose ' + key + ' model</label>' +
+        '<select class="select model-select" id="pick-' + key + '" data-side-pick="' + key + '">' +
+          buildPickerOptions(side.sourceId) +
+        '</select>' +
+        badge +
       '</div>' +
-      '<div class="blocks-list">' + blocksHtml + '</div>' +
-      '<div class="procon-grid">' +
-        '<div class="procon-box is-pro">' +
-          '<h3>What works well</h3>' +
-          '<ul>' + pc.wins.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
-        '</div>' +
-        '<div class="procon-box is-con">' +
-          '<h3>What can go wrong</h3>' +
-          '<ul>' + pc.risks.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
-        '</div>' +
+      '<p class="model-tagline">' + esc(side.dirty ? 'Custom mix—edit any building block below to see how Strengths and Risks shift.' : side.tagline) + '</p>' +
+      '<div class="action-row">' +
+        '<button type="button" class="btn' + (side.editing ? ' primary' : '') + '" data-toggle-edit="' + key + '" aria-pressed="' + (side.editing ? 'true' : 'false') + '">' +
+          (side.editing ? 'Done editing' : 'Edit blocks') +
+        '</button>' +
+        (side.dirty || side.editing ? '<button type="button" class="btn" data-open-save="' + key + '">Save custom</button>' : '') +
+        (side.dirty ? '<button type="button" class="btn" data-reset-side="' + key + '">Reset</button>' : '') +
+        (isCustomSaved && !side.dirty ? '<button type="button" class="btn" data-delete-custom="' + key + '">Delete saved</button>' : '') +
+        '<a class="card-link" href="' + storiesHref + '">Stories →</a>' +
       '</div>' +
+      saveFormHtml +
     '</section>';
+  }
+
+  function renderBlockCell(key, side, blk, isDiff) {
+    var val = side.blocks[blk.id];
+    var opt = optByBlock[blk.id][val] || blk.options[0];
+    var controlHtml = side.editing
+      ? '<select class="select block-select" data-block-edit="' + key + ':' + esc(blk.id) + '" aria-label="' + esc(blk.label) + ' for ' + esc(side.title) + '">' +
+          blk.options.map(function (o) {
+            return '<option value="' + esc(o.id) + '"' + (o.id === val ? ' selected' : '') + '>' + esc(o.label) + '</option>';
+          }).join('') +
+        '</select>'
+      : '<div class="block-val">' + esc(opt.label) + '</div>';
+
+    return '<div class="block-row' + (isDiff ? ' is-diff' : '') + '">' +
+      '<p class="side-kicker">' + esc(side.title) + '</p>' +
+      controlHtml +
+      '<p class="muted block-desc">' + esc(opt.summary) + '</p>' +
+    '</div>';
   }
 
   function render() {
     var diffCount = 0;
-    payload.blocks.forEach(function (blk) {
-      if (state.left.blocks[blk.id] !== state.right.blocks[blk.id]) diffCount++;
-    });
+    var blockRowsHtml = payload.blocks.map(function (blk) {
+      var isDiff = state.left.blocks[blk.id] !== state.right.blocks[blk.id];
+      if (isDiff) diffCount++;
+      return '<div class="block-pair-group" data-block-row="' + esc(blk.id) + '">' +
+        '<div class="block-pair-head">' +
+          '<h2 class="block-pair-title">' + esc(blk.label) + ' <span class="block-pair-hint muted">' + esc(blk.hint) + '</span></h2>' +
+          (isDiff ? '<span class="diff-pill">Different</span>' : '<span class="same-pill">Same</span>') +
+        '</div>' +
+        '<div class="explore-pair">' +
+          renderBlockCell('left', state.left, blk, isDiff) +
+          renderBlockCell('right', state.right, blk, isDiff) +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var leftEv = computeEvidence(state.left);
+    var rightEv = computeEvidence(state.right);
 
     root.innerHTML =
       '<div class="explore-toolbar">' +
@@ -237,10 +267,41 @@
           '<button type="button" class="btn" id="explore-reset">Reset default</button>' +
         '</div>' +
       '</div>' +
-      '<div class="explore-grid">' +
-        renderSide('left', state.left, state.right) +
-        renderSide('right', state.right, state.left) +
-      '</div>';
+
+      '<div class="explore-pair is-heads">' +
+        renderHeadCard('left', state.left) +
+        renderHeadCard('right', state.right) +
+      '</div>' +
+
+      '<div class="block-pairs">' + blockRowsHtml + '</div>' +
+
+      '<section class="ev-section" aria-label="Strengths">' +
+        '<h2 class="ev-section-head is-pro">Strengths</h2>' +
+        '<div class="explore-pair">' +
+          '<div class="procon-box is-pro">' +
+            '<p class="side-kicker-always">' + esc(state.left.title) + '</p>' +
+            '<ul class="ev-list">' + leftEv.strengths.map(renderEvidenceItem).join('') + '</ul>' +
+          '</div>' +
+          '<div class="procon-box is-pro">' +
+            '<p class="side-kicker-always">' + esc(state.right.title) + '</p>' +
+            '<ul class="ev-list">' + rightEv.strengths.map(renderEvidenceItem).join('') + '</ul>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="ev-section" aria-label="Risks">' +
+        '<h2 class="ev-section-head is-con">Risks</h2>' +
+        '<div class="explore-pair">' +
+          '<div class="procon-box is-con">' +
+            '<p class="side-kicker-always">' + esc(state.left.title) + '</p>' +
+            '<ul class="ev-list">' + leftEv.risks.map(renderEvidenceItem).join('') + '</ul>' +
+          '</div>' +
+          '<div class="procon-box is-con">' +
+            '<p class="side-kicker-always">' + esc(state.right.title) + '</p>' +
+            '<ul class="ev-list">' + rightEv.risks.map(renderEvidenceItem).join('') + '</ul>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
 
     bindEvents();
   }

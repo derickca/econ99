@@ -269,15 +269,15 @@ test('explore.json respects max 18 words per quiz option and max 25 words per se
   for (const b of exp.blocks) {
     for (const o of b.options) {
       check(`block.${b.id}.${o.id}.summary`, o.summary);
-      check(`block.${b.id}.${o.id}.win`, o.win);
-      check(`block.${b.id}.${o.id}.risk`, o.risk);
+      check(`block.${b.id}.${o.id}.strength`, o.strength.text);
+      check(`block.${b.id}.${o.id}.risk`, o.risk.text);
     }
   }
   for (const p of exp.presets) {
     check(`preset.${p.id}.tagline`, p.tagline);
     check(`preset.${p.id}.quizBlurb`, p.quizBlurb);
-    p.wins.forEach((w, i) => check(`preset.${p.id}.wins[${i}]`, w));
-    p.risks.forEach((r, i) => check(`preset.${p.id}.risks[${i}]`, r));
+    p.strengths.forEach((s, i) => check(`preset.${p.id}.strengths[${i}]`, s.text));
+    p.risks.forEach((r, i) => check(`preset.${p.id}.risks[${i}]`, r.text));
   }
   for (const q of exp.quiz.questions) {
     check(`quiz.${q.id}.prompt`, q.prompt, 18);

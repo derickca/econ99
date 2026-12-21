@@ -70,18 +70,41 @@ test('every family has at least one linked model and one linked empirical case',
   }
 });
 
-test('explore.json defines 6 building blocks, valid preset stories, and all 10 quiz models win cleanly', () => {
+test('explore.json defines 6 building blocks, valid preset stories, cited categorized Strengths/Risks, and all 10 quiz models win cleanly', () => {
   const exp = JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'));
   const caseSlugs = new Set(data.cases.map(c => c.slug));
 
+  assert.deepEqual(exp.categories, ['Innovation', 'Work', 'Housing', 'Care', 'Wealth', 'Conservation', 'Resilience', 'Control']);
+  const validCats = new Set(exp.categories);
+
+  const checkEvidence = (loc, item) => {
+    assert.ok(item && typeof item === 'object', `${loc} must be an evidence object`);
+    assert.ok(validCats.has(item.category), `${loc} has invalid category "${item.category}"`);
+    assert.ok(item.text && item.text.length >= 15, `${loc} missing text`);
+    assert.ok(item.citeLabel && item.citeLabel.length >= 3, `${loc} missing citeLabel`);
+    const hasCase = Boolean(item.caseSlug && caseSlugs.has(item.caseSlug));
+    const hasUrl = Boolean(item.sourceUrl && /^https:\/\//.test(item.sourceUrl));
+    assert.ok(hasCase || hasUrl, `${loc} needs valid caseSlug or https sourceUrl`);
+  };
+
   assert.deepEqual(exp.blocks.map(b => b.id), ['ownership', 'housing', 'land', 'prices', 'governance', 'care']);
   const optSets = Object.fromEntries(exp.blocks.map(b => [b.id, new Set(b.options.map(o => o.id))]));
-  for (const b of exp.blocks) assert.equal(b.options.length, 4, `${b.id} needs 4 options`);
+  for (const b of exp.blocks) {
+    assert.equal(b.options.length, 4, `${b.id} needs 4 options`);
+    for (const o of b.options) {
+      checkEvidence(`block.${b.id}.${o.id}.strength`, o.strength);
+      checkEvidence(`block.${b.id}.${o.id}.risk`, o.risk);
+    }
+  }
 
   for (const p of exp.presets) {
     for (const b of exp.blocks) {
       assert.ok(optSets[b.id].has(p.blocks[b.id]), `preset ${p.id} has invalid ${b.id}: ${p.blocks[b.id]}`);
     }
+    assert.ok(p.strengths.length >= 3 && p.risks.length >= 3, `preset ${p.id} needs >=3 strengths and >=3 risks`);
+    p.strengths.forEach((s, i) => checkEvidence(`preset.${p.id}.strengths[${i}]`, s));
+    p.risks.forEach((r, i) => checkEvidence(`preset.${p.id}.risks[${i}]`, r));
+
     assert.ok(p.goodStories.length >= 2 && p.hardStories.length >= 2, `preset ${p.id} needs good and hard stories`);
     for (const slug of [...p.goodStories, ...p.hardStories]) {
       assert.ok(caseSlugs.has(slug), `preset ${p.id} references missing story ${slug}`);

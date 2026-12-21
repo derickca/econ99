@@ -396,40 +396,43 @@ function buildStart() {
   }));
 }
 
-// 2. EXPLORE PAGE (/explore/) — Head-to-Head + Customize + Local Save
+// 2. EXPLORE PAGE (/explore/) — Paired Row Head-to-Head + Customize + Local Save
 function buildExplore() {
   const optMap = Object.fromEntries(
     exploreData.blocks.map(b => [b.id, Object.fromEntries(b.options.map(o => [o.id, o]))])
   );
+  const catOrder = Object.fromEntries(exploreData.categories.map((c, i) => [c, i]));
+  const sortCats = arr => [...arr].sort((a, b) => (catOrder[a.category] ?? 99) - (catOrder[b.category] ?? 99));
   const left = presetById[exploreData.defaultLeft];
   const right = presetById[exploreData.defaultRight];
 
-  const renderFallbackSide = (m, other) => `<section class="model-col">
-    <div class="model-col-head">
-      <h2>${esc(m.title)}</h2>
-      <p class="model-tagline">${esc(m.tagline)}</p>
-      <p><a class="card-link" href="/cases/?model=${esc(m.id)}">Stories →</a></p>
-    </div>
-    <div class="blocks-list">
-      ${exploreData.blocks.map(blk => {
-        const opt = optMap[blk.id][m.blocks[blk.id]];
-        const isDiff = m.blocks[blk.id] !== other.blocks[blk.id];
-        return `<div class="block-row${isDiff ? ' is-diff' : ''}">
-          <div class="block-head"><span class="block-name">${esc(blk.label)}</span><span class="${isDiff ? 'diff-pill' : 'same-pill'}">${isDiff ? 'Different' : 'Same'}</span></div>
-          <div class="block-val">${esc(opt.label)}</div>
-          <p class="muted block-desc">${esc(opt.summary)}</p>
-        </div>`;
-      }).join('')}
-    </div>
-    <div class="procon-grid">
-      <div class="procon-box is-pro"><h3>What works well</h3><ul>${m.wins.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
-      <div class="procon-box is-con"><h3>What can go wrong</h3><ul>${m.risks.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
-    </div>
-  </section>`;
+  const renderEvItem = item => {
+    const cite = item.caseSlug
+      ? `<a class="cite-link" href="/case/${esc(item.caseSlug)}/">Source: ${esc(item.citeLabel)} →</a>`
+      : `<a class="cite-link" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener">Source: ${esc(item.citeLabel)} ↗</a>`;
+    return `<li class="ev-item"><div class="ev-top"><span class="cat-tag">${esc(item.category)}</span>${cite}</div><p class="ev-text">${esc(item.text)}</p></li>`;
+  };
+
+  const fallbackBlocks = exploreData.blocks.map(blk => {
+    const isDiff = left.blocks[blk.id] !== right.blocks[blk.id];
+    const lo = optMap[blk.id][left.blocks[blk.id]];
+    const ro = optMap[blk.id][right.blocks[blk.id]];
+    return `<div class="block-pair-group">
+      <div class="block-pair-head">
+        <h2 class="block-pair-title">${esc(blk.label)} <span class="block-pair-hint muted">${esc(blk.hint)}</span></h2>
+        <span class="${isDiff ? 'diff-pill' : 'same-pill'}">${isDiff ? 'Different' : 'Same'}</span>
+      </div>
+      <div class="explore-pair">
+        <div class="block-row${isDiff ? ' is-diff' : ''}"><p class="side-kicker">${esc(left.title)}</p><div class="block-val">${esc(lo.label)}</div><p class="muted block-desc">${esc(lo.summary)}</p></div>
+        <div class="block-row${isDiff ? ' is-diff' : ''}"><p class="side-kicker">${esc(right.title)}</p><div class="block-val">${esc(ro.label)}</div><p class="muted block-desc">${esc(ro.summary)}</p></div>
+      </div>
+    </div>`;
+  }).join('');
 
   const payload = {
     defaultLeft: exploreData.defaultLeft,
     defaultRight: exploreData.defaultRight,
+    categories: exploreData.categories,
     blocks: exploreData.blocks,
     presets: exploreData.presets.map(p => ({
       id: p.id,
@@ -437,7 +440,7 @@ function buildExplore() {
       short: p.short,
       tagline: p.tagline,
       blocks: p.blocks,
-      wins: p.wins,
+      strengths: p.strengths,
       risks: p.risks,
     })),
   };
@@ -447,10 +450,19 @@ function buildExplore() {
     <p class="lede">Put two economic models side by side. Change either side in two taps, edit the building blocks, or save your own mix.</p>
   </div>
   <div id="explore-app">
-    <div class="explore-grid">
-      ${renderFallbackSide(left, right)}
-      ${renderFallbackSide(right, left)}
+    <div class="explore-pair is-heads">
+      <section class="model-head-card"><h2>${esc(left.title)}</h2><p class="model-tagline">${esc(left.tagline)}</p><p><a class="card-link" href="/cases/?model=${esc(left.id)}">Stories →</a></p></section>
+      <section class="model-head-card"><h2>${esc(right.title)}</h2><p class="model-tagline">${esc(right.tagline)}</p><p><a class="card-link" href="/cases/?model=${esc(right.id)}">Stories →</a></p></section>
     </div>
+    <div class="block-pairs">${fallbackBlocks}</div>
+    <section class="ev-section"><h2 class="ev-section-head is-pro">Strengths</h2><div class="explore-pair">
+      <div class="procon-box is-pro"><p class="side-kicker-always">${esc(left.title)}</p><ul class="ev-list">${sortCats(left.strengths).map(renderEvItem).join('')}</ul></div>
+      <div class="procon-box is-pro"><p class="side-kicker-always">${esc(right.title)}</p><ul class="ev-list">${sortCats(right.strengths).map(renderEvItem).join('')}</ul></div>
+    </div></section>
+    <section class="ev-section"><h2 class="ev-section-head is-con">Risks</h2><div class="explore-pair">
+      <div class="procon-box is-con"><p class="side-kicker-always">${esc(left.title)}</p><ul class="ev-list">${sortCats(left.risks).map(renderEvItem).join('')}</ul></div>
+      <div class="procon-box is-con"><p class="side-kicker-always">${esc(right.title)}</p><ul class="ev-list">${sortCats(right.risks).map(renderEvItem).join('')}</ul></div>
+    </div></section>
   </div>
   <script type="application/json" id="explore-data">${JSON.stringify(payload).replace(/<\/script/gi, '<\\/script')}</script>`;
 
