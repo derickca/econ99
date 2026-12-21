@@ -68,8 +68,11 @@ const WATCHLIST = [
   /\bpublic-finance\s+economists\b/i,
 ];
 
-test('catalog.json carries zero AI-slop watchlist words or stock phrases', () => {
-  const raw = JSON.parse(fs.readFileSync(path.join(repo, 'data/catalog.json'), 'utf8'));
+test('catalog.json and explore.json carry zero AI-slop watchlist words or stock phrases', () => {
+  const sources = [
+    ['catalog', JSON.parse(fs.readFileSync(path.join(repo, 'data/catalog.json'), 'utf8'))],
+    ['explore', JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'))],
+  ];
   const strings = [];
   const collect = (node, p) => {
     if (typeof node === 'string') {
@@ -80,7 +83,7 @@ test('catalog.json carries zero AI-slop watchlist words or stock phrases', () =>
       for (const [k, v] of Object.entries(node)) collect(v, p ? `${p}.${k}` : k);
     }
   };
-  collect(raw, '');
+  for (const [label, raw] of sources) collect(raw, label);
 
   const hits = [];
   for (const [loc, text] of strings) {
@@ -95,14 +98,13 @@ test('catalog.json carries zero AI-slop watchlist words or stock phrases', () =>
 test('main pages never put catalog inventory counts inside prose sentences or headings', () => {
   const pages = [
     'index.html',
-    'models/index.html',
+    'explore/index.html',
     'cases/index.html',
-    'debates/index.html',
-    'map/index.html',
+    'quiz/index.html',
     'about/index.html',
     'sources/index.html',
   ];
-  const INVENTORY_PROSE = /\b(?:11|46|54|six|eleven)\s+(?:economic\s+)?(?:families|models|ways|cases|real-world|empirical|debates|unresolved|open|arguments|alternative)\b/i;
+  const INVENTORY_PROSE = /\b(?:11|46|54|60|six|eleven)\s+(?:economic\s+)?(?:families|models|ways|cases|real-world|empirical|debates|unresolved|open|arguments|alternative)\b/i;
   const bad = [];
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(site, rel), 'utf8');
@@ -253,4 +255,33 @@ test('catalog.json respects max 25 words per sentence and <=2 sentences per dail
 
   assert.deepEqual(tooLong, [], `Sentences over 25 words:\n${tooLong.join('\n')}`);
   assert.deepEqual(badParas, [], `Overstuffed paragraphs:\n${badParas.join('\n')}`);
+});
+
+test('explore.json respects max 18 words per quiz option and max 25 words per sentence elsewhere', () => {
+  const exp = JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'));
+  const bad = [];
+  const check = (loc, text, maxW = 25) => {
+    for (const s of splitSentences(text)) {
+      const wc = wordCount(s);
+      if (wc > maxW) bad.push(`${wc}w (max ${maxW}) | ${loc}: "${s}"`);
+    }
+  };
+  for (const b of exp.blocks) {
+    for (const o of b.options) {
+      check(`block.${b.id}.${o.id}.summary`, o.summary);
+      check(`block.${b.id}.${o.id}.win`, o.win);
+      check(`block.${b.id}.${o.id}.risk`, o.risk);
+    }
+  }
+  for (const p of exp.presets) {
+    check(`preset.${p.id}.tagline`, p.tagline);
+    check(`preset.${p.id}.quizBlurb`, p.quizBlurb);
+    p.wins.forEach((w, i) => check(`preset.${p.id}.wins[${i}]`, w));
+    p.risks.forEach((r, i) => check(`preset.${p.id}.risks[${i}]`, r));
+  }
+  for (const q of exp.quiz.questions) {
+    check(`quiz.${q.id}.prompt`, q.prompt, 18);
+    for (const o of q.options) check(`quiz.${q.id}.${o.id}`, o.text, 18);
+  }
+  assert.deepEqual(bad, [], bad.join('\n'));
 });

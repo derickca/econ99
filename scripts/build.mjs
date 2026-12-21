@@ -12,6 +12,7 @@ const out = process.env.EA_OUT_DIR || path.join(repo, 'site');
 const BASE = (process.env.EA_BASE_URL || 'https://econ99.certifiable.media').replace(/\/$/, '');
 
 const data = JSON.parse(fs.readFileSync(path.join(repo, 'data/catalog.json'), 'utf8'));
+const exploreData = JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'));
 const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'design-system/tokens.json'), 'utf8'));
 
 const esc = s => String(s)
@@ -29,6 +30,7 @@ const shortTitle = (s, n = 30) => {
 
 const familyById = Object.fromEntries(data.families.map(f => [f.id, f]));
 const modelBySlug = Object.fromEntries(data.models.map(m => [m.slug, m]));
+const presetById = Object.fromEntries(exploreData.presets.map(p => [p.id, p]));
 const modelsByFamily = Object.fromEntries(data.families.map(f => [f.id, []]));
 for (const m of data.models) {
   if (!modelsByFamily[m.family]) throw new Error(`Unknown family "${m.family}" on model "${m.slug}"`);
@@ -38,8 +40,6 @@ for (const m of data.models) {
 const STATUS_ORDER = { failed: 0, ended: 1, mixed: 2, active: 3 };
 const sortedCases = [...data.cases].sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || a.title.localeCompare(b.title));
 
-// Balanced display order for the Real World gallery so the opening screen shows
-// thriving systems alongside strained and failed/ended experiments instead of 20 straight collapses.
 const balancedCases = (() => {
   const buckets = {
     active: sortedCases.filter(c => c.status === 'active'),
@@ -62,24 +62,13 @@ const casesByFamily = Object.fromEntries(data.families.map(f => [f.id, []]));
 const casesByModel = Object.fromEntries(data.models.map(m => [m.slug, []]));
 const caseBySlug = Object.fromEntries(sortedCases.map(c => [c.slug, c]));
 for (const c of sortedCases) {
-  for (const fid of c.families) {
+  for (const fid of (c.families || [])) {
     if (!casesByFamily[fid]) throw new Error(`Unknown family "${fid}" on case "${c.slug}"`);
     casesByFamily[fid].push(c);
   }
   for (const mslug of (c.models || [])) {
     if (!casesByModel[mslug]) throw new Error(`Unknown model "${mslug}" on case "${c.slug}"`);
     casesByModel[mslug].push(c);
-  }
-}
-
-const debatesByFamily = Object.fromEntries(data.families.map(f => [f.id, []]));
-const debatesByCase = Object.fromEntries(sortedCases.map(c => [c.slug, []]));
-for (const d of data.debates) {
-  for (const fid of d.families) {
-    if (debatesByFamily[fid]) debatesByFamily[fid].push(d);
-  }
-  for (const cslug of (d.cases || [])) {
-    if (debatesByCase[cslug]) debatesByCase[cslug].push(d);
   }
 }
 
@@ -112,10 +101,9 @@ const rawCss = fs.readFileSync(path.join(repo, 'site-src/site.css'), 'utf8')
 const cssHref = writeHashed('site', 'css', rawCss);
 const themeSrc = writeHashed('theme', 'js', fs.readFileSync(path.join(repo, 'site-src/theme.js'), 'utf8'));
 const startSrc = writeHashed('start', 'js', fs.readFileSync(path.join(repo, 'site-src/start.js'), 'utf8'));
-const homeSrc = writeHashed('home', 'js', fs.readFileSync(path.join(repo, 'site-src/home.js'), 'utf8'));
-const casesSrc = writeHashed('cases', 'js', fs.readFileSync(path.join(repo, 'site-src/cases.js'), 'utf8'));
-const debatesSrc = writeHashed('debates', 'js', fs.readFileSync(path.join(repo, 'site-src/debates.js'), 'utf8'));
-const mapSrc = writeHashed('map', 'js', fs.readFileSync(path.join(repo, 'site-src/map.js'), 'utf8'));
+const exploreSrc = writeHashed('explore', 'js', fs.readFileSync(path.join(repo, 'site-src/explore.js'), 'utf8'));
+const storiesSrc = writeHashed('stories', 'js', fs.readFileSync(path.join(repo, 'site-src/stories.js'), 'utf8'));
+const quizSrc = writeHashed('quiz', 'js', fs.readFileSync(path.join(repo, 'site-src/quiz.js'), 'utf8'));
 
 // Icons, manifest, and 1200x630 splash (EV-PAGE-6..12)
 const GROUND = tokens.color.tokens.find(t => t.name === 'ground').value.light;
@@ -164,10 +152,9 @@ fs.writeFileSync(path.join(out, 'og/splash.png'), splashPng());
 const HEADER_MARK = `<span class="mark"><span class="on-light">${markSvgString('light')}</span><span class="on-dark">${markSvgString('dark')}</span></span>`;
 const TABS = [
   ['/', 'Start'],
-  ['/models/', 'Systems'],
+  ['/explore/', 'Explore'],
   ['/cases/', 'Stories'],
-  ['/debates/', 'Debates'],
-  ['/map/', 'Compare'],
+  ['/quiz/', 'Quiz'],
 ];
 
 const urls = [];
@@ -276,7 +263,7 @@ ${script ? `<script src="${script}"></script>` : ''}
 const START_QUESTIONS = [
   {
     label: 'How do we keep housing affordable?',
-    picks: ['basic-services', 'land-wealth'],
+    picks: ['nordic-mixed', 'land-wealth'],
     paragraphs: [
       'Build homes at cost so rent only pays for building and repairs.',
       'Keeping land public also stops buyers from flipping homes for quick profit.',
@@ -300,7 +287,7 @@ const START_QUESTIONS = [
   },
   {
     label: 'Could an economy work without prices?',
-    picks: ['democratic-planning', 'open-collaboration'],
+    picks: ['democratic-planning', 'shared-commons'],
     paragraphs: [
       'Parts of it already do, like public libraries and Wikipedia.',
       'Even giant companies move goods between their own stores without prices.',
@@ -308,7 +295,7 @@ const START_QUESTIONS = [
   },
   {
     label: 'Who pays for childcare and eldercare?',
-    picks: ['care-centered', 'basic-services'],
+    picks: ['care-centered', 'nordic-mixed'],
     paragraphs: [
       'Today, families do most of this care for free or pay steep bills.',
       'Cities can fund local care centers, or neighbors can trade hours of help.',
@@ -316,7 +303,7 @@ const START_QUESTIONS = [
   },
   {
     label: 'Who shares the profits from AI?',
-    picks: ['automated-dividends', 'community-finance'],
+    picks: ['automated-dividends', 'land-wealth'],
     paragraphs: [
       'Right now, those profits go mostly to the owners of big AI companies.',
       'Instead, a public fund could own a slice of them and send everyone yearly checks.',
@@ -336,13 +323,12 @@ function renderParagraphs(text) {
 function buildStart() {
   const startPayload = {
     questions: START_QUESTIONS,
-    families: data.families.map(f => ({
-      id: f.id,
-      title: f.title,
-      short: f.short,
-      oneLine: f.oneLine,
-      example: f.example,
-      scores: f.scores,
+    presets: exploreData.presets.map(p => ({
+      id: p.id,
+      title: p.title,
+      short: p.short,
+      tagline: p.tagline,
+      blocks: p.blocks,
     })),
   };
 
@@ -351,10 +337,10 @@ function buildStart() {
   ).join('');
 
   const noScriptLinks = START_QUESTIONS.map(q =>
-    `<li class="src-item"><strong>${esc(q.label)}</strong>${q.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}<p>${q.picks.map(fid => `<a href="/family/${fid}/">${esc(familyById[fid].title)}</a>`).join(' · ')}</p></li>`
+    `<li class="src-item"><strong>${esc(q.label)}</strong>${q.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}<p>${q.picks.map(pid => `<a href="/explore/?left=capitalism&amp;right=${pid}">${esc(presetById[pid].title)}</a>`).join(' · ')}</p></li>`
   ).join('');
 
-  const body = `<div class="col">
+  const body = `<div>
     <h1>How should we run our economy?</h1>
     <p class="lede">Don’t get stuck on capitalism versus communism, when the real choices are more exciting! Explore how societies can organize ownership, work, housing and care.</p>
   </div>
@@ -370,7 +356,7 @@ function buildStart() {
 
   <section class="group-block" id="capitalism-baseline">
     <h2>Flip the rules of capitalism</h2>
-    <p class="muted">Tap any rule to see systems that change it.</p>
+    <p class="muted">Tap any rule to see models that change it.</p>
     <div class="facts-dl">
       <button type="button" class="rule-btn" data-rule-flip="ownership" aria-pressed="false">
         <div class="rule-btn-top"><div class="fact-head" style="margin:0"><span class="step-num">01</span><span class="fact-label">Ownership</span></div><span class="rule-state" data-rule-state>Standard</span></div>
@@ -390,13 +376,13 @@ function buildStart() {
       </button>
     </div>
     <div id="rule-flip-result" class="question-result hidden" aria-live="polite"></div>
-    <p class="muted" style="margin-top:0.85rem"><a href="/about/#capitalism-baseline">Why capitalism spread (and where we already break its rules) →</a></p>
+    <p class="muted" style="margin-top:0.5rem"><a class="card-link" href="/about/#capitalism-baseline">Why capitalism spread (and where we already break its rules) →</a></p>
   </section>
 
   <div class="cta-bar">
-    <a class="btn primary" href="/models/">Explore all systems →</a>
-    <a class="btn" href="/map/">Compare systems →</a>
-    <button type="button" class="btn jsonly" id="start-surprise">Surprise me ↻</button>
+    <a class="btn primary" href="/explore/">Explore models →</a>
+    <a class="btn" href="/quiz/">Take the quiz →</a>
+    <a class="btn" href="/cases/">Read stories →</a>
   </div>
   <script type="application/json" id="start-data">${JSON.stringify(startPayload).replace(/<\/script/gi, '<\\/script')}</script>`;
 
@@ -410,88 +396,299 @@ function buildStart() {
   }));
 }
 
-// 1B. SYSTEMS DIRECTORY (/models/)
-function buildModelsDirectory() {
-  const groupHtml = data.groups.map(g => {
-    const fams = data.families.filter(f => f.group === g.id);
-    const cards = fams.map(f => {
-      const ms = modelsByFamily[f.id];
-      const cs = casesByFamily[f.id];
-      const haystack = [f.title, f.oneLine, f.example, f.formalTerms, ...ms.map(m => `${m.title} ${m.mechanism} ${m.originators}`)].join(' ');
-      const miniModels = ms.map(m => ({ s: m.slug, t: m.title, h: `${m.mechanism} ${m.originators}` }));
-      const dotClass = f.shape === 'speculative' ? 'dot speculative' : `dot ${f.shape} ${f.group}`;
-      return `<article class="card" data-family-card data-haystack="${esc(haystack)}" data-models="${esc(JSON.stringify(miniModels))}">
-        <div>
-          <div class="card-title-row"><span class="${dotClass}" aria-hidden="true"></span><h3><a class="card-heading-link" href="/family/${f.id}/">${esc(f.title)}</a></h3></div>
-          <p>${esc(f.oneLine)}</p>
-          <p class="quote-bar">${esc(f.example)}</p>
-          <div class="model-matches hidden" data-model-matches></div>
-        </div>
-        <div class="card-foot">
-          <span class="muted">${ms.length} models · ${cs.length} stories</span>
-          <a class="card-link" href="/family/${f.id}/">${esc(f.short)} →</a>
-        </div>
-      </article>`;
-    }).join('');
-    return `<section class="group-block" data-group-block>
-      <div class="group-head">
-        <h2>${esc(g.title)}</h2>
-        <p class="muted">${esc(g.desc)}</p>
-      </div>
-      <div class="grid-3">${cards}</div>
-    </section>`;
-  }).join('');
+// 2. EXPLORE PAGE (/explore/) — Head-to-Head + Customize + Local Save
+function buildExplore() {
+  const optMap = Object.fromEntries(
+    exploreData.blocks.map(b => [b.id, Object.fromEntries(b.options.map(o => [o.id, o]))])
+  );
+  const left = presetById[exploreData.defaultLeft];
+  const right = presetById[exploreData.defaultRight];
 
-  const allModelsHtml = data.models.map(m => {
-    const f = familyById[m.family];
-    const hay = `${m.title} ${m.mechanism} ${m.originators} ${m.maturity} ${f.title}`;
-    return `<article class="card" data-model-card data-href="/model/${m.slug}/" data-haystack="${esc(hay)}">
+  const renderFallbackSide = (m, other) => `<section class="model-col">
+    <div class="model-col-head">
+      <h2>${esc(m.title)}</h2>
+      <p class="model-tagline">${esc(m.tagline)}</p>
+      <p><a class="card-link" href="/cases/?model=${esc(m.id)}">Stories →</a></p>
+    </div>
+    <div class="blocks-list">
+      ${exploreData.blocks.map(blk => {
+        const opt = optMap[blk.id][m.blocks[blk.id]];
+        const isDiff = m.blocks[blk.id] !== other.blocks[blk.id];
+        return `<div class="block-row${isDiff ? ' is-diff' : ''}">
+          <div class="block-head"><span class="block-name">${esc(blk.label)}</span><span class="${isDiff ? 'diff-pill' : 'same-pill'}">${isDiff ? 'Different' : 'Same'}</span></div>
+          <div class="block-val">${esc(opt.label)}</div>
+          <p class="muted block-desc">${esc(opt.summary)}</p>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="procon-grid">
+      <div class="procon-box is-pro"><h3>What works well</h3><ul>${m.wins.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
+      <div class="procon-box is-con"><h3>What can go wrong</h3><ul>${m.risks.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+    </div>
+  </section>`;
+
+  const payload = {
+    defaultLeft: exploreData.defaultLeft,
+    defaultRight: exploreData.defaultRight,
+    blocks: exploreData.blocks,
+    presets: exploreData.presets.map(p => ({
+      id: p.id,
+      title: p.title,
+      short: p.short,
+      tagline: p.tagline,
+      blocks: p.blocks,
+      wins: p.wins,
+      risks: p.risks,
+    })),
+  };
+
+  const body = `<div>
+    <h1>Explore</h1>
+    <p class="lede">Put two economic models side by side. Change either side in two taps, edit the building blocks, or save your own mix.</p>
+  </div>
+  <div id="explore-app">
+    <div class="explore-grid">
+      ${renderFallbackSide(left, right)}
+      ${renderFallbackSide(right, left)}
+    </div>
+  </div>
+  <script type="application/json" id="explore-data">${JSON.stringify(payload).replace(/<\/script/gi, '<\\/script')}</script>`;
+
+  writePage('/explore/', layout({
+    title: 'Explore',
+    desc: 'Compare Standard Capitalism side by side against Democratic Socialism or any other economic model, edit building blocks, and save custom mixes.',
+    url: '/explore/',
+    body,
+    current: '/explore/',
+    script: exploreSrc,
+  }));
+}
+
+// 3. STORIES PAGE (/cases/) & INDIVIDUAL STORY PAGES (/case/<slug>/)
+function buildCases() {
+  const defaultModel = presetById[exploreData.defaultStoriesModel];
+  const renderStoryCard = c => `<article class="card">
+    <div>
+      <p class="meta-line">${esc(c.where)} · ${esc(c.years)}</p>
+      <p>${statusPill(c)}</p>
+      <h3><a class="card-heading-link" href="/case/${c.slug}/">${esc(c.title)}</a></h3>
+      <p>${esc(c.summary)}</p>
+    </div>
+    <div class="card-foot"><a class="card-link" href="/case/${c.slug}/">Read full story →</a></div>
+  </article>`;
+
+  const goodDefaultHtml = defaultModel.goodStories.map(s => caseBySlug[s]).filter(Boolean).map(renderStoryCard).join('');
+  const hardDefaultHtml = defaultModel.hardStories.map(s => caseBySlug[s]).filter(Boolean).map(renderStoryCard).join('');
+
+  const archiveCards = balancedCases.map(c => {
+    const fams = (c.families || []).map(id => familyById[id]?.short || id).join(', ');
+    const hay = `${c.title} ${c.where} ${c.region} ${c.topic} ${c.statusNote} ${c.summary} ${fams}`;
+    return `<article class="card" data-archive-card data-haystack="${esc(hay)}">
       <div>
-        <p class="meta-line"><a href="/family/${f.id}/">${esc(f.short)}</a> · ${esc(m.maturity)}</p>
-        <h3><a class="card-heading-link" href="/model/${m.slug}/">${esc(m.title)}</a></h3>
-        <p>${esc(m.mechanism)}</p>
+        <p class="meta-line">${esc(c.where)} · ${esc(c.years)}</p>
+        <p>${statusPill(c)}</p>
+        <h3><a class="card-heading-link" href="/case/${c.slug}/">${esc(c.title)}</a></h3>
+        <p>${esc(c.summary)}</p>
       </div>
       <div class="card-foot">
-        <a class="card-link" href="/model/${m.slug}/">Read model →</a>
+        <a class="card-link" href="/case/${c.slug}/">Read full story →</a>
       </div>
     </article>`;
   }).join('');
 
-  const body = `<div class="col">
-    <h1>Systems</h1>
-    <p class="lede">How societies organize work, land, money, and care—from market tweaks to life beyond prices.</p>
-  </div>
-  <div class="search-bar jsonly jsonly-flex">
-    <div class="seg" role="group" aria-label="Browse view">
-      <button type="button" data-systems-view="families" aria-pressed="true">By family</button>
-      <button type="button" data-systems-view="models" aria-pressed="false">All models</button>
-    </div>
-    <label class="sr" for="home-search">Search systems or models</label>
-    <input class="input" id="home-search" type="search" placeholder="Search systems or models..." autocomplete="off">
-    <button type="button" class="btn" id="systems-surprise">Surprise me ↻</button>
-    <span class="muted" id="home-search-status" aria-live="polite"></span>
-  </div>
-  ${shapeLegendHtml()}
-  <p id="home-search-empty" class="panel hidden">Nothing matches that search. Clear the filter to browse all systems.</p>
-  <div id="view-families">${groupHtml}</div>
-  <div id="view-all-models" class="grid-3 hidden">${allModelsHtml}</div>`;
+  const payload = {
+    defaultModel: exploreData.defaultStoriesModel,
+    presets: exploreData.presets.map(p => ({
+      id: p.id,
+      title: p.title,
+      short: p.short,
+      tagline: p.tagline,
+      goodStories: p.goodStories,
+      hardStories: p.hardStories,
+    })),
+    cases: sortedCases.map(c => ({
+      slug: c.slug,
+      title: c.title,
+      where: c.where,
+      years: c.years,
+      status: c.status,
+      statusNote: c.statusNote,
+      summary: c.summary,
+    })),
+  };
 
-  writePage('/models/', layout({
-    title: 'Systems',
-    desc: `${data.siteName} — browse economic families and individual models for organizing work, land, money, and care alongside standard capitalism.`,
-    url: '/models/',
+  const body = `<div>
+    <h1>Stories</h1>
+    <p class="lede">Pick an economic model to see real places where it worked well and where it struggled.</p>
+  </div>
+
+  <div class="panel">
+    <div class="picker-bar" style="margin:0 0 0.5rem">
+      <label class="picker-label" for="stories-model">Stories about</label>
+      <select class="select model-select" id="stories-model" style="flex:0 1 auto">
+        ${exploreData.presets.map(p => `<option value="${esc(p.id)}"${p.id === defaultModel.id ? ' selected' : ''}>${esc(p.title)}</option>`).join('')}
+      </select>
+      <a class="btn" id="stories-explore-link" href="/explore/?left=capitalism&amp;right=democratic-socialism">Compare Capitalism in Explore →</a>
+    </div>
+    <p class="muted" id="stories-tagline" style="margin:0">${esc(defaultModel.tagline)}</p>
+  </div>
+
+  <div class="stories-columns">
+    <section class="stories-col" aria-label="Where it worked well">
+      <h2 class="stories-col-head is-good">Where it worked well</h2>
+      <div id="stories-good" class="stories-col">${goodDefaultHtml}</div>
+    </section>
+    <section class="stories-col" aria-label="Where it struggled or failed">
+      <h2 class="stories-col-head is-hard">Where it struggled or failed</h2>
+      <div id="stories-hard" class="stories-col">${hardDefaultHtml}</div>
+    </section>
+  </div>
+
+  <section class="group-block">
+    <div class="action-row">
+      <button type="button" class="btn jsonly" id="stories-toggle-all" aria-expanded="false">Browse all stories (${sortedCases.length})</button>
+    </div>
+    <div id="stories-all-panel" class="hidden" style="margin-top:1.25rem">
+      <div class="search-bar" style="margin-top:0">
+        <label class="sr" for="stories-all-search">Search all stories</label>
+        <input class="input" id="stories-all-search" type="search" placeholder="Search places or stories..." autocomplete="off">
+        <span class="muted" id="stories-all-status" aria-live="polite"></span>
+      </div>
+      <div class="grid-2">${archiveCards}</div>
+    </div>
+  </section>
+  <script type="application/json" id="stories-data">${JSON.stringify(payload).replace(/<\/script/gi, '<\\/script')}</script>`;
+
+  writePage('/cases/', layout({
+    title: 'Stories',
+    desc: 'Pick any economic model to explore real-world wins and struggles—including Standard Capitalism, Democratic Socialism, and worker co-ops.',
+    url: '/cases/',
     body,
-    current: '/models/',
-    script: homeSrc,
+    current: '/cases/',
+    script: storiesSrc,
+  }));
+
+  for (const c of sortedCases) {
+    const fams = (c.families || []).map(id => familyById[id]).filter(Boolean);
+    const mods = (c.models || []).map(slug => modelBySlug[slug]).filter(Boolean);
+    const matchingPresets = exploreData.presets.filter(
+      p => p.goodStories.includes(c.slug) || p.hardStories.includes(c.slug)
+    );
+    const related = balancedCases
+      .filter(o => o.slug !== c.slug && (
+        (c.families || []).some(fid => (o.families || []).includes(fid)) ||
+        (c.exploreModels || []).some(mid => (o.exploreModels || []).includes(mid))
+      ))
+      .slice(0, 4);
+
+    const modelLinksHtml = matchingPresets.length
+      ? matchingPresets.map(p => `<a href="/explore/?left=capitalism&amp;right=${esc(p.id === 'capitalism' ? 'democratic-socialism' : p.id)}">${esc(p.title)}</a>`).join(' · ')
+      : fams.map(f => `<a href="/family/${f.id}/">${esc(f.title)}</a>`).join(' · ');
+
+    const caseBody = `${breadcrumbs([{ label: 'Stories', href: '/cases/' }, { label: c.title }])}
+    <div>
+      <p class="meta-line">${esc(c.where)} · ${esc(c.years)} · ${esc(c.topic)}</p>
+      <p>${statusPill(c)}</p>
+      <h1>${esc(c.title)}</h1>
+      <p class="lede">${esc(c.summary)}</p>
+    </div>
+
+    <div class="grid-2 group-block">
+      <div class="panel">
+        <h2>What worked</h2>
+        <p>${esc(c.worked)}</p>
+      </div>
+      <div class="panel">
+        <h2>The catch</h2>
+        <p>${esc(c.catch)}</p>
+      </div>
+    </div>
+
+    <div class="facts-dl">
+      <div class="fact-box">
+        <div class="fact-label">Explore this model</div>
+        <p>${modelLinksHtml || '<a href="/explore/">Open Explore →</a>'}</p>
+        ${mods.length ? `<p class="muted">Deeper models: ${mods.map(m => `<a href="/model/${m.slug}/">${esc(m.title)}</a>`).join(' · ')}</p>` : ''}
+      </div>
+      <div class="fact-box">
+        <div class="fact-label">Verified source</div>
+        <p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceName)}</a></p>
+      </div>
+    </div>
+
+    ${related.length ? `<section class="group-block">
+      <h2>More related stories</h2>
+      <div class="grid-2">
+        ${related.map(r => `<article class="card">
+          <div>
+            <p class="meta-line">${esc(r.where)} · ${esc(r.years)}</p>
+            <p>${statusPill(r)}</p>
+            <h3><a class="card-heading-link" href="/case/${r.slug}/">${esc(r.title)}</a></h3>
+            <p>${esc(r.summary)}</p>
+          </div>
+          <div class="card-foot"><a class="card-link" href="/case/${r.slug}/">Read full story →</a></div>
+        </article>`).join('')}
+      </div>
+    </section>` : ''}`;
+
+    writePage(`/case/${c.slug}/`, layout({
+      title: c.title,
+      desc: `${c.statusNote} (${c.where}, ${c.years}): ${c.summary}`,
+      url: `/case/${c.slug}/`,
+      body: caseBody,
+      current: '/cases/',
+    }));
+  }
+}
+
+// 4. QUIZ PAGE (/quiz/) — "Where do you stand?"
+function buildQuiz() {
+  const payload = {
+    questions: exploreData.quiz.questions,
+    blocks: exploreData.blocks.map(b => ({
+      id: b.id,
+      label: b.label,
+      options: b.options.map(o => ({ id: o.id, label: o.label })),
+    })),
+    presets: exploreData.presets.map(p => ({
+      id: p.id,
+      title: p.title,
+      short: p.short,
+      tagline: p.tagline,
+      inQuiz: Boolean(p.inQuiz),
+      quizBlurb: p.quizBlurb,
+      blocks: p.blocks,
+    })),
+  };
+
+  const body = `<div>
+    <h1>${esc(exploreData.quiz.title)}</h1>
+    <p class="lede">${esc(exploreData.quiz.lede)}</p>
+  </div>
+  <div id="quiz-app">
+    <noscript>
+      <div class="panel">
+        <p>Turn on JavaScript to take the interactive quiz, or compare models directly in <a href="/explore/">Explore</a>.</p>
+      </div>
+    </noscript>
+  </div>
+  <script type="application/json" id="quiz-data">${JSON.stringify(payload).replace(/<\/script/gi, '<\\/script')}</script>`;
+
+  writePage('/quiz/', layout({
+    title: 'Quiz',
+    desc: 'Answer seven fair economic trade-offs to discover which economic model matches your instincts and compare it against Standard Capitalism.',
+    url: '/quiz/',
+    body,
+    current: '/quiz/',
+    script: quizSrc,
   }));
 }
 
-// 2. FAMILY PAGES (/family/<slug>/)
+// 5. DEEP REFERENCE FAMILY PAGES (/family/<slug>/)
 function buildFamilies() {
   for (const f of data.families) {
     const ms = modelsByFamily[f.id];
     const cs = casesByFamily[f.id];
-    const ds = debatesByFamily[f.id];
     const group = data.groups.find(g => g.id === f.group);
 
     const modelCards = ms.map(m => `<article class="card">
@@ -513,25 +710,21 @@ function buildFamilies() {
         <p>${esc(c.summary)}</p>
       </div>
       <div class="card-foot">
-        <a class="card-link" href="/case/${c.slug}/">Read story →</a>
+        <a class="card-link" href="/case/${c.slug}/">Read full story →</a>
       </div>
     </article>`).join('');
 
-    const debateLinks = ds.length ? `<section class="group-block">
-      <h2>Related debates</h2>
-      <ul class="list-clean">
-        ${ds.map(d => `<li class="src-item"><a href="/debates/#${d.slug}">${esc(d.title)}</a></li>`).join('')}
-      </ul>
-    </section>` : '';
+    const exploreMatch = exploreData.presets.find(p => (p.familyIds || []).includes(f.id));
+    const exploreHref = exploreMatch ? `/explore/?left=capitalism&amp;right=${exploreMatch.id}` : '/explore/';
 
-    const body = `${breadcrumbs([{ label: 'Systems', href: '/models/' }, { label: f.title }])}
-    <div class="col">
+    const body = `${breadcrumbs([{ label: 'Explore', href: '/explore/' }, { label: f.title }])}
+    <div>
       <p class="meta-line">${esc(group.title)}</p>
       <h1>${esc(f.title)}</h1>
       <p class="lede">${esc(f.oneLine)}</p>
       <div class="action-row">
-        <a class="btn" href="/map/?pick=${f.id}">Plot on Compare →</a>
-        <a class="btn" href="/cases/?family=${f.id}">Filter Stories →</a>
+        <a class="btn primary" href="${exploreHref}">Compare vs. Capitalism →</a>
+        <a class="btn" href="/cases/?model=${esc(exploreMatch ? exploreMatch.id : 'capitalism')}">See Stories →</a>
       </div>
     </div>
 
@@ -574,9 +767,7 @@ function buildFamilies() {
       <div class="grid-2">${caseCards}</div>
     </section>
 
-    ${debateLinks}
-
-    <section class="group-block col">
+    <section class="group-block">
       <h2>What economists call this</h2>
       <p class="muted">${esc(f.formalTerms)}</p>
     </section>`;
@@ -586,12 +777,12 @@ function buildFamilies() {
       desc: f.oneLine,
       url: `/family/${f.id}/`,
       body,
-      current: '/models/',
+      current: '/explore/',
     }));
   }
 }
 
-// 3. INDIVIDUAL MODEL PAGES (/model/<slug>/)
+// 6. INDIVIDUAL MODEL PAGES (/model/<slug>/)
 function buildModels() {
   for (const m of data.models) {
     const f = familyById[m.family];
@@ -609,7 +800,7 @@ function buildModels() {
                 <h3><a class="card-heading-link" href="/case/${c.slug}/">${esc(c.title)}</a></h3>
                 <p>${esc(c.summary)}</p>
               </div>
-              <div class="card-foot"><a class="card-link" href="/case/${c.slug}/">Read story →</a></div>
+              <div class="card-foot"><a class="card-link" href="/case/${c.slug}/">Read full story →</a></div>
             </article>`).join('')}
           </div>
         </section>`
@@ -619,11 +810,11 @@ function buildModels() {
         </section>`;
 
     const body = `${breadcrumbs([
-      { label: 'Systems', href: '/models/' },
+      { label: 'Explore', href: '/explore/' },
       { label: f.title, href: `/family/${f.id}/` },
       { label: m.title },
     ])}
-    <div class="col">
+    <div>
       <p class="meta-line">Family: <a href="/family/${f.id}/">${esc(f.title)}</a> · ${esc(m.maturity)}</p>
       <h1>${esc(m.title)}</h1>
     </div>
@@ -650,361 +841,9 @@ function buildModels() {
       desc: `${m.mechanism} (${f.title}).`,
       url: `/model/${m.slug}/`,
       body,
-      current: '/models/',
+      current: '/explore/',
     }));
   }
-}
-
-// 4. REAL WORLD DIRECTORY (/cases/) & INDIVIDUAL CASE PAGES (/case/<slug>/)
-function buildCases() {
-  const counts = {
-    all: sortedCases.length,
-    failed: sortedCases.filter(c => c.status === 'failed').length,
-    ended: sortedCases.filter(c => c.status === 'ended').length,
-    mixed: sortedCases.filter(c => c.status === 'mixed').length,
-    active: sortedCases.filter(c => c.status === 'active').length,
-  };
-  const regions = [...new Set(sortedCases.map(c => c.region))].sort();
-  const topics = [...new Set(sortedCases.map(c => c.topic))].sort();
-
-  const cards = balancedCases.map(c => {
-    const fams = c.families.map(id => familyById[id]?.short || id).join(', ');
-    const hay = `${c.title} ${c.where} ${c.region} ${c.topic} ${c.statusNote} ${c.summary} ${fams}`;
-    return `<article class="card" data-case-card data-href="/case/${c.slug}/" data-status="${c.status}" data-families="${esc(c.families.join(','))}" data-region="${esc(c.region)}" data-topic="${esc(c.topic)}" data-haystack="${esc(hay)}">
-      <div>
-        <p class="meta-line">${esc(c.where)} · ${esc(c.years)}</p>
-        <p>${statusPill(c)}</p>
-        <h3><a class="card-heading-link" href="/case/${c.slug}/">${esc(c.title)}</a></h3>
-        <p>${esc(c.summary)}</p>
-      </div>
-      <div class="card-foot">
-        <span class="muted">${esc(fams)}</span>
-        <a class="card-link" href="/case/${c.slug}/">Read story →</a>
-      </div>
-    </article>`;
-  }).join('');
-
-  const body = `<div class="col">
-    <h1>Stories</h1>
-    <p class="lede">What happened when cities, villages, and countries actually tried these ideas.</p>
-  </div>
-  <div class="panel jsonly">
-    <div class="chips" role="group" aria-label="Filter by outcome (worst to best)">
-      <button class="chip" type="button" data-filter-status="all" aria-pressed="true">All (${counts.all})</button>
-      <button class="chip" type="button" data-filter-status="failed" aria-pressed="false">Failed (${counts.failed})</button>
-      <button class="chip" type="button" data-filter-status="ended" aria-pressed="false">Ended (${counts.ended})</button>
-      <button class="chip" type="button" data-filter-status="mixed" aria-pressed="false">Mixed (${counts.mixed})</button>
-      <button class="chip" type="button" data-filter-status="active" aria-pressed="false">Active (${counts.active})</button>
-    </div>
-    <div class="search-bar" style="margin:0.75rem 0 0">
-      <label class="sr" for="cases-search">Search stories</label>
-      <input class="input" id="cases-search" type="search" placeholder="Search places or stories..." autocomplete="off">
-      <label class="sr" for="cases-family">Filter by family</label>
-      <select class="select" id="cases-family">
-        <option value="all">All families</option>
-        ${data.families.map(f => `<option value="${f.id}">${esc(f.short)}</option>`).join('')}
-      </select>
-      <label class="sr" for="cases-topic">Filter by topic</label>
-      <select class="select" id="cases-topic">
-        <option value="all">All topics</option>
-        ${topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
-      </select>
-      <label class="sr" for="cases-region">Filter by region</label>
-      <select class="select" id="cases-region">
-        <option value="all">All regions</option>
-        ${regions.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('')}
-      </select>
-    </div>
-    <div class="action-row">
-      <span class="muted" id="cases-count" aria-live="polite"></span>
-      <button type="button" class="btn" data-cases-reset>Reset filters</button>
-      <button type="button" class="btn" id="cases-surprise">Surprise me ↻</button>
-    </div>
-  </div>
-  <div id="cases-empty" class="panel hidden">
-    <p>No stories match those filters.</p>
-    <button type="button" class="btn" data-cases-reset>Reset filters</button>
-  </div>
-  <div class="grid-2">${cards}</div>
-  <div id="cases-more-wrap" class="pager-bar jsonly hidden">
-    <button type="button" class="btn primary" id="cases-more">Show more</button>
-    <button type="button" class="btn" id="cases-all">Show all</button>
-  </div>`;
-
-  writePage('/cases/', layout({
-    title: 'Stories',
-    desc: 'Real-world stories of cities, cooperatives, commons, and states testing alternatives to standard capitalism—including failures, waitlists, and repeals.',
-    url: '/cases/',
-    body,
-    current: '/cases/',
-    script: casesSrc,
-  }));
-
-  for (const c of sortedCases) {
-    const fams = c.families.map(id => familyById[id]).filter(Boolean);
-    const mods = (c.models || []).map(slug => modelBySlug[slug]).filter(Boolean);
-    const ds = debatesByCase[c.slug] || [];
-    const related = balancedCases.filter(o => o.slug !== c.slug && o.families.some(fid => c.families.includes(fid))).slice(0, 4);
-
-    const caseBody = `${breadcrumbs([{ label: 'Stories', href: '/cases/' }, { label: c.title }])}
-    <div class="col">
-      <p class="meta-line">${esc(c.where)} · ${esc(c.years)} · ${esc(c.topic)}</p>
-      <p>${statusPill(c)}</p>
-      <h1>${esc(c.title)}</h1>
-      <p class="lede">${esc(c.summary)}</p>
-    </div>
-
-    <div class="grid-2 group-block">
-      <div class="panel">
-        <h2>What worked</h2>
-        <p>${esc(c.worked)}</p>
-      </div>
-      <div class="panel">
-        <h2>The catch</h2>
-        <p>${esc(c.catch)}</p>
-      </div>
-    </div>
-
-    <div class="facts-dl">
-      <div class="fact-box">
-        <div class="fact-label">Related systems</div>
-        <p>${fams.map(f => `<a href="/family/${f.id}/">${esc(f.title)}</a>`).join(' · ')}</p>
-        ${mods.length ? `<p class="muted">Models: ${mods.map(m => `<a href="/model/${m.slug}/">${esc(m.title)}</a>`).join(' · ')}</p>` : ''}
-      </div>
-      <div class="fact-box">
-        <div class="fact-label">Verified source</div>
-        <p><a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceName)}</a></p>
-      </div>
-    </div>
-
-    ${ds.length ? `<section class="group-block">
-      <h2>Debates where this story comes up</h2>
-      <ul class="list-clean">
-        ${ds.map(d => `<li class="src-item"><a href="/debates/#${d.slug}">${esc(d.title)}</a></li>`).join('')}
-      </ul>
-    </section>` : ''}
-
-    ${related.length ? `<section class="group-block">
-      <h2>More stories in this family</h2>
-      <div class="grid-2">
-        ${related.map(r => `<article class="card">
-          <div>
-            <p class="meta-line">${esc(r.where)} · ${esc(r.years)}</p>
-            <p>${statusPill(r)}</p>
-            <h3><a class="card-heading-link" href="/case/${r.slug}/">${esc(r.title)}</a></h3>
-            <p>${esc(r.summary)}</p>
-          </div>
-          <div class="card-foot"><a class="card-link" href="/case/${r.slug}/">Read story →</a></div>
-        </article>`).join('')}
-      </div>
-    </section>` : ''}`;
-
-    writePage(`/case/${c.slug}/`, layout({
-      title: c.title,
-      desc: `${c.statusNote} (${c.where}, ${c.years}): ${c.summary}`,
-      url: `/case/${c.slug}/`,
-      body: caseBody,
-      current: '/cases/',
-    }));
-  }
-}
-
-// 5. DEBATES PAGE (/debates/)
-function buildDebates() {
-  const payload = {
-    total: data.debates.length,
-    families: data.families.map(f => ({ id: f.id, title: f.title, oneLine: f.oneLine })),
-  };
-
-  const blocks = data.debates.map(d => {
-    const fams = d.families.map(id => familyById[id]).filter(Boolean);
-    const storyPills = (d.cases || []).map(slug => caseBySlug[slug]).filter(Boolean).map(c =>
-      `<a class="story-pill" href="/case/${c.slug}/">${esc(c.title)}</a>`
-    ).join('');
-
-    return `<article class="panel" id="${esc(d.slug)}">
-      <h2>${esc(d.title)}</h2>
-      <div class="grid-2">
-        <div class="fact-box">
-          <div class="fact-label">${esc(d.sideA.stance)}</div>
-          <p>${esc(d.sideA.text)}</p>
-          <p class="debate-voices">Key voices: ${esc(d.sideA.label)}</p>
-        </div>
-        <div class="fact-box">
-          <div class="fact-label">${esc(d.sideB.stance)}</div>
-          <p>${esc(d.sideB.text)}</p>
-          <p class="debate-voices">Key voices: ${esc(d.sideB.label)}</p>
-        </div>
-      </div>
-      <p style="margin-top:1rem"><strong>What we still don’t know:</strong> ${esc(d.openQuestion)}</p>
-      ${storyPills ? `<div class="story-row"><span class="muted">Real-world stories:</span> ${storyPills}</div>` : ''}
-      <p class="muted">Systems involved: ${fams.map(f => `<a href="/family/${f.id}/">${esc(f.title)}</a>`).join(' · ')}</p>
-      <div class="debate-lean jsonly jsonly-flex">
-        <span class="muted">Where do you lean?</span>
-        <div class="chips" style="margin:0" role="group" aria-label="Your view on ${esc(d.title)}">
-          <button type="button" class="chip" data-debate-slug="${esc(d.slug)}" data-debate-pick="a" aria-pressed="false">Lean first side</button>
-          <button type="button" class="chip" data-debate-slug="${esc(d.slug)}" data-debate-pick="mix" aria-pressed="false">Mix both</button>
-          <button type="button" class="chip" data-debate-slug="${esc(d.slug)}" data-debate-pick="b" aria-pressed="false">Lean second side</button>
-        </div>
-      </div>
-    </article>`;
-  }).join('');
-
-  const body = `<div class="col">
-    <h1>Debates</h1>
-    <p class="lede">Big questions with real evidence on both sides. Tap where you lean.</p>
-  </div>
-  <div id="debate-summary" class="question-result hidden" aria-live="polite" style="margin-bottom:1.5rem"></div>
-  ${blocks}
-  <script type="application/json" id="debates-data">${JSON.stringify(payload).replace(/<\/script/gi, '<\\/script')}</script>`;
-
-  writePage('/debates/', layout({
-    title: 'Debates',
-    desc: 'Open economic debates with plain-English positions, named scholars on both sides, and real-world counterexamples.',
-    url: '/debates/',
-    body,
-    current: '/debates/',
-    script: debatesSrc,
-  }));
-}
-
-// 6. COMPARE PAGE (/map/)
-function buildMap() {
-  const payload = {
-    axes: data.axes,
-    baseline: data.baseline,
-    families: data.families.map(f => ({
-      id: f.id,
-      title: f.title,
-      short: f.short,
-      group: f.group,
-      shape: f.shape,
-      oneLine: f.oneLine,
-      example: f.example,
-      scores: f.scores,
-      modelCount: modelsByFamily[f.id].length,
-    })),
-  };
-
-  const pad = { l: 56, r: 30, t: 30, b: 56 };
-  const W = 680, H = 440, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-  const sx = v => pad.l + (v / 10) * pw;
-  const sy = v => pad.t + ph - (v / 10) * ph;
-
-  const grid = [0, 2, 4, 6, 8, 10].map(v =>
-    `<line x1="${sx(v)}" y1="${pad.t}" x2="${sx(v)}" y2="${pad.t + ph}" stroke="var(--line)" stroke-width="1" opacity="0.6"/>` +
-    `<line x1="${pad.l}" y1="${sy(v)}" x2="${pad.l + pw}" y2="${sy(v)}" stroke="var(--line)" stroke-width="1" opacity="0.6"/>`
-  ).join('');
-
-  const dotColor = f => f.shape === 'speculative' ? 'var(--dot-spec)' : `var(--dot-${f.group})`;
-  const basePoint = `<g class="plot-point" data-point="${data.baseline.id}" tabindex="0" role="button" aria-label="${esc(data.baseline.title)}" transform="translate(${sx(data.baseline.scores.markets)},${sy(data.baseline.scores.owners)})">
-    <circle class="ring" r="14" fill="none" stroke="var(--gilt)" stroke-width="2"/>
-    <circle r="6" fill="none" stroke="var(--gilt)" stroke-width="2"/>
-    <line x1="-10" y1="0" x2="10" y2="0" stroke="var(--gilt)" stroke-width="1.6"/>
-    <line x1="0" y1="-10" x2="0" y2="10" stroke="var(--gilt)" stroke-width="1.6"/>
-    <text y="-15" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">${esc(data.baseline.title)}</text>
-  </g>`;
-
-  const famPoints = data.families.map(f => {
-    const col = dotColor(f);
-    const marker = f.shape === 'diamond'
-      ? `<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="${col}"/>`
-      : f.shape === 'speculative'
-        ? `<circle r="7" fill="var(--surface)" stroke="${col}" stroke-width="2" stroke-dasharray="3 2"/>`
-        : `<circle r="7" fill="${col}"/>`;
-    return `<g class="plot-point${f.id === 'worker-owned' ? ' is-active' : ''}" data-point="${f.id}" tabindex="0" role="button" aria-label="${esc(f.title)}" transform="translate(${sx(f.scores.markets)},${sy(f.scores.owners)})">
-      <circle class="ring" r="13" fill="none" stroke="${col}" stroke-width="2"/>
-      ${marker}
-      <text y="-14" text-anchor="middle" fill="var(--ink)" font-size="13">${esc(f.short)}</text>
-    </g>`;
-  }).join('');
-
-  const tableRows = [data.baseline, ...data.families].map(item => {
-    const isBase = item.id === data.baseline.id;
-    const labelCell = isBase
-      ? `<strong>${esc(item.title)}</strong>`
-      : `<a href="/family/${item.id}/">${esc(item.title)}</a>`;
-    return `<tr data-row-id="${esc(item.id)}">
-      <td>${labelCell}</td>
-      ${data.axes.map(ax => `<td data-label="${esc(ax.name)}">${item.scores[ax.id]}</td>`).join('')}
-    </tr>`;
-  }).join('');
-
-  const body = `<div class="col">
-    <h1>Compare</h1>
-    <p class="lede">See how each system compares to standard capitalism. Click any dot to compare two side by side.</p>
-  </div>
-
-  <div class="panel jsonly">
-    <div class="chips" role="group" aria-label="Comparison presets">
-      <button class="chip" type="button" data-preset="markets_owners" aria-pressed="true">Ownership vs. markets</button>
-      <button class="chip" type="button" data-preset="local_proven" aria-pressed="false">Scale vs. track record</button>
-      <button class="chip" type="button" data-preset="growth_tech" aria-pressed="false">Planet vs. tech</button>
-    </div>
-    <div class="search-bar" style="margin:0.75rem 0 0">
-      <label for="axis-x">Horizontal</label>
-      <select class="select" id="axis-x">${data.axes.map(a => `<option value="${a.id}"${a.id === 'markets' ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select>
-      <label for="axis-y">Vertical</label>
-      <select class="select" id="axis-y">${data.axes.map(a => `<option value="${a.id}"${a.id === 'owners' ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select>
-    </div>
-  </div>
-
-  <div class="map-layout">
-    <div class="panel">
-      ${shapeLegendHtml({ includeBaseline: true })}
-      <div class="map-svg-wrap">
-        <svg id="compare-svg" class="map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Comparison chart of economic families and standard capitalism">
-          <g>${grid}</g>
-          <text id="x-low" x="${pad.l}" y="${H - 14}" text-anchor="start" fill="var(--muted)" font-size="13">← Mostly markets</text>
-          <text id="x-high" x="${pad.l + pw}" y="${H - 14}" text-anchor="end" fill="var(--muted)" font-size="13">Shared or planned →</text>
-          <text id="y-high" x="${pad.l + 6}" y="${pad.t - 10}" text-anchor="start" fill="var(--muted)" font-size="13">↑ Workers, communities, or public</text>
-          <text id="y-low" x="${pad.l + 6}" y="${pad.t + ph - 8}" text-anchor="start" fill="var(--muted)" font-size="13">↓ Private investors</text>
-          ${basePoint}
-          ${famPoints}
-        </svg>
-      </div>
-      <p id="map-takeaway" class="map-takeaway">Many alternatives keep everyday markets while changing who owns the business or land.</p>
-    </div>
-    <aside class="panel" id="map-inspector" aria-live="polite">
-      <p class="muted">Selected family</p>
-      <h2>${esc(familyById['worker-owned'].title)}</h2>
-      <p>${esc(familyById['worker-owned'].oneLine)}</p>
-      <p><a class="btn primary" href="/family/worker-owned/">Open Worker-owned →</a></p>
-    </aside>
-  </div>
-
-  <section class="group-block">
-    <h2>All scores at a glance (0–10)</h2>
-    <p class="muted">Tap any row to highlight that system on the chart above.</p>
-    <div class="data-table-wrap">
-      <table class="data">
-        <thead>
-          <tr>
-            <th>System or baseline</th>
-            ${data.axes.map(ax => `<th>${esc(ax.name)}</th>`).join('')}
-          </tr>
-        </thead>
-        <tbody>${tableRows}</tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="group-block">
-    <h2>How each scale works</h2>
-    <ul class="list-clean">
-      ${data.axes.map(ax => `<li class="src-item"><strong>${esc(ax.name)}:</strong> ${esc(ax.rubric)}</li>`).join('')}
-    </ul>
-  </section>
-  <script type="application/json" id="map-data">${JSON.stringify(payload)}</script>`;
-
-  writePage('/map/', layout({
-    title: 'Compare',
-    desc: 'Interactive comparison chart and side-by-side bipolar spectrum view plotting economic systems beside standard capitalism.',
-    url: '/map/',
-    body,
-    current: '/map/',
-    script: mapSrc,
-  }));
 }
 
 // 7. SOURCES REGISTRY (/sources/)
@@ -1016,7 +855,7 @@ function buildSources() {
   }
   const rows = [...byUrl.values()].sort((a, b) => a.name.localeCompare(b.name));
 
-  const body = `<div class="col">
+  const body = `<div>
     <h1>Sources</h1>
     <p class="lede">Every verified external reference cited across our real-world stories.</p>
   </div>
@@ -1038,11 +877,11 @@ function buildSources() {
 
 // 8. ABOUT PAGE (/about/ — EV-PAGE-1..3)
 function buildAbout() {
-  const body = `<div class="col">
+  const body = `<div>
     <h1>About ${esc(data.siteName)}</h1>
     <p class="lede">${esc(data.tagline)}</p>
-    <p>${esc(data.siteName)} maps ways societies organize ownership, work, housing, and care.</p>
-    <p>Every system links to real places that tried it and the debates economists still argue over.</p>
+    <p>${esc(data.siteName)} helps curious readers compare how societies organize ownership, housing, land, prices, governance, and care.</p>
+    <p>Every model links to real places that tried it—both what worked and what broke.</p>
   </div>
 
   <section class="group-block" id="capitalism-baseline">
@@ -1063,23 +902,23 @@ function buildAbout() {
   <section class="group-block">
     <h2>How we keep this honest</h2>
     <div class="facts-dl">
-      <div class="fact-box"><div class="fact-label">Fair market baseline</div><p>Standard capitalism sits right on <a href="/">Start</a> and <a href="/map/">Compare</a>, including why it spread so widely.</p></div>
-      <div class="fact-box"><div class="fact-label">Failures up front</div><p>Every story in <a href="/cases/">Stories</a> pairs what worked with what broke—closures, waitlists, and repealed laws included.</p></div>
-      <div class="fact-box"><div class="fact-label">Named sources</div><p>Every story cites a public source in <a href="/sources/">Sources</a>. Every side in <a href="/debates/">Debates</a> names real scholars.</p></div>
-      <div class="fact-box"><div class="fact-label">Fiction kept separate</div><p>Speculative blueprints stay labeled inside <a href="/models/">Systems</a> and never appear in <a href="/cases/">Stories</a>.</p></div>
+      <div class="fact-box"><div class="fact-label">Fair market baseline</div><p>Standard capitalism sits right on <a href="/explore/">Explore</a> and <a href="/cases/">Stories</a>, showing both its breakthroughs and its blind spots.</p></div>
+      <div class="fact-box"><div class="fact-label">Failures up front</div><p>Every model in <a href="/cases/">Stories</a> pairs places where it worked well beside places where it struggled or failed.</p></div>
+      <div class="fact-box"><div class="fact-label">Named sources</div><p>Every story cites a public external source collected in <a href="/sources/">Sources</a>.</p></div>
+      <div class="fact-box"><div class="fact-label">Private in your browser</div><p>Your custom models in <a href="/explore/">Explore</a> and answers in <a href="/quiz/">Quiz</a> stay private in your browser.</p></div>
     </div>
   </section>
 
-  <section class="group-block col">
+  <section class="group-block">
     <h2>What we count</h2>
     <p>Each page view logs the page URL, referring host, time, and rough region so we know what people read. We set no cookies and never store IP addresses.</p>
   </section>
 
-  <p><a href="/">Start</a> · <a href="/models/">Systems</a> · <a href="/cases/">Stories</a> · <a href="/sources/">Sources</a></p>`;
+  <p><a href="/">Start</a> · <a href="/explore/">Explore</a> · <a href="/cases/">Stories</a> · <a href="/quiz/">Quiz</a> · <a href="/sources/">Sources</a></p>`;
 
   writePage('/about/', layout({
     title: 'About',
-    desc: `What ${data.siteName} covers, why capitalism spread, and how stories and debates stay balanced.`,
+    desc: `What ${data.siteName} covers, why capitalism spread, and how Explore, Stories, and Quiz stay balanced.`,
     url: '/about/',
     body,
     current: null,
@@ -1088,7 +927,7 @@ function buildAbout() {
 
 // 9. 404 PAGE (/404.html — EV-PAGE-24)
 function buildNotFound() {
-  const body = `<div class="col">
+  const body = `<div>
     <h1>Not found</h1>
     <p class="lede">There is no page at this address.</p>
     <p><a class="btn primary" href="/">Return to Start</a></p>
@@ -1104,12 +943,11 @@ function buildNotFound() {
 }
 
 buildStart();
-buildModelsDirectory();
+buildExplore();
+buildCases();
+buildQuiz();
 buildFamilies();
 buildModels();
-buildCases();
-buildDebates();
-buildMap();
 buildSources();
 buildAbout();
 buildNotFound();
@@ -1119,7 +957,7 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 
 // Static _headers (EV-PAGE-46..48, no /assets/* splat rule!)
 const pageRule = 'Cache-Control: max-age=0, must-revalidate, public';
-const pageRoutes = ['/', '/models/*', '/family/*', '/model/*', '/cases/*', '/case/*', '/debates/*', '/map/*', '/sources/*', '/about/*', '/404.html'];
+const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/sources/*', '/about/*', '/404.html'];
 const assetFiles = fs.readdirSync(path.join(out, 'assets')).sort();
 const iconRoutes = ['/icons/*', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest'];
 fs.writeFileSync(
@@ -1157,4 +995,4 @@ for (const u of urls) {
 }
 fs.writeFileSync(path.join(repo, 'worker/etags.json'), JSON.stringify(etagMap, null, 2) + '\n');
 
-console.log(`Built ${urls.length} static pages (${data.families.length} families, ${data.models.length} models, ${sortedCases.length} cases, ${data.debates.length} debates) into ${path.relative(repo, out)}/`);
+console.log(`Built ${urls.length} static pages (${exploreData.presets.length} Explore presets, ${sortedCases.length} stories, ${exploreData.quiz.questions.length} quiz questions) into ${path.relative(repo, out)}/`);

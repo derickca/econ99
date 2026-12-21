@@ -29,10 +29,11 @@ test('all IDs and slugs are unique and cross-references resolve cleanly', () => 
   const validStatuses = new Set(['failed', 'ended', 'mixed', 'active']);
   for (const c of data.cases) {
     assert.ok(validStatuses.has(c.status), `invalid status on ${c.slug}: ${c.status}`);
-    assert.ok(Array.isArray(c.families) && c.families.length >= 1, `${c.slug} needs >=1 family`);
-    for (const fid of c.families) assert.ok(familyIds.has(fid), `${c.slug} references missing family ${fid}`);
-    assert.ok(Array.isArray(c.models) && c.models.length >= 1, `${c.slug} needs >=1 model`);
-    for (const mslug of c.models) assert.ok(modelSlugs.has(mslug), `${c.slug} references missing model ${mslug}`);
+    const hasExplore = Array.isArray(c.exploreModels) && c.exploreModels.length >= 1;
+    assert.ok((Array.isArray(c.families) && c.families.length >= 1) || hasExplore, `${c.slug} needs >=1 family or exploreModel`);
+    for (const fid of (c.families || [])) assert.ok(familyIds.has(fid), `${c.slug} references missing family ${fid}`);
+    assert.ok((Array.isArray(c.models) && c.models.length >= 1) || hasExplore, `${c.slug} needs >=1 model or exploreModel`);
+    for (const mslug of (c.models || [])) assert.ok(modelSlugs.has(mslug), `${c.slug} references missing model ${mslug}`);
     assert.ok(c.worked && c.worked.length >= 20, `${c.slug} needs distinct worked text`);
     assert.ok(c.catch && c.catch.length >= 20, `${c.slug} needs distinct catch text`);
     assert.match(c.sourceUrl, /^https:\/\//, `${c.slug} sourceUrl must be HTTPS`);
@@ -63,8 +64,45 @@ test('every family and baseline carries numeric 0–10 scores for every axis', (
 test('every family has at least one linked model and one linked empirical case', () => {
   for (const f of data.families) {
     const ms = data.models.filter(m => m.family === f.id);
-    const cs = data.cases.filter(c => c.families.includes(f.id));
+    const cs = data.cases.filter(c => (c.families || []).includes(f.id));
     assert.ok(ms.length >= 2, `family ${f.id} has fewer than 2 models`);
     assert.ok(cs.length >= 1, `family ${f.id} has no linked cases`);
+  }
+});
+
+test('explore.json defines 6 building blocks, valid preset stories, and all 10 quiz models win cleanly', () => {
+  const exp = JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'));
+  const caseSlugs = new Set(data.cases.map(c => c.slug));
+
+  assert.deepEqual(exp.blocks.map(b => b.id), ['ownership', 'housing', 'land', 'prices', 'governance', 'care']);
+  const optSets = Object.fromEntries(exp.blocks.map(b => [b.id, new Set(b.options.map(o => o.id))]));
+  for (const b of exp.blocks) assert.equal(b.options.length, 4, `${b.id} needs 4 options`);
+
+  for (const p of exp.presets) {
+    for (const b of exp.blocks) {
+      assert.ok(optSets[b.id].has(p.blocks[b.id]), `preset ${p.id} has invalid ${b.id}: ${p.blocks[b.id]}`);
+    }
+    assert.ok(p.goodStories.length >= 2 && p.hardStories.length >= 2, `preset ${p.id} needs good and hard stories`);
+    for (const slug of [...p.goodStories, ...p.hardStories]) {
+      assert.ok(caseSlugs.has(slug), `preset ${p.id} references missing story ${slug}`);
+    }
+  }
+
+  // Every quiz model must win cleanly when a synthetic persona picks its strongest options
+  const quizModels = exp.presets.filter(p => p.inQuiz).map(p => p.id);
+  assert.equal(quizModels.length, 10);
+  for (const target of quizModels) {
+    const scores = Object.fromEntries(quizModels.map(m => [m, 0]));
+    for (const q of exp.quiz.questions) {
+      let best = q.options[0];
+      for (const o of q.options) {
+        if ((o.weights[target] || 0) > (best.weights[target] || 0)) best = o;
+      }
+      for (const [m, w] of Object.entries(best.weights)) {
+        if (scores[m] !== undefined) scores[m] += w;
+      }
+    }
+    const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    assert.equal(ranked[0][0], target, `quiz model ${target} failed to win (lost to ${ranked[0][0]})`);
   }
 });

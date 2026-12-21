@@ -1,7 +1,6 @@
 // Progressive enhancement on Start (/):
-// 1. Starter questions (pre-opens Question 1, shows direct answer paragraphs + matching systems inline).
-// 2. Interactive "Flip the rules of capitalism" explorer.
-// 3. "Surprise me" system launcher.
+// 1. Starter questions (pre-opens Question 1, shows direct multi-paragraph answers + matching Explore models).
+// 2. Interactive "Flip the rules of capitalism" explorer linking straight into Explore.
 (function () {
   var dataEl = document.getElementById('start-data');
   if (!dataEl) return;
@@ -14,8 +13,8 @@
     return;
   }
 
-  var famById = {};
-  payload.families.forEach(function (f) { famById[f.id] = f; });
+  var presetById = {};
+  payload.presets.forEach(function (p) { presetById[p.id] = p; });
 
   function esc(s) {
     return String(s)
@@ -25,11 +24,11 @@
       .replace(/"/g, '&quot;');
   }
 
-  // 1. Starter questions (pre-open Question 0 for immediate value)
+  // 1. Starter questions (pre-open Question 0)
   var resultBox = document.getElementById('question-result');
   var qBtns = Array.prototype.slice.call(document.querySelectorAll('[data-question-idx]'));
   var activeQ = 0;
-  var activeFam = payload.questions[0] ? payload.questions[0].picks[0] : null;
+  var activePick = payload.questions[0] ? payload.questions[0].picks[0] : null;
 
   function renderQuestion() {
     if (!resultBox) return;
@@ -49,24 +48,23 @@
       return '<p>' + esc(para) + '</p>';
     }).join('');
 
-    var pills = q.picks.map(function (fid) {
-      var f = famById[fid];
-      if (!f) return '';
-      var pressed = activeFam === fid ? 'true' : 'false';
-      return '<button type="button" class="chip" data-pick-fam="' + esc(fid) + '" aria-pressed="' + pressed + '">' + esc(f.title) + '</button>';
+    var pills = q.picks.map(function (pid) {
+      var m = presetById[pid];
+      if (!m) return '';
+      var pressed = activePick === pid ? 'true' : 'false';
+      return '<button type="button" class="chip" data-pick-model="' + esc(pid) + '" aria-pressed="' + pressed + '">' + esc(m.title) + '</button>';
     }).join('');
 
     var detailHtml = '';
-    if (activeFam && famById[activeFam]) {
-      var f = famById[activeFam];
+    if (activePick && presetById[activePick]) {
+      var m = presetById[activePick];
       detailHtml =
         '<div class="question-detail">' +
-          '<h3>' + esc(f.title) + '</h3>' +
-          '<p>' + esc(f.oneLine) + '</p>' +
-          '<p class="quote-bar">' + esc(f.example) + '</p>' +
+          '<h3>' + esc(m.title) + '</h3>' +
+          '<p>' + esc(m.tagline) + '</p>' +
           '<div class="action-row">' +
-            '<a class="btn" href="/family/' + esc(f.id) + '/">Open ' + esc(f.short) + ' →</a>' +
-            '<a class="card-link" href="/map/?pick=' + esc(f.id) + '">Compare on chart →</a>' +
+            '<a class="btn primary" href="/explore/?left=capitalism&amp;right=' + esc(m.id) + '">Compare vs. Capitalism →</a>' +
+            '<a class="card-link" href="/cases/?model=' + esc(m.id) + '">See real stories →</a>' +
           '</div>' +
         '</div>';
     }
@@ -74,16 +72,16 @@
     resultBox.innerHTML =
       '<p class="fact-label">' + esc(q.label) + '</p>' +
       answerHtml +
-      '<p class="muted">Pick a system:</p>' +
-      '<div class="chips" role="group" aria-label="Matching systems">' + pills + '</div>' +
+      '<p class="muted">Explore a model that tries this:</p>' +
+      '<div class="chips" role="group" aria-label="Matching models">' + pills + '</div>' +
       detailHtml;
 
     resultBox.classList.remove('hidden');
 
-    Array.prototype.slice.call(resultBox.querySelectorAll('[data-pick-fam]')).forEach(function (fb) {
-      fb.addEventListener('click', function () {
-        var fid = fb.getAttribute('data-pick-fam');
-        activeFam = activeFam === fid ? null : fid;
+    Array.prototype.slice.call(resultBox.querySelectorAll('[data-pick-model]')).forEach(function (mb) {
+      mb.addEventListener('click', function () {
+        var pid = mb.getAttribute('data-pick-model');
+        activePick = activePick === pid ? null : pid;
         renderQuestion();
       });
     });
@@ -93,7 +91,7 @@
     btn.addEventListener('click', function () {
       var idx = Number(btn.getAttribute('data-question-idx'));
       activeQ = idx;
-      activeFam = payload.questions[idx].picks[0] || null;
+      activePick = payload.questions[idx].picks[0] || null;
       renderQuestion();
       if (window.innerWidth < 760 && resultBox) {
         resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -108,11 +106,12 @@
   var ruleResult = document.getElementById('rule-flip-result');
   var flipped = {};
 
-  function matchesRule(f, rule) {
-    if (rule === 'ownership') return f.scores.owners >= 6;
-    if (rule === 'decisions') return f.scores.markets >= 6;
-    if (rule === 'work') return f.id === 'worker-owned' || f.id === 'care-centered' || f.id === 'open-collaboration' || f.id === 'automated-dividends';
-    if (rule === 'growth') return f.scores.limits >= 7;
+  function matchesRule(m, rule) {
+    if (m.id === 'capitalism') return false;
+    if (rule === 'ownership') return m.blocks.ownership !== 'private';
+    if (rule === 'decisions') return m.blocks.prices !== 'markets';
+    if (rule === 'work') return m.blocks.ownership === 'workers' || m.id === 'care-centered' || m.id === 'automated-dividends';
+    if (rule === 'growth') return m.id === 'ecological-limits' || m.id === 'shared-commons' || m.id === 'care-centered';
     return false;
   }
 
@@ -133,8 +132,8 @@
       return;
     }
 
-    var matches = payload.families.filter(function (f) {
-      return activeRules.every(function (r) { return matchesRule(f, r); });
+    var matches = payload.presets.filter(function (m) {
+      return activeRules.every(function (r) { return matchesRule(m, r); });
     });
 
     var labels = { ownership: 'Ownership', decisions: 'Decisions', work: 'Work', growth: 'Growth' };
@@ -143,14 +142,14 @@
     if (!matches.length) {
       ruleResult.innerHTML =
         '<p class="fact-label">Changed: ' + esc(chosen) + '</p>' +
-        '<p>No single system flips all of those at once. Real societies mix and match.</p>' +
-        '<p>Uncheck one rule or open <a href="/map/">Compare</a>.</p>';
+        '<p>No single built-in model flips all of those at once.</p>' +
+        '<p>Build that exact mix yourself in <a href="/explore/">Explore</a>.</p>';
     } else {
       ruleResult.innerHTML =
-        '<p class="fact-label">Systems that change ' + esc(chosen) + ' (' + matches.length + ' matching)</p>' +
+        '<p class="fact-label">Models that change ' + esc(chosen) + ' (' + matches.length + ' matching)</p>' +
         '<div class="story-row">' +
-        matches.map(function (f) {
-          return '<a class="btn" href="/family/' + esc(f.id) + '/">' + esc(f.title) + ' →</a>';
+        matches.map(function (m) {
+          return '<a class="btn" href="/explore/?left=capitalism&amp;right=' + esc(m.id) + '">' + esc(m.title) + ' →</a>';
         }).join('') +
         '</div>';
     }
@@ -164,13 +163,4 @@
       renderRuleFlip();
     });
   });
-
-  // 3. Surprise me system button
-  var surpriseBtn = document.getElementById('start-surprise');
-  if (surpriseBtn && payload.families.length) {
-    surpriseBtn.addEventListener('click', function () {
-      var pick = payload.families[Math.floor(Math.random() * payload.families.length)];
-      if (pick) window.location.href = '/family/' + pick.id + '/';
-    });
-  }
 })();

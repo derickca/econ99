@@ -1945,6 +1945,126 @@
       ],
       "worked": "Online consensus mapping helped thousands of residents find workable common ground on digital rules before bills hit Taiwan’s legislature.",
       "catch": "Works well for focused policy questions, but participation drops on routine budgets or polarized cultural fights."
+    },
+    {
+      "slug": "global-poverty-drop",
+      "title": "Global extreme poverty drop",
+      "where": "Global",
+      "region": "Global",
+      "topic": "Standards of living",
+      "years": "1981–2024",
+      "status": "active",
+      "statusNote": "Active · Over 1B lifted",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Expanded trade and market growth helped cut extreme global poverty from over 40% in 1981 to under 10% today.",
+      "worked": "Competitive markets and global supply chains lifted over a billion people out of extreme poverty, led by East and South Asia.",
+      "catch": "Gains were uneven across regions, and rapid industrial growth sharply increased carbon emissions and local inequality.",
+      "sourceName": "World Bank — Poverty and Inequality Platform",
+      "sourceUrl": "https://pip.worldbank.org/"
+    },
+    {
+      "slug": "mrna-vaccine-sprint",
+      "title": "Private biotech and mRNA vaccines",
+      "where": "United States & Germany",
+      "region": "North America",
+      "topic": "Health & innovation",
+      "years": "1990s–2021",
+      "status": "active",
+      "statusNote": "Active · Record speed",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Venture capital and private drug labs turned university research into mRNA COVID-19 vaccines in under a year.",
+      "worked": "Private capital, patent rewards, and factory scale delivered billions of vaccine doses worldwide at record speed.",
+      "catch": "Public grants funded early breakthroughs, while patent control slowed lower-cost production in poorer countries.",
+      "sourceName": "Nature — The tangled history of mRNA vaccines",
+      "sourceUrl": "https://www.nature.com/articles/d41586-021-02483-w"
+    },
+    {
+      "slug": "semiconductor-boom",
+      "title": "Semiconductors and personal computing",
+      "where": "Global",
+      "region": "Global",
+      "topic": "Technology",
+      "years": "1960s–present",
+      "status": "active",
+      "statusNote": "Active · Millions-fold cost drop",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Fierce private competition cut the cost of computing by millions of times, putting supercomputers into everyday pockets.",
+      "worked": "Competing chipmakers invested hundreds of billions into tiny transistors, fueling modern medicine, phones, and internet access.",
+      "catch": "Extreme factory costs eventually concentrated leading-edge chipmaking inside just a handful of giant companies.",
+      "sourceName": "Our World in Data — Technological Change",
+      "sourceUrl": "https://ourworldindata.org/technological-change"
+    },
+    {
+      "slug": "2008-financial-crisis",
+      "title": "2008 global financial crash",
+      "where": "United States & Global",
+      "region": "Global",
+      "topic": "Finance & housing",
+      "years": "2007–2009",
+      "status": "failed",
+      "statusNote": "Failed · Global bank crisis",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Unchecked mortgage lending and risky Wall Street bets collapsed major banks, wiping out millions of jobs and homes.",
+      "worked": "Fast central-bank lending and government bailouts kept banks open and avoided a full repeat of the 1930s Depression.",
+      "catch": "Ordinary families lost homes and savings while public bailouts absorbed bank losses, fueling lasting distrust.",
+      "sourceName": "Federal Reserve History — The Great Recession",
+      "sourceUrl": "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath"
+    },
+    {
+      "slug": "us-healthcare-costs",
+      "title": "For-profit US healthcare spending",
+      "where": "United States",
+      "region": "North America",
+      "topic": "Health & care",
+      "years": "1980s–present",
+      "status": "mixed",
+      "statusNote": "Mixed · Highest spend, uneven care",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "The United States spends nearly twice as much per person on healthcare as peer wealthy nations, yet trails on life expectancy.",
+      "worked": "High spending funds rapid medical research, top specialty hospitals, and quick access to new drugs for well-insured patients.",
+      "catch": "Complex billing, private insurance middlemen, and steep prices leave millions facing medical debt or skipping care.",
+      "sourceName": "OECD — Health at a Glance",
+      "sourceUrl": "https://www.oecd.org/en/publications/health-at-a-glance.html"
+    },
+    {
+      "slug": "fossil-fuel-emissions",
+      "title": "Market growth and climate emissions",
+      "where": "Global",
+      "region": "Global",
+      "topic": "Environment",
+      "years": "1950–present",
+      "status": "mixed",
+      "statusNote": "Mixed · Abundance vs. warming",
+      "families": [],
+      "models": [],
+      "exploreModels": [
+        "capitalism"
+      ],
+      "summary": "Fossil-fueled market growth built modern electricity, travel, and abundance, while pushing global carbon emissions to record highs.",
+      "worked": "Cheap energy powered global industry, refrigeration, and transit that raised living standards for billions of people.",
+      "catch": "Because markets did not price carbon pollution, firms profited while passing warming and extreme weather onto the public.",
+      "sourceName": "IEA — Global CO2 Emissions",
+      "sourceUrl": "https://www.iea.org/reports/co2-emissions-in-2023"
     }
   ],
   "debates": [

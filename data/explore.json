@@ -1,0 +1,726 @@
+{
+  "defaultLeft": "capitalism",
+  "defaultRight": "democratic-socialism",
+  "defaultStoriesModel": "capitalism",
+  "blocks": [
+    {
+      "id": "ownership",
+      "label": "Ownership",
+      "hint": "Who owns companies",
+      "options": [
+        {
+          "id": "private",
+          "label": "Private investors",
+          "summary": "Founders and shareholders own companies and keep the profits.",
+          "win": "Attracts startup cash fast and rewards risky new inventions.",
+          "risk": "Short-term profit pressure can squeeze wages and widen wealth gaps."
+        },
+        {
+          "id": "mission",
+          "label": "Mission-locked firms",
+          "summary": "Companies compete in markets, but legal rules block buyouts.",
+          "win": "Protects long-term quality and purpose from hostile takeovers.",
+          "risk": "Harder to raise huge outside investment when growing fast."
+        },
+        {
+          "id": "workers",
+          "label": "Worker-owned firms",
+          "summary": "Employees elect leaders, cap top pay, and share company profits.",
+          "win": "Builds strong job security and fairer pay inside the workplace.",
+          "risk": "Raising startup money is harder without outside stock investors."
+        },
+        {
+          "id": "public",
+          "label": "Public ownership",
+          "summary": "Elected governments own major industries like power, rail, and banks.",
+          "win": "Keeps vital services focused on public access instead of private profit.",
+          "risk": "State-run firms can grow slow, bureaucratic, or swayed by politics."
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "label": "Housing",
+      "hint": "How homes are built and priced",
+      "options": [
+        {
+          "id": "private",
+          "label": "Private market",
+          "summary": "Private builders and landlords set rents and home prices.",
+          "win": "Builders move fast when housing demand rises and rules allow construction.",
+          "risk": "Popular cities can get priced out for teachers, nurses, and young families."
+        },
+        {
+          "id": "nonprofit",
+          "label": "Capped rents & nonprofits",
+          "summary": "Nonprofit builders and rent caps keep apartments close to cost.",
+          "win": "Keeps longtime renters stable while private builders still operate.",
+          "risk": "Strict rent caps can slow private construction if cities do not build too."
+        },
+        {
+          "id": "public",
+          "label": "Public housing",
+          "summary": "Cities build and own large shares of apartments rented at cost.",
+          "win": "Cuts monthly rent sharply and mixes income levels across neighborhoods.",
+          "risk": "Newcomers can face multi-year waitlists when cities fall behind on building."
+        },
+        {
+          "id": "coops",
+          "label": "Resident-owned buildings",
+          "summary": "Tenants own their apartment buildings together and cap resale windfalls.",
+          "win": "Gives residents permanent control over upkeep and stable monthly costs.",
+          "risk": "Takes upfront public help to buy buildings and active member participation."
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "label": "Land",
+      "hint": "Who owns the ground beneath us",
+      "options": [
+        {
+          "id": "private",
+          "label": "Private land",
+          "summary": "Individuals and firms buy, hold, and sell land freely.",
+          "win": "Clear deeds make buying, building, and borrowing against land simple.",
+          "risk": "Landowners pocket windfalls created by public transit and city growth."
+        },
+        {
+          "id": "lvt",
+          "label": "Tax on raw land",
+          "summary": "Land stays private, but heavy taxes fall on land value rather than buildings.",
+          "win": "Discourages holding empty lots and encourages building more homes.",
+          "risk": "Longtime owners in booming areas face rising yearly land bills."
+        },
+        {
+          "id": "leases",
+          "label": "City-leased public land",
+          "summary": "The public owns the land and leases it out for decades at a time.",
+          "win": "Lease revenue funds public budgets, transit, and affordable housing.",
+          "risk": "Long leases lose value near the end, creating tough renewal fights."
+        },
+        {
+          "id": "commons",
+          "label": "Shared community land",
+          "summary": "Neighborhood trusts or local groups hold land permanently off the market.",
+          "win": "Stops outside speculators from buying up village or city neighborhoods.",
+          "risk": "Harder to scale quickly across huge, fast-growing metro regions."
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "label": "Prices",
+      "hint": "How prices and production work",
+      "options": [
+        {
+          "id": "markets",
+          "label": "Open market prices",
+          "summary": "Supply, demand, and competition set prices across almost everything.",
+          "win": "Spots shortages quickly and coordinates millions of goods automatically.",
+          "risk": "Ignores costs that lack a price tag, like carbon pollution or unpaid care."
+        },
+        {
+          "id": "guardrails",
+          "label": "Markets with price caps",
+          "summary": "Normal markets run everyday shops while public rules cap key bills.",
+          "win": "Keeps everyday market variety while shielding families from sudden spikes.",
+          "risk": "Poorly set price caps can cause shortages or black markets."
+        },
+        {
+          "id": "planned",
+          "label": "Set by public plan",
+          "summary": "Public budgets and live inventory data decide what factories produce.",
+          "win": "Can direct resources straight toward grids, clinics, or climate goals.",
+          "risk": "Central planners struggle to track local tastes and shifting daily needs."
+        },
+        {
+          "id": "open",
+          "label": "Free & open sharing",
+          "summary": "Digital tools, knowledge, and shared goods stay free under open licenses.",
+          "win": "Anyone on Earth can copy, learn from, and improve shared work for free.",
+          "risk": "Volunteers burn out unless public or business money funds maintenance."
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "label": "Governance",
+      "hint": "Who sets the rules",
+      "options": [
+        {
+          "id": "boards",
+          "label": "Company boards",
+          "summary": "Private boards and investors steer firms inside light national rules.",
+          "win": "Fast decisions and quick experiments without waiting on committees.",
+          "risk": "Wealthy firms can outspend voters and shape laws in their own favor."
+        },
+        {
+          "id": "elected",
+          "label": "Elected government",
+          "summary": "Voters elect leaders who tax, regulate, and steer major public budgets.",
+          "win": "Large enough to fund national healthcare, transit, and climate rules.",
+          "risk": "Slow to move, and policies can flip completely after one election."
+        },
+        {
+          "id": "councils",
+          "label": "Worker & local votes",
+          "summary": "Workplaces and towns vote directly on budgets and local priorities.",
+          "win": "People closest to a problem have real power over decisions affecting them.",
+          "risk": "Meetings take real time, and local groups can clash over shared resources."
+        },
+        {
+          "id": "community",
+          "label": "Local community groups",
+          "summary": "Neighbors govern shared land, water, and services face to face.",
+          "win": "High trust and flexible local rules that can last for centuries.",
+          "risk": "Can exclude outsiders and struggles to coordinate across big countries."
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "hint": "Basics and everyday support",
+      "options": [
+        {
+          "id": "private",
+          "label": "Family & private pay",
+          "summary": "Families pay for childcare, eldercare, and health mostly out of pocket or via jobs.",
+          "win": "Keeps taxes lower and gives higher-income households wide private choice.",
+          "risk": "Leaves caregivers unpaid and hits families with steep medical or care bills."
+        },
+        {
+          "id": "public",
+          "label": "Free public basics",
+          "summary": "Taxes fund free or low-cost healthcare, transit, childcare, and eldercare.",
+          "win": "Removes fear of sudden bills and frees family caregivers to work or rest.",
+          "risk": "Requires higher taxes and steady funding so services do not get stretched."
+        },
+        {
+          "id": "dividend",
+          "label": "Cash checks for all",
+          "summary": "Shared funds from land, oil, or AI profits send every resident yearly cash.",
+          "win": "Simple, low-bureaucracy help that lets families spend money where they need it.",
+          "risk": "Cash alone cannot fix expensive housing or doctor shortages."
+        },
+        {
+          "id": "mutual",
+          "label": "Neighbors helping neighbors",
+          "summary": "Local networks pool care hours, tool libraries, and interest-free savings.",
+          "win": "Builds strong community ties and catches needs big agencies miss.",
+          "risk": "Uneven across neighborhoods and relies on steady volunteer time."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "capitalism",
+      "title": "Standard Capitalism",
+      "short": "Capitalism",
+      "tagline": "Fast growth driven by private profit and open markets.",
+      "inQuiz": true,
+      "quizBlurb": "You value fast invention, open competition, and private choice—even when markets create uneven outcomes.",
+      "blocks": {
+        "ownership": "private",
+        "housing": "private",
+        "land": "private",
+        "prices": "markets",
+        "governance": "boards",
+        "care": "private"
+      },
+      "wins": [
+        "Drives fast medical, tech, and business invention through strong rewards for risk.",
+        "Coordinates millions of everyday goods automatically through competing prices.",
+        "Helped lift over a billion people out of extreme poverty as trade expanded."
+      ],
+      "risks": [
+        "Ignores costs without a price tag—especially carbon pollution and unpaid family care.",
+        "Housing, healthcare, and wealth gaps can climb fast in popular cities.",
+        "Unchecked financial bets can trigger severe crashes that hit ordinary households."
+      ],
+      "goodStories": ["global-poverty-drop", "mrna-vaccine-sprint", "semiconductor-boom"],
+      "hardStories": ["2008-financial-crisis", "us-healthcare-costs", "fossil-fuel-emissions"],
+      "familyIds": []
+    },
+    {
+      "id": "democratic-socialism",
+      "title": "Democratic Socialism",
+      "short": "Democratic Socialism",
+      "tagline": "Public control over major industries paired with free everyday basics.",
+      "inQuiz": true,
+      "quizBlurb": "You want voters—not private shareholders—guiding big essentials like housing, energy, healthcare, and transit.",
+      "blocks": {
+        "ownership": "public",
+        "housing": "public",
+        "land": "leases",
+        "prices": "guardrails",
+        "governance": "elected",
+        "care": "public"
+      },
+      "wins": [
+        "Takes essentials like housing, power, and healthcare off the profit-maximizing market.",
+        "Uses elected budgets to narrow wealth gaps and guarantee a strong floor for everyone.",
+        "Can mobilize national investment quickly for transit, grids, and clean energy."
+      ],
+      "risks": [
+        "Higher taxes and tighter rules can slow private startups and business investment.",
+        "Public housing and services can build long waitlists when budgets get squeezed.",
+        "Employer pushback or election swings can stall or repeal major programs."
+      ],
+      "goodStories": ["vienna-public-housing", "france-indicative-plan", "kerala-local-planning"],
+      "hardStories": ["stockholm-housing-queue", "sweden-meidner-plan", "yugoslav-market-socialism"],
+      "familyIds": ["basic-services", "democratic-planning"]
+    },
+    {
+      "id": "nordic-mixed",
+      "title": "Nordic Mixed Economy",
+      "short": "Nordic Mixed",
+      "tagline": "Open private businesses paired with strong public healthcare, schools, and housing.",
+      "inQuiz": true,
+      "quizBlurb": "You want the best of both worlds: competitive private companies funding generous, universal public basics.",
+      "blocks": {
+        "ownership": "private",
+        "housing": "nonprofit",
+        "land": "private",
+        "prices": "guardrails",
+        "governance": "elected",
+        "care": "public"
+      },
+      "wins": [
+        "Keeps thriving private startups and exports right beside universal healthcare and education.",
+        "High public trust and strong safety nets cushion workers when industries shift.",
+        "Proven for decades across millions of people with high living standards."
+      ],
+      "risks": [
+        "Needs high everyday taxes across the middle class—not just on billionaires.",
+        "Aging populations and rising housing costs strain public budgets over time.",
+        "Regulated rental queues can lock newcomers out of popular city centers."
+      ],
+      "goodStories": ["vienna-public-housing", "bogota-care-blocks", "preston-model"],
+      "hardStories": ["stockholm-housing-queue", "nz-wellbeing-budget", "sweden-meidner-plan"],
+      "familyIds": ["basic-services", "land-wealth"]
+    },
+    {
+      "id": "worker-owned",
+      "title": "Worker-Owned Economy",
+      "short": "Worker-Owned",
+      "tagline": "Employees elect bosses, cap top pay, and share company profits.",
+      "inQuiz": true,
+      "quizBlurb": "You think the people who run a business every day should share its profits and hold real power inside it.",
+      "blocks": {
+        "ownership": "workers",
+        "housing": "coops",
+        "land": "private",
+        "prices": "markets",
+        "governance": "councils",
+        "care": "public"
+      },
+      "wins": [
+        "Keeps executive pay fair and protects worker jobs during economic slumps.",
+        "Operates inside normal markets with zero need for central state planners.",
+        "Large networks like Mondragon prove worker co-ops can compete in robotics and retail."
+      ],
+      "risks": [
+        "Harder to raise big startup cash without selling stock to outside investors.",
+        "Group decision-making can move slower than a founder-run startup.",
+        "Successful co-ops often hire non-member staff in overseas branches."
+      ],
+      "goodStories": ["mondragon-federation", "emilia-romagna-coops", "hansalim-korea"],
+      "hardStories": ["fagor-mondragon", "ampled-coop", "yugoslav-market-socialism"],
+      "familyIds": ["worker-owned"]
+    },
+    {
+      "id": "mission-firms",
+      "title": "Mission-Locked Business",
+      "short": "Mission-Locked",
+      "tagline": "Private firms compete normally, while legal rules block buyouts and lock in purpose.",
+      "inQuiz": true,
+      "quizBlurb": "You like fast private business management, as long as legal rules stop short-term buyouts from gutting a firm's mission.",
+      "blocks": {
+        "ownership": "mission",
+        "housing": "nonprofit",
+        "land": "private",
+        "prices": "markets",
+        "governance": "boards",
+        "care": "private"
+      },
+      "wins": [
+        "Delivers world-class engineering and medicine without Wall Street takeover pressure.",
+        "Channels profits into research, workers, and charities for over a century.",
+        "Works cleanly inside ordinary market economies with zero new bureaucracy."
+      ],
+      "risks": [
+        "Blocking stock sales makes raising rapid venture capital much harder.",
+        "Still relies on founders choosing to lock the firm's mission voluntarily.",
+        "Workers and customers still have no formal vote over company leadership."
+      ],
+      "goodStories": ["zeiss-bosch-foundations", "patagonia-purpose-trust", "stocksy-coopcycle"],
+      "hardStories": ["ampled-coop", "fagor-mondragon", "us-healthcare-costs"],
+      "familyIds": ["mission-firms"]
+    },
+    {
+      "id": "land-wealth",
+      "title": "Shared Land & Wealth",
+      "short": "Shared Land",
+      "tagline": "Keep private wages and businesses, while taxing or leasing land and resources for everyone.",
+      "inQuiz": true,
+      "quizBlurb": "You want to reward hard work and business skill while sharing windfalls from land, oil, and public resources.",
+      "blocks": {
+        "ownership": "private",
+        "housing": "public",
+        "land": "lvt",
+        "prices": "markets",
+        "governance": "elected",
+        "care": "dividend"
+      },
+      "wins": [
+        "Lets wages and business profits grow while capturing unearned land and oil windfalls.",
+        "Funds public housing, lower payroll taxes, or yearly cash checks for every resident.",
+        "Already proven at huge scale in Alaska and Singapore."
+      ],
+      "risks": [
+        "Longtime homeowners in booming neighborhoods resist steep annual land taxes.",
+        "Public land leases create looming renewal headaches as 99-year terms expire.",
+        "Resource funds depend on oil or land values that can swing over decades."
+      ],
+      "goodStories": ["alaska-permanent-fund", "singapore-public-land", "champlain-housing-trust"],
+      "hardStories": ["stockholm-housing-queue", "nz-wellbeing-budget", "2008-financial-crisis"],
+      "familyIds": ["land-wealth"]
+    },
+    {
+      "id": "ecological-limits",
+      "title": "Green Limits Economy",
+      "short": "Green Limits",
+      "tagline": "Put hard limits on carbon and waste ahead of nonstop GDP growth.",
+      "inQuiz": true,
+      "quizBlurb": "You believe protecting Earth's climate and ecosystems must come before chasing endless output growth.",
+      "blocks": {
+        "ownership": "mission",
+        "housing": "nonprofit",
+        "land": "commons",
+        "prices": "guardrails",
+        "governance": "elected",
+        "care": "public"
+      },
+      "wins": [
+        "Builds cities around repairable goods, rail transit, clean air, and shorter workweeks.",
+        "Measures health, housing, and nature directly instead of only counting GDP.",
+        "Cities like Amsterdam and Indigenous stewards already test pieces of it."
+      ],
+      "risks": [
+        "Slower economic output strains tax revenues needed for hospitals and pensions.",
+        "Voters often punish leaders when green policies raise everyday costs or slow growth.",
+        "No wealthy country has yet kept full employment while shrinking GDP."
+      ],
+      "goodStories": ["amsterdam-doughnut", "haida-stewardship", "tool-libraries"],
+      "hardStories": ["nz-wellbeing-budget", "fossil-fuel-emissions", "bristol-pound"],
+      "familyIds": ["ecological-limits"]
+    },
+    {
+      "id": "shared-commons",
+      "title": "Shared Commons",
+      "short": "Shared Commons",
+      "tagline": "Neighbors govern shared land, water, and tools face to face without private buyouts.",
+      "inQuiz": true,
+      "quizBlurb": "You trust tight-knit local communities more than distant corporations or national agencies to care for shared resources.",
+      "blocks": {
+        "ownership": "workers",
+        "housing": "coops",
+        "land": "commons",
+        "prices": "open",
+        "governance": "community",
+        "care": "mutual"
+      },
+      "wins": [
+        "Local water courts and village pastures have thrived for 500 to 1,000+ years.",
+        "Stops outside investors from buying out neighborhood homes or natural resources.",
+        "Builds deep local trust through face-to-face rules and shared upkeep."
+      ],
+      "risks": [
+        "Works best at village or neighborhood scale—hard to run across giant nations.",
+        "Tight local rules can shut out newcomers and migrants.",
+        "Small community currencies and local networks struggle against big modern banks."
+      ],
+      "goodStories": ["valencia-water-court", "torbel-commons", "champlain-housing-trust"],
+      "hardStories": ["israeli-kibbutzim", "bristol-pound", "rojava-communes"],
+      "familyIds": ["shared-commons", "community-finance"]
+    },
+    {
+      "id": "care-centered",
+      "title": "Care-First Economy",
+      "short": "Care-First",
+      "tagline": "Put childcare, eldercare, nursing, and daily wellbeing at the center of budgets.",
+      "inQuiz": true,
+      "quizBlurb": "You judge an economy first by how well it cares for kids, elders, and the people doing vital daily care work.",
+      "blocks": {
+        "ownership": "mission",
+        "housing": "public",
+        "land": "commons",
+        "prices": "guardrails",
+        "governance": "councils",
+        "care": "public"
+      },
+      "wins": [
+        "Brings over $10 trillion of unpaid family care into real public budgets and support.",
+        "Self-managed nurse teams like Buurtzorg cut bureaucracy while improving patient care.",
+        "City care hubs free up family caregivers—especially women—for education and jobs."
+      ],
+      "risks": [
+        "Needs steady public tax funding that gets cut fast during budget crunches.",
+        "Volunteer time banks shrink when formal insurance or paid work competes for hours.",
+        "High-touch human care cannot easily be automated to lower costs."
+      ],
+      "goodStories": ["bogota-care-blocks", "buurtzorg-nursing", "fureai-kippu"],
+      "hardStories": ["nz-wellbeing-budget", "us-healthcare-costs", "stockholm-housing-queue"],
+      "familyIds": ["care-centered"]
+    },
+    {
+      "id": "automated-dividends",
+      "title": "AI Dividend Economy",
+      "short": "AI Dividend",
+      "tagline": "Let tech and AI run fast, while a public fund sends everyone a yearly share of the profits.",
+      "inQuiz": true,
+      "quizBlurb": "You want fast AI and tech progress, paired with simple shared funds so everyone gets a cut instead of only a few owners.",
+      "blocks": {
+        "ownership": "private",
+        "housing": "private",
+        "land": "leases",
+        "prices": "markets",
+        "governance": "elected",
+        "care": "dividend"
+      },
+      "wins": [
+        "Keeps high-speed private tech innovation alive while sharing gains across society.",
+        "Yearly cash checks are simple, transparent, and let families choose their own priorities.",
+        "Builds directly on proven public-fund models like Alaska and Singapore."
+      ],
+      "risks": [
+        "Big tech firms fight hard against giving up ownership shares and may move abroad.",
+        "Yearly checks do not guarantee affordable rent or fix broken healthcare markets.",
+        "Full-scale AI public equity funds are still a blueprint, not yet tested nationally."
+      ],
+      "goodStories": ["alaska-permanent-fund", "blood-kidney-matching", "vtaiwan-deliberation"],
+      "hardStories": ["oss-burnout-relicensing", "2008-financial-crisis", "sweden-meidner-plan"],
+      "familyIds": ["automated-dividends", "open-collaboration"]
+    },
+    {
+      "id": "democratic-planning",
+      "title": "Central & Data Planning",
+      "short": "Planning",
+      "tagline": "Public plans and live supply data decide what gets built instead of markets.",
+      "inQuiz": false,
+      "quizBlurb": "You believe coordinated public plans and live data can steer production more fairly than competing markets.",
+      "blocks": {
+        "ownership": "public",
+        "housing": "public",
+        "land": "leases",
+        "prices": "planned",
+        "governance": "elected",
+        "care": "public"
+      },
+      "wins": [
+        "Can mobilize heavy industry, transit, and infrastructure quickly around big national goals.",
+        "Giant firms like Walmart already prove software can route millions of items without internal prices.",
+        "Removes stock-market speculation from core industrial investment."
+      ],
+      "risks": [
+        "Physical quotas in the Soviet Union bred hoarding, poor quality, and retail queues.",
+        "Planners struggle to spot shifting local needs without market prices.",
+        "Even Walmart still depends on outside market prices for wages and store sales."
+      ],
+      "goodStories": ["france-indicative-plan", "walmart-logistics", "project-cybersyn"],
+      "hardStories": ["soviet-gosplan", "tanzania-ujamaa", "catalonia-collectives"],
+      "familyIds": ["democratic-planning"]
+    }
+  ],
+  "quiz": {
+    "title": "Where do you stand?",
+    "lede": "Seven quick trade-offs with no trick answers. See which economic model matches your instincts.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which economic risk worries you most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Slowing down new cures and tech because limits make taking risks pay less.",
+            "weights": { "capitalism": 3, "automated-dividends": 2, "mission-firms": 1 }
+          },
+          {
+            "id": "b",
+            "text": "Wealth gaps growing so wide that hard work no longer buys a secure life.",
+            "weights": { "democratic-socialism": 3, "nordic-mixed": 2, "land-wealth": 2 }
+          },
+          {
+            "id": "c",
+            "text": "Profit pressure squeezing out steady jobs and time to care for family.",
+            "weights": { "care-centered": 3, "mission-firms": 3, "worker-owned": 2 }
+          },
+          {
+            "id": "d",
+            "text": "Chasing nonstop growth until we push past what Earth can handle.",
+            "weights": { "ecological-limits": 3, "shared-commons": 2 }
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "How should a growing city keep people housed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let private builders build fast with few rules so new homes cool prices.",
+            "weights": { "capitalism": 3, "mission-firms": 1, "automated-dividends": 1 }
+          },
+          {
+            "id": "b",
+            "text": "Have the city build low-cost homes, even if newcomers wait in line.",
+            "weights": { "democratic-socialism": 3, "nordic-mixed": 3, "care-centered": 1 }
+          },
+          {
+            "id": "c",
+            "text": "Tax raw land heavily to push building, even if longtime owners pay more.",
+            "weights": { "land-wealth": 3, "ecological-limits": 1 }
+          },
+          {
+            "id": "d",
+            "text": "Let neighbors own buildings and land together, even if resale profits stay capped.",
+            "weights": { "shared-commons": 3, "worker-owned": 2, "ecological-limits": 1 }
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Who should hold the final say inside big companies?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Founders and investors who risked their own money, so firms can move fast.",
+            "weights": { "capitalism": 3, "land-wealth": 2, "automated-dividends": 2, "nordic-mixed": 1 }
+          },
+          {
+            "id": "b",
+            "text": "Workers who run the business daily, even if group choices move slower.",
+            "weights": { "worker-owned": 3, "shared-commons": 1 }
+          },
+          {
+            "id": "c",
+            "text": "Mission-locked leaders forbidden to sell out, even if raising money gets harder.",
+            "weights": { "mission-firms": 3, "ecological-limits": 1, "care-centered": 1 }
+          },
+          {
+            "id": "d",
+            "text": "Public boards for big basics, trading speed for voter control and fair access.",
+            "weights": { "democratic-socialism": 3, "nordic-mixed": 2 }
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "How should we handle climate change and pollution?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Back fast private green tech, betting new energy beats strict limits and higher bills.",
+            "weights": { "capitalism": 3, "automated-dividends": 2, "mission-firms": 2 }
+          },
+          {
+            "id": "b",
+            "text": "Use tough green rules and carbon taxes, even if power and goods cost more.",
+            "weights": { "nordic-mixed": 3, "democratic-socialism": 2 }
+          },
+          {
+            "id": "c",
+            "text": "Put strict caps on carbon and waste first, even if we make less stuff.",
+            "weights": { "ecological-limits": 3, "care-centered": 2 }
+          },
+          {
+            "id": "d",
+            "text": "Charge fees for using shared air and land, then split the cash evenly.",
+            "weights": { "land-wealth": 3, "shared-commons": 2, "automated-dividends": 1 }
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "What is the best way to help families pay for basics?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep taxes low and prices competitive, using public aid only for real hardship.",
+            "weights": { "capitalism": 3, "mission-firms": 2 }
+          },
+          {
+            "id": "b",
+            "text": "Raise taxes to make healthcare, childcare, and transit free or low-cost for all.",
+            "weights": { "nordic-mixed": 3, "democratic-socialism": 3, "care-centered": 3 }
+          },
+          {
+            "id": "c",
+            "text": "Send everyone a simple yearly check from shared land or AI profits.",
+            "weights": { "automated-dividends": 3, "land-wealth": 3 }
+          },
+          {
+            "id": "d",
+            "text": "Back neighborhood networks that share tools, savings, and daily care on local trust.",
+            "weights": { "shared-commons": 3, "worker-owned": 2, "ecological-limits": 1 }
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "If AI and robots replace half of today's jobs, what should happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep AI markets open so new industries grow, while helping workers retrain fast.",
+            "weights": { "capitalism": 3, "mission-firms": 1 }
+          },
+          {
+            "id": "b",
+            "text": "Put a slice of big AI firms into a public fund paying yearly checks.",
+            "weights": { "automated-dividends": 3, "land-wealth": 2 }
+          },
+          {
+            "id": "c",
+            "text": "Tax AI profits to fund shorter workweeks and pay more teachers and caregivers.",
+            "weights": { "care-centered": 3, "ecological-limits": 3, "nordic-mixed": 2 }
+          },
+          {
+            "id": "d",
+            "text": "Give workers and communities a vote in how AI gets used, even if slower.",
+            "weights": { "worker-owned": 3, "democratic-socialism": 2, "shared-commons": 2 }
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "When a big economic problem hits, who do you trust most to fix it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Competing firms racing to adapt fast through prices, even if results are uneven.",
+            "weights": { "capitalism": 3, "mission-firms": 1 }
+          },
+          {
+            "id": "b",
+            "text": "An elected government big enough for national fixes, even if big plans move slowly.",
+            "weights": { "democratic-socialism": 3, "nordic-mixed": 3 }
+          },
+          {
+            "id": "c",
+            "text": "Local workers and neighbors solving things up close, even without big national budgets.",
+            "weights": { "shared-commons": 3, "worker-owned": 3, "care-centered": 2 }
+          },
+          {
+            "id": "d",
+            "text": "Clear shared rules like open software or mission charters, even when rules feel rigid.",
+            "weights": { "mission-firms": 3, "land-wealth": 2, "automated-dividends": 2, "ecological-limits": 1 }
+          }
+        ]
+      }
+    ]
+  }
+}

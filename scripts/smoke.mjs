@@ -5,13 +5,13 @@ import { retryFetch } from './retry.mjs';
 const base = (process.argv[2] || 'https://econ99.certifiable.media').replace(/\/$/, '');
 const checks = [
   ['/', 200, '<title>'],
-  ['/models/', 200, '<title>'],
+  ['/explore/', 200, '<title>'],
+  ['/cases/', 200, '<title>'],
+  ['/quiz/', 200, '<title>'],
   ['/family/basic-services/', 200, '<title>'],
   ['/model/community-land-trusts/', 200, '<title>'],
-  ['/cases/', 200, '<title>'],
   ['/case/soviet-gosplan/', 200, '<title>'],
-  ['/debates/', 200, '<title>'],
-  ['/map/', 200, '<title>'],
+  ['/case/global-poverty-drop/', 200, '<title>'],
   ['/about/', 200, '<title>'],
   ['/sitemap.xml', 200, '<urlset'],
   ['/robots.txt', 200, 'Sitemap:'],

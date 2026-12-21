@@ -112,7 +112,7 @@ test('_headers: pages revalidate, fingerprinted assets are immutable per file wi
   for (const f of files) {
     assert.ok(h.includes(`/assets/${f}\n  Cache-Control: public, max-age=31536000, immutable`), `missing immutable rule for ${f}`);
   }
-  for (const p of ['/', '/models/*', '/family/*', '/model/*', '/cases/*', '/case/*', '/debates/*', '/map/*', '/sources/*', '/about/*']) {
+  for (const p of ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/sources/*', '/about/*']) {
     assert.ok(h.includes(`${p}\n  Cache-Control: max-age=0, must-revalidate, public`), `missing page rule for ${p}`);
   }
 });
