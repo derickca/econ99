@@ -74,7 +74,38 @@
     return null;
   }
 
-  function makeSide(id) {
+  function encodeBlocks(b) {
+    return payload.blocks.map(function (blk) {
+      return (b && b[blk.id]) || blk.options[0].id;
+    }).join('.');
+  }
+
+  function decodeBlocks(str) {
+    if (!str) return null;
+    var parts = String(str).split('.');
+    if (parts.length !== payload.blocks.length) return null;
+    var out = {};
+    for (var i = 0; i < payload.blocks.length; i++) {
+      var blk = payload.blocks[i];
+      if (!optByBlock[blk.id][parts[i]]) return null;
+      out[blk.id] = parts[i];
+    }
+    return out;
+  }
+
+  function makeSide(id, sharedBlocks, sharedTitle) {
+    if (sharedBlocks) {
+      return {
+        sourceId: 'custom-shared',
+        title: (sharedTitle && sharedTitle.trim().slice(0, 40)) || 'Shared Custom Mix',
+        tagline: 'Custom blueprint shared by link—edit any block or save it locally.',
+        blocks: sharedBlocks,
+        dirty: true,
+        shared: true,
+        editing: false,
+        saving: false,
+      };
+    }
     var m = getModelById(id) || presetById[payload.defaultLeft];
     return {
       sourceId: m.id,
@@ -82,31 +113,48 @@
       tagline: m.tagline || '',
       blocks: cloneBlocks(m.blocks),
       dirty: false,
+      shared: false,
       editing: false,
       saving: false,
     };
   }
 
   var params = new URLSearchParams(window.location.search);
+  var sharedLeftBlocks = params.get('left') === 'custom' ? decodeBlocks(params.get('lb')) : null;
+  var sharedRightBlocks = params.get('right') === 'custom' ? decodeBlocks(params.get('rb')) : null;
   var initLeft = getModelById(params.get('left')) ? params.get('left') : payload.defaultLeft;
   var initRight = getModelById(params.get('right')) ? params.get('right') : payload.defaultRight;
-  if (initLeft === initRight && initRight === payload.defaultLeft) {
+  if (!sharedLeftBlocks && !sharedRightBlocks && initLeft === initRight && initRight === payload.defaultLeft) {
     initRight = payload.defaultRight;
   }
 
   var state = {
-    left: makeSide(initLeft),
-    right: makeSide(initRight),
+    left: makeSide(initLeft, sharedLeftBlocks, params.get('lt')),
+    right: makeSide(initRight, sharedRightBlocks, params.get('rt')),
   };
+
+  function buildShareUrl() {
+    var url = new URL(window.location.href);
+    url.search = '';
+    function writeSide(prefix, side) {
+      var isPreset = !side.dirty && Boolean(presetById[side.sourceId]);
+      if (isPreset) {
+        url.searchParams.set(prefix === 'l' ? 'left' : 'right', side.sourceId);
+      } else {
+        url.searchParams.set(prefix === 'l' ? 'left' : 'right', 'custom');
+        url.searchParams.set(prefix + 'b', encodeBlocks(side.blocks));
+        if (side.title) url.searchParams.set(prefix + 't', side.title.slice(0, 40));
+      }
+    }
+    writeSide('l', state.left);
+    writeSide('r', state.right);
+    return url.toString();
+  }
 
   function syncUrl() {
     if (!window.history || !window.history.replaceState) return;
-    if (presetById[state.left.sourceId] && presetById[state.right.sourceId] && !state.left.dirty && !state.right.dirty) {
-      var url = new URL(window.location.href);
-      url.searchParams.set('left', state.left.sourceId);
-      url.searchParams.set('right', state.right.sourceId);
-      window.history.replaceState({}, '', url.pathname + url.search);
-    }
+    var share = new URL(buildShareUrl());
+    window.history.replaceState({}, '', share.pathname + share.search);
   }
 
   function sortByCategory(items) {
@@ -147,7 +195,12 @@
     };
   }
 
-  function buildPickerOptions(selectedId) {
+  function buildPickerOptions(selectedId, side) {
+    var sharedHtml = '';
+    if (side && side.shared && selectedId === 'custom-shared') {
+      sharedHtml = '<optgroup label="Shared via link"><option value="custom-shared" selected>' + esc(side.title) + '</option></optgroup>';
+    }
+
     var realPresets = payload.presets.filter(function (p) { return !p.fiction; });
     var fictionPresets = payload.presets.filter(function (p) { return Boolean(p.fiction); });
 
@@ -168,7 +221,7 @@
         return '<option value="' + esc(c.id) + '"' + (c.id === selectedId ? ' selected' : '') + '>' + esc(c.title) + ' (Saved)</option>';
       }).join('') + '</optgroup>';
     }
-    return builtIn + fictionHtml + saved;
+    return sharedHtml + builtIn + fictionHtml + saved;
   }
 
   function renderEvidenceItem(item) {
@@ -191,17 +244,19 @@
   function renderHeadCard(key, side) {
     var preset = presetById[side.sourceId];
     var isFiction = Boolean(preset && preset.fiction && !side.dirty);
-    var isCustomSaved = !preset && Boolean(getModelById(side.sourceId));
+    var isCustomSaved = !preset && !side.shared && Boolean(getModelById(side.sourceId));
     var storiesLinkHtml = isFiction
       ? '<a class="card-link" href="/citations/?evidence=Fiction">Fiction citations →</a>'
       : '<a class="card-link" href="' + (preset ? '/cases/?model=' + encodeURIComponent(side.sourceId) : '/cases/') + '">Stories →</a>';
-    var badge = side.dirty
-      ? '<span class="status mixed">Edited</span>'
-      : (isFiction ? '<span class="ev-badge fiction">Fiction</span>' : (isCustomSaved ? '<span class="status active">Saved locally</span>' : ''));
+    var badge = side.shared
+      ? '<span class="status active">Shared link</span>'
+      : (side.dirty
+        ? '<span class="status mixed">Edited</span>'
+        : (isFiction ? '<span class="ev-badge fiction">Fiction</span>' : (isCustomSaved ? '<span class="status active">Saved locally</span>' : '')));
 
     var saveFormHtml = '';
     if (side.saving) {
-      var defaultName = side.dirty ? ('My ' + side.title) : side.title;
+      var defaultName = side.shared ? side.title : (side.dirty ? ('My ' + side.title) : side.title);
       var defaultTag = side.tagline || 'Custom mix built on Econ99.';
       saveFormHtml =
         '<form class="save-drawer" data-save-form="' + key + '">' +
@@ -231,18 +286,18 @@
       '<div class="model-pick-row">' +
         '<label class="sr" for="pick-' + key + '">Choose ' + key + ' model</label>' +
         '<select class="select model-select" id="pick-' + key + '" data-side-pick="' + key + '">' +
-          buildPickerOptions(side.sourceId) +
+          buildPickerOptions(side.sourceId, side) +
         '</select>' +
         badge +
       '</div>' +
-      '<p class="model-tagline">' + esc(side.dirty ? 'Custom mix—edit any building block below to see how Strengths and Risks shift.' : side.tagline) + '</p>' +
+      '<p class="model-tagline">' + esc(side.dirty && !side.shared ? 'Custom mix—edit any building block below to see how Strengths and Risks shift.' : side.tagline) + '</p>' +
       assumesHtml +
       '<div class="action-row">' +
         '<button type="button" class="btn' + (side.editing ? ' primary' : '') + '" data-toggle-edit="' + key + '" aria-pressed="' + (side.editing ? 'true' : 'false') + '">' +
           (side.editing ? 'Done editing' : 'Edit blocks') +
         '</button>' +
         (side.dirty || side.editing ? '<button type="button" class="btn" data-open-save="' + key + '">Save custom</button>' : '') +
-        (side.dirty ? '<button type="button" class="btn" data-reset-side="' + key + '">Reset</button>' : '') +
+        (side.dirty && !side.shared ? '<button type="button" class="btn" data-reset-side="' + key + '">Reset</button>' : '') +
         (isCustomSaved && !side.dirty ? '<button type="button" class="btn" data-delete-custom="' + key + '">Delete saved</button>' : '') +
         storiesLinkHtml +
       '</div>' +
@@ -292,6 +347,7 @@
       '<div class="explore-toolbar">' +
         '<span class="muted">' + diffCount + ' of ' + payload.blocks.length + ' building blocks differ</span>' +
         '<div class="action-row" style="margin:0">' +
+          '<button type="button" class="btn" id="explore-share">Copy share link</button>' +
           '<button type="button" class="btn" id="explore-swap">⇄ Swap sides</button>' +
           '<button type="button" class="btn" id="explore-reset">Reset default</button>' +
         '</div>' +
@@ -361,6 +417,7 @@
         var bid = parts[1];
         state[key].blocks[bid] = sel.value;
         state[key].dirty = true;
+        syncUrl();
         render();
       });
     });
@@ -369,6 +426,7 @@
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-reset-side');
         state[key] = makeSide(state[key].sourceId);
+        syncUrl();
         render();
       });
     });
@@ -407,6 +465,7 @@
         customModels.push(item);
         persistCustomModels(customModels);
         state[key] = makeSide(newId);
+        syncUrl();
         render();
       });
     });
@@ -420,9 +479,33 @@
         state[key] = makeSide(key === 'left' ? payload.defaultLeft : payload.defaultRight);
         if (state.left.sourceId === delId) state.left = makeSide(payload.defaultLeft);
         if (state.right.sourceId === delId) state.right = makeSide(payload.defaultRight);
+        syncUrl();
         render();
       });
     });
+
+    var shareBtn = document.getElementById('explore-share');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var shareUrl = buildShareUrl();
+        syncUrl();
+        var flashLabel = function (label) {
+          shareBtn.textContent = label;
+          window.setTimeout(function () { shareBtn.textContent = 'Copy share link'; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(
+            function () { flashLabel('Link copied!'); },
+            function (err) {
+              console.warn('clipboard write unavailable:', err && err.name);
+              flashLabel('URL updated!');
+            }
+          );
+        } else {
+          flashLabel('URL updated!');
+        }
+      });
+    }
 
     var swapBtn = document.getElementById('explore-swap');
     if (swapBtn) {

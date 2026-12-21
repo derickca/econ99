@@ -616,6 +616,13 @@
           "caseSlug": "fossil-fuel-emissions"
         },
         {
+          "category": "Conservation",
+          "evidence": "Observed",
+          "text": "Fossil fuel firms accurately predicted global warming in the 1970s while funding decades of public denial.",
+          "citationSlug": "science-exxon-climate",
+          "citeLabel": "Science climate study"
+        },
+        {
           "category": "Care",
           "evidence": "Observed",
           "text": "For-profit US healthcare spends nearly twice peer nations per person while trailing on life expectancy.",
@@ -1878,8 +1885,8 @@
     }
   ],
   "quiz": {
-    "title": "Where do you stand?",
-    "lede": "Seven quick choices about how an economy should work. See which model matches your instincts.",
+    "title": "What future would you build?",
+    "lede": "Seven practical choices about what should come after capitalism. See which economic model matches your priorities.",
     "questions": [
       {
         "id": "q1",

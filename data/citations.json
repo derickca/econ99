@@ -581,6 +581,14 @@
       "evidence": "Fiction",
       "summary": "Solarpunk novella imagining a half-wild world thriving on craft guilds, repair, and public emotional care.",
       "url": "https://en.wikipedia.org/wiki/A_Psalm_for_the_Wild-Built"
+    },
+    {
+      "slug": "science-exxon-climate",
+      "title": "Science: Exxon Climate Study",
+      "outlet": "Science (Supran et al.)",
+      "evidence": "Observed",
+      "summary": "Peer-reviewed study showing Exxon scientists accurately predicted global warming from 1977 while company leaders publicly disputed it.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36634176/"
     }
   ]
 }

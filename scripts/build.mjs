@@ -350,9 +350,46 @@ function buildStart() {
   ).join('');
 
   const body = `<div>
-    <h1>How should we run our economy?</h1>
-    <p class="lede">Don’t get stuck on capitalism versus communism, when the real choices are more exciting! Explore how societies can organize ownership, work, housing and care.</p>
+    <h1>What comes after capitalism?</h1>
+    <p class="lede">Humanity has changed its economic rules before. Climate damage and AI are forcing the next shift, so we all deserve a say.</p>
   </div>
+
+  <section class="panel timeline-panel" aria-label="How long each economy has lasted">
+    <h2>How long each economy has lasted</h2>
+    <p class="muted">Across 12,000 years of settled life, industrial capitalism is only the last 250.</p>
+    <div class="tl-pre">← Before 10,000 BCE: roughly 290,000 years of foraging bands and gift sharing</div>
+    <div class="tl-bar" role="img" aria-label="Proportional 12,000-year bar: 58 percent early farming and village commons, 40 percent kingdoms, guilds, and early trade, and 2 percent industrial capitalism">
+      <div class="tl-seg is-commons" style="flex:58 1 0%"><span class="tl-seg-label">Village commons · 58%</span></div>
+      <div class="tl-seg is-kingdoms" style="flex:40 1 0%"><span class="tl-seg-label">Kingdoms &amp; guilds · 40%</span></div>
+      <div class="tl-seg is-cap" style="flex:2 1 0%"></div>
+    </div>
+    <div class="tl-axis">
+      <span class="muted">10,000 BCE</span>
+      <span class="tl-cap-pin">Industrial capitalism · ~250 yrs (2%) ▲</span>
+    </div>
+    <div class="tl-eras">
+      <div class="tl-era">
+        <div class="tl-era-head"><span class="tl-swatch is-commons" aria-hidden="true"></span>Foraging &amp; farms</div>
+        <div class="tl-era-span">300,000–3,000 BCE</div>
+        <p>Shared bands, gift rules, and village commons.</p>
+      </div>
+      <div class="tl-era">
+        <div class="tl-era-head"><span class="tl-swatch is-kingdoms" aria-hidden="true"></span>Kingdoms &amp; guilds</div>
+        <div class="tl-era-span">3,000 BCE–1770</div>
+        <p>Empires, temple stores, craft guilds, and sea trade.</p>
+      </div>
+      <div class="tl-era">
+        <div class="tl-era-head"><span class="tl-swatch is-cap" aria-hidden="true"></span>Industrial capitalism</div>
+        <div class="tl-era-span">1770–Today (2%)</div>
+        <p>Fast tech gains beside deep gaps and hidden climate harm.</p>
+      </div>
+      <div class="tl-era is-next">
+        <div class="tl-era-head"><span class="tl-swatch is-next" aria-hidden="true"></span>What comes next</div>
+        <div class="tl-era-span">Starting now</div>
+        <p>Countries already test upgrades, and AI opens bigger choices.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="group-block">
     <h2>Start with a question</h2>
@@ -389,15 +426,15 @@ function buildStart() {
   </section>
 
   <div class="cta-bar">
-    <a class="btn primary" href="/explore/">Explore models →</a>
+    <a class="btn primary" href="/explore/">Design what comes next →</a>
     <a class="btn" href="/quiz/">Take the quiz →</a>
-    <a class="btn" href="/cases/">Read stories →</a>
+    <a class="btn" href="/cases/">Learn from real stories →</a>
   </div>
   <script type="application/json" id="start-data">${JSON.stringify(startPayload).replace(/<\/script/gi, '<\\/script')}</script>`;
 
   writePage('/', layout({
     title: 'Start',
-    desc: `${data.siteName} — explore how societies organize ownership, work, housing, and care beyond capitalism versus communism.`,
+    desc: `${data.siteName} — what comes after capitalism? Compare real upgrades, custom mixes, and post-capitalist futures.`,
     url: '/',
     body,
     current: '/',
@@ -458,7 +495,7 @@ function buildExplore() {
 
   const body = `<div>
     <h1>Explore</h1>
-    <p class="lede">Put two economic models side by side. Change either side in two taps, edit the building blocks, or save your own mix.</p>
+    <p class="lede">Compare today’s capitalism against real upgrades, custom mixes, or post-capitalist futures. Edit any building block and share your blueprint by link.</p>
   </div>
   <div id="explore-app">
     <div class="explore-pair is-heads">
@@ -479,7 +516,7 @@ function buildExplore() {
 
   writePage('/explore/', layout({
     title: 'Explore',
-    desc: 'Compare Standard Capitalism side by side against Democratic Socialism, other real models, or imagined sci-fi futures.',
+    desc: 'Compare Standard Capitalism side by side against real-world upgrades, custom mixes, or post-capitalist futures.',
     url: '/explore/',
     body,
     current: '/explore/',
@@ -543,7 +580,7 @@ function buildCases() {
 
   const body = `<div>
     <h1>Stories</h1>
-    <p class="lede">Pick an economic model to see real places where it worked well and where it struggled.</p>
+    <p class="lede">Real-world field notes from places that changed the economic rules—both what worked well and what broke.</p>
   </div>
 
   <div class="panel">
@@ -1076,9 +1113,9 @@ function buildCitations() {
 function buildAbout() {
   const body = `<div>
     <h1>About ${esc(data.siteName)}</h1>
-    <p class="lede">${esc(data.tagline)}</p>
-    <p>${esc(data.siteName)} helps curious readers compare how societies organize ownership, housing, land, prices, governance, and care.</p>
-    <p>Every model links to real places that tried it—both what worked and what broke.</p>
+    <p class="lede">Humanity has upgraded its economic rules before. ${esc(data.siteName)} helps everyday people explore what should come after capitalism.</p>
+    <p>Industrial capitalism brought rapid tech breakthroughs alongside severe inequality and decades of hidden climate harm. Countries are already testing upgrades, and AI is forcing bigger choices.</p>
+    <p>Every model links to documented evidence—both what worked and what broke—so anyone can help design what comes next.</p>
   </div>
 
   <section class="group-block" id="capitalism-baseline">
