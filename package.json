@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\" \"vendor/app-kit/services/test/*.test.mjs\" \"vendor/app-kit/freshness/test/*.test.mjs\"",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\" \"vendor/app-kit/services/test/*.test.mjs\" \"vendor/app-kit/freshness/test/*.test.mjs\" \"vendor/app-kit/agent-report/test/*.test.mjs\"",
     "check:pin": "node vendor/app-kit/signin-shared/test-pin.mjs .",
     "check:log": "node vendor/app-kit/services/log-check.mjs --product econ99 --logging logging.json --wrangler wrangler.toml --source worker/index.js",
     "smoke": "node scripts/smoke.mjs"

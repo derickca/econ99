@@ -8,16 +8,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const vendor = path.join(repo, 'vendor/app-kit');
-const PIN_COMMIT = '2f0a7ebdcdcadb2ac6e8e5c240c2aa619fb46f3a'; // app-kit v1.15.0
+const PIN_COMMIT = '013edab98d7158c19249af36d9be9c0fa245b5f3'; // app-kit main past v1.15.0; services and freshness are unchanged from the v1.15.0 pin, the move adds the agent-report kit (econ99 #3)
 const TOOL = 'vendor/app-kit/signin-shared/test-pin.mjs';
 const pinTool = () => import(pathToFileURL(path.join(repo, TOOL)).href);
 
-test('app-kit.pin.json pins released tag v1.15.0 with services and freshness kits', () => {
+test('app-kit.pin.json pins app-kit 013edab9 with services, freshness and agent-report kits', () => {
   const rec = JSON.parse(fs.readFileSync(path.join(repo, 'app-kit.pin.json'), 'utf8'));
   assert.equal(rec.commit, PIN_COMMIT);
-  assert.deepEqual(rec.kits, ['services', 'freshness']);
+  assert.deepEqual(rec.kits, ['services', 'freshness', 'agent-report']);
   assert.ok('vendor/app-kit/services/index.js' in rec.files);
   assert.ok('vendor/app-kit/freshness/freshness.mjs' in rec.files);
+  assert.ok('vendor/app-kit/agent-report/agent-report.js' in rec.files);
   assert.ok(TOOL in rec.files);
 });
 

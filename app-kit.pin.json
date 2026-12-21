@@ -1,9 +1,10 @@
 {
-  "commit": "2f0a7ebdcdcadb2ac6e8e5c240c2aa619fb46f3a",
-  "pinned_on": "2026-12-20",
+  "commit": "013edab98d7158c19249af36d9be9c0fa245b5f3",
+  "pinned_on": "2026-12-21",
   "kits": [
     "services",
-    "freshness"
+    "freshness",
+    "agent-report"
   ],
   "files": {
     "vendor/app-kit/services/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
@@ -61,6 +62,9 @@
     "vendor/app-kit/freshness/test/fixtures/stamp-stale/styles.css": "ac7327153471d994662ddc7f3e53fd07a7ae19791df48bf3b8198f31360bc141",
     "vendor/app-kit/freshness/test/freshness.test.mjs": "1767a5fb3b16225b898000431b24ffd82010bb9dd4a85b797857ead48e5f523e",
     "vendor/app-kit/freshness/test/head-check-214.test.mjs": "15993b17be77bd08ef62859d736acf4d5d68329cae0e28a69f85463d5d7ecea9",
+    "vendor/app-kit/agent-report/README.md": "f7c02c8e882d5413fc762cd66e317b173885a4327c7c651375a0cafd0ba3624e",
+    "vendor/app-kit/agent-report/agent-report.js": "8f5c5b553e47a35854b28e0b70ab4f25af73b91f6019accb0645cf8bcfc425e5",
+    "vendor/app-kit/agent-report/test/agent-report.test.mjs": "e40405f24d7e1eb65efc799efcc8cc867419b319c11c8e0e78120797d2e25b70",
     "vendor/app-kit/signin-shared/test-pin.mjs": "62cf643787fdc523fdb3da1c91548e2974834479226f0b5def05085adc76c7a8"
   }
 }
