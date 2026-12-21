@@ -160,14 +160,14 @@
           "label": "Elected government",
           "summary": "Voters elect leaders who tax, regulate, and steer major public budgets.",
           "win": "Large enough to fund national healthcare, transit, and climate rules.",
-          "risk": "Slow to move, and policies can flip completely after one election."
+          "risk": "Policies can shift or be repealed completely after a single election."
         },
         {
           "id": "councils",
           "label": "Worker & local votes",
           "summary": "Workplaces and towns vote directly on budgets and local priorities.",
           "win": "People closest to a problem have real power over decisions affecting them.",
-          "risk": "Meetings take real time, and local groups can clash over shared resources."
+          "risk": "Local groups can disagree when allocating shared regional resources."
         },
         {
           "id": "community",
@@ -221,7 +221,7 @@
       "short": "Capitalism",
       "tagline": "Fast growth driven by private profit and open markets.",
       "inQuiz": true,
-      "quizBlurb": "You value fast invention, open competition, and private choice—even when markets create uneven outcomes.",
+      "quizBlurb": "You value fast invention, open competition, and wide private choice across everyday life.",
       "blocks": {
         "ownership": "private",
         "housing": "private",
@@ -323,9 +323,9 @@
         "Large networks like Mondragon prove worker co-ops can compete in robotics and retail."
       ],
       "risks": [
-        "Harder to raise big startup cash without selling stock to outside investors.",
-        "Group decision-making can move slower than a founder-run startup.",
-        "Successful co-ops often hire non-member staff in overseas branches."
+        "Harder to raise big startup cash without selling voting stock to outside investors.",
+        "Successful co-ops often hire non-member staff in overseas branches without member votes.",
+        "Building custom tech platforms from scratch can strain co-ops competing with venture-funded rivals."
       ],
       "goodStories": ["mondragon-federation", "emilia-romagna-coops", "hansalim-korea"],
       "hardStories": ["fagor-mondragon", "ampled-coop", "yugoslav-market-socialism"],
@@ -537,30 +537,30 @@
   ],
   "quiz": {
     "title": "Where do you stand?",
-    "lede": "Seven quick trade-offs with no trick answers. See which economic model matches your instincts.",
+    "lede": "Seven quick choices about how an economy should work. See which model matches your instincts.",
     "questions": [
       {
         "id": "q1",
-        "prompt": "Which economic risk worries you most?",
+        "prompt": "What matters most to you in an economy?",
         "options": [
           {
             "id": "a",
-            "text": "Slowing down new cures and tech because limits make taking risks pay less.",
+            "text": "Fast invention of new cures, tools, and businesses.",
             "weights": { "capitalism": 3, "automated-dividends": 2, "mission-firms": 1 }
           },
           {
             "id": "b",
-            "text": "Wealth gaps growing so wide that hard work no longer buys a secure life.",
+            "text": "Making sure hard work buys a stable, secure life for everyone.",
             "weights": { "democratic-socialism": 3, "nordic-mixed": 2, "land-wealth": 2 }
           },
           {
             "id": "c",
-            "text": "Profit pressure squeezing out steady jobs and time to care for family.",
+            "text": "Protecting steady jobs and time to care for family.",
             "weights": { "care-centered": 3, "mission-firms": 3, "worker-owned": 2 }
           },
           {
             "id": "d",
-            "text": "Chasing nonstop growth until we push past what Earth can handle.",
+            "text": "Keeping our economy safely inside what Earth can handle.",
             "weights": { "ecological-limits": 3, "shared-commons": 2 }
           }
         ]
@@ -571,69 +571,69 @@
         "options": [
           {
             "id": "a",
-            "text": "Let private builders build fast with few rules so new homes cool prices.",
+            "text": "Let private builders put up lots of homes quickly.",
             "weights": { "capitalism": 3, "mission-firms": 1, "automated-dividends": 1 }
           },
           {
             "id": "b",
-            "text": "Have the city build low-cost homes, even if newcomers wait in line.",
+            "text": "Have the city build affordable homes rented at cost.",
             "weights": { "democratic-socialism": 3, "nordic-mixed": 3, "care-centered": 1 }
           },
           {
             "id": "c",
-            "text": "Tax raw land heavily to push building, even if longtime owners pay more.",
+            "text": "Tax raw land so owners build instead of holding empty lots.",
             "weights": { "land-wealth": 3, "ecological-limits": 1 }
           },
           {
             "id": "d",
-            "text": "Let neighbors own buildings and land together, even if resale profits stay capped.",
+            "text": "Let residents own their apartment buildings and land together.",
             "weights": { "shared-commons": 3, "worker-owned": 2, "ecological-limits": 1 }
           }
         ]
       },
       {
         "id": "q3",
-        "prompt": "Who should hold the final say inside big companies?",
+        "prompt": "Who should have the final say inside big companies?",
         "options": [
           {
             "id": "a",
-            "text": "Founders and investors who risked their own money, so firms can move fast.",
+            "text": "The founders and investors who risked money to build the firm.",
             "weights": { "capitalism": 3, "land-wealth": 2, "automated-dividends": 2, "nordic-mixed": 1 }
           },
           {
             "id": "b",
-            "text": "Workers who run the business daily, even if group choices move slower.",
+            "text": "The people who work there, choosing leaders and sharing profits.",
             "weights": { "worker-owned": 3, "shared-commons": 1 }
           },
           {
             "id": "c",
-            "text": "Mission-locked leaders forbidden to sell out, even if raising money gets harder.",
+            "text": "Independent leaders locked by law into the company's mission.",
             "weights": { "mission-firms": 3, "ecological-limits": 1, "care-centered": 1 }
           },
           {
             "id": "d",
-            "text": "Public boards for big basics, trading speed for voter control and fair access.",
+            "text": "Elected public boards for big essentials like power and transit.",
             "weights": { "democratic-socialism": 3, "nordic-mixed": 2 }
           }
         ]
       },
       {
         "id": "q4",
-        "prompt": "How should we handle climate change and pollution?",
+        "prompt": "How should we tackle climate change and pollution?",
         "options": [
           {
             "id": "a",
-            "text": "Back fast private green tech, betting new energy beats strict limits and higher bills.",
+            "text": "Push rapid private clean-tech invention to replace fossil fuels.",
             "weights": { "capitalism": 3, "automated-dividends": 2, "mission-firms": 2 }
           },
           {
             "id": "b",
-            "text": "Use tough green rules and carbon taxes, even if power and goods cost more.",
+            "text": "Use strong green rules and carbon taxes to steer markets.",
             "weights": { "nordic-mixed": 3, "democratic-socialism": 2 }
           },
           {
             "id": "c",
-            "text": "Put strict caps on carbon and waste first, even if we make less stuff.",
+            "text": "Put hard limits on carbon and waste ahead of nonstop growth.",
             "weights": { "ecological-limits": 3, "care-centered": 2 }
           },
           {
@@ -645,37 +645,37 @@
       },
       {
         "id": "q5",
-        "prompt": "What is the best way to help families pay for basics?",
+        "prompt": "What is the best way to help families afford basics?",
         "options": [
           {
             "id": "a",
-            "text": "Keep taxes low and prices competitive, using public aid only for real hardship.",
+            "text": "Keep taxes low and prices competitive so paychecks go further.",
             "weights": { "capitalism": 3, "mission-firms": 2 }
           },
           {
             "id": "b",
-            "text": "Raise taxes to make healthcare, childcare, and transit free or low-cost for all.",
+            "text": "Fund free or low-cost healthcare, childcare, and transit for all.",
             "weights": { "nordic-mixed": 3, "democratic-socialism": 3, "care-centered": 3 }
           },
           {
             "id": "c",
-            "text": "Send everyone a simple yearly check from shared land or AI profits.",
+            "text": "Send every resident a yearly check from shared land or AI profits.",
             "weights": { "automated-dividends": 3, "land-wealth": 3 }
           },
           {
             "id": "d",
-            "text": "Back neighborhood networks that share tools, savings, and daily care on local trust.",
+            "text": "Back local networks where neighbors share tools, savings, and care.",
             "weights": { "shared-commons": 3, "worker-owned": 2, "ecological-limits": 1 }
           }
         ]
       },
       {
         "id": "q6",
-        "prompt": "If AI and robots replace half of today's jobs, what should happen?",
+        "prompt": "If AI and robots do half of today's jobs, what should happen?",
         "options": [
           {
             "id": "a",
-            "text": "Keep AI markets open so new industries grow, while helping workers retrain fast.",
+            "text": "Keep AI markets open so new industries and careers grow fast.",
             "weights": { "capitalism": 3, "mission-firms": 1 }
           },
           {
@@ -685,38 +685,38 @@
           },
           {
             "id": "c",
-            "text": "Tax AI profits to fund shorter workweeks and pay more teachers and caregivers.",
+            "text": "Shorten the workweek and invest heavily in teaching and care work.",
             "weights": { "care-centered": 3, "ecological-limits": 3, "nordic-mixed": 2 }
           },
           {
             "id": "d",
-            "text": "Give workers and communities a vote in how AI gets used, even if slower.",
+            "text": "Give workers and communities a voice and ownership stake in AI.",
             "weights": { "worker-owned": 3, "democratic-socialism": 2, "shared-commons": 2 }
           }
         ]
       },
       {
         "id": "q7",
-        "prompt": "When a big economic problem hits, who do you trust most to fix it?",
+        "prompt": "When a big economic challenge hits, who do you trust most?",
         "options": [
           {
             "id": "a",
-            "text": "Competing firms racing to adapt fast through prices, even if results are uneven.",
+            "text": "Competing businesses racing to invent a better solution.",
             "weights": { "capitalism": 3, "mission-firms": 1 }
           },
           {
             "id": "b",
-            "text": "An elected government big enough for national fixes, even if big plans move slowly.",
+            "text": "Elected government with the reach to run national programs.",
             "weights": { "democratic-socialism": 3, "nordic-mixed": 3 }
           },
           {
             "id": "c",
-            "text": "Local workers and neighbors solving things up close, even without big national budgets.",
+            "text": "Local communities and workers solving problems up close.",
             "weights": { "shared-commons": 3, "worker-owned": 3, "care-centered": 2 }
           },
           {
             "id": "d",
-            "text": "Clear shared rules like open software or mission charters, even when rules feel rigid.",
+            "text": "Clear shared rules, like open software or public trust funds.",
             "weights": { "mission-firms": 3, "land-wealth": 2, "automated-dividends": 2, "ecological-limits": 1 }
           }
         ]

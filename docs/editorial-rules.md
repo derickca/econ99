@@ -8,7 +8,7 @@ Every page, card, question, and answer on Econ99 must follow these rules.
 - **New idea, new paragraph.** Never cram multiple distinct ideas into one paragraph. Keep paragraphs to 1–2 short sentences so readers can scan effortlessly.
 - **Plain everyday words.** Target Grade 7–8 reading level on `Start` and approachable plain English everywhere else. Replace econ jargon (*speculation*, *outpaces*, *output slows*, *allocation*, *soft budget constraints*) with concrete everyday words—or define a term immediately in plain English.
 - **Answer the exact question.** When a button or heading asks a question, answer it directly in the first sentence. Never deflect with tour-guide copy like *"Compare X with Y"* or *"Look at City A and City B"*.
-- **Do not tack a negative onto every intro.** On `Start` and short intros, answer the question cleanly and invite curiosity. Keep honest failures and tradeoffs in their dedicated sections (`Where it runs into trouble`, `The catch`, `Debates`, and `Stories`) instead of bolting *"The catch is..."* onto the end of every answer.
+- **Do not bolt a downside onto every statement.** On `Start`, `Quiz` options, taglines, and short intros, state each idea cleanly—never append `", even if..."`, `"trading X for Y"`, or `"The catch is..."` to force fake balance. Keep documented real-world struggles in their dedicated sections (`What can go wrong`, `Where it struggled or failed`, `The catch`) and base them strictly on real evidence, not stereotypes.
 - **No catalog counts in prose.** Never write *"11 families"*, *"46 models"*, or *"54 stories"* inside sentences, headings, or buttons. Live counts belong only in search and filter UI (`All (54)`, `12 of 54 matching`).
 - **No specific place names in `Start` questions.** Hook questions on `/` must be universal. Specific cities and countries belong inside examples, family pages, and `Stories`.
 - **Zero AI-slop words.** Follow `agents-policy/standards/how-we-work/writing.html` (enforced by `tests/writing.test.mjs`).
@@ -17,8 +17,8 @@ Every page, card, question, and answer on Econ99 must follow these rules.
 ## 2. Automated CI Guardrails (`tests/writing.test.mjs`)
 
 `npm test` blocks builds that violate:
-- Max 22 words per sentence on `Start` (`/`).
-- Max 25 words per sentence across `data/catalog.json`.
+- Zero bolted-on downside/counterpoint clauses (`even if`, `even when`, `even though`, `even without`, `trading ... for`, `the catch is`, etc.) in `Start` answers, `Quiz` options/blurbs, and model taglines.
+- Max 18 words per `Quiz` option, max 22 words per sentence on `Start` (`/`), max 25 words everywhere in `data/catalog.json` and `data/explore.json`.
 - Max 2 sentences per `<p>` paragraph on `Start` and family `dailyLife` sections.
 - Flesch-Kincaid reading grade ≤ 8.5 on `Start` prose.
 - Zero semicolons in `Start` copy.

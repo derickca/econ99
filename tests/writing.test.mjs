@@ -285,3 +285,31 @@ test('explore.json respects max 18 words per quiz option and max 25 words per se
   }
   assert.deepEqual(bad, [], bad.join('\n'));
 });
+
+test('Start answers, Quiz options/blurbs, and model taglines never bolt on downside/counterpoint clauses', () => {
+  const BOLTED_DOWNSIDE = /\b(?:even if|even when|even though|even without|although|the catch is|the downside is|the tradeoff is|the risk is|the tough part is)\b|\btrading\s+[\w\s]{1,24}\s+for\b|,\s*though\b|—\s*(?:even|though|although|but|still)\b/i;
+
+  const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  const startData = JSON.parse(html.match(/<script type="application\/json" id="start-data">([\s\S]*?)<\/script>/)[1]);
+  const exp = JSON.parse(fs.readFileSync(path.join(repo, 'data/explore.json'), 'utf8'));
+
+  const hits = [];
+  const check = (loc, text) => {
+    const m = String(text).match(BOLTED_DOWNSIDE);
+    if (m) hits.push(`${loc}: matched "${m[0]}" in "${text}"`);
+  };
+
+  for (const q of startData.questions) {
+    q.paragraphs.forEach((p, i) => check(`start.${q.label}[${i}]`, p));
+  }
+  for (const p of exp.presets) {
+    check(`preset.${p.id}.tagline`, p.tagline);
+    check(`preset.${p.id}.quizBlurb`, p.quizBlurb);
+  }
+  for (const q of exp.quiz.questions) {
+    check(`quiz.${q.id}.prompt`, q.prompt);
+    for (const o of q.options) check(`quiz.${q.id}.${o.id}`, o.text);
+  }
+
+  assert.deepEqual(hits, [], `Bolted-on downsides/counterpoints found:\n${hits.join('\n')}`);
+});
