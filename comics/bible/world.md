@@ -1,0 +1,29 @@
+# *No Charge* — World & Writing Bible
+
+## The Premise
+***No Charge*** is both the title of the comic strip and the name of the sunlit neighborhood **Co-op 2000s Museum & Repair Shop** run together by **Nora, Zora, Bram, and Biscuit**.
+
+The name carries three quiet puns:
+1. Everything in the repair shop and museum is free (**no charge**).
+2. The comic gently roasts the early 2000s (2000–2030), when humanity charged fees for almost everything—shelter, health, water, even software you already bought.
+3. **Bram** is an android who runs the repair bench (battery + electrical wordplay).
+
+## Core World Rules
+- **Equal citizens, zero owners:** None of the four owns another. Bram is a full legal person and co-op partner who fixes things because he loves how objects work. Biscuit wears a voice-translator collar and considers himself a full housemate and shop co-founder (though he still dodges dish duty). Zora moved to Earth *after* humanity sorted out its economic rules. Nora is the resident 2000s relic hunter.
+- **Era target: 2000+ (real history & funny misunderstandings):** Comics draw on real events, habits, and artifacts from 2000 onward—never invented strawmen. Future characters can also hilariously *misunderstand* 2000s slang or rituals (e.g., assuming "Black Friday" was a solemn mourning holiday or that "crypto miners" wore tiny hard hats).
+- **Warm, never smug:** The cast are affectionate, goofy, ordinary neighbors—never preachy sci-fi angels lecturing the past.
+- **Real-world payoff under every strip:** Each published strip pairs the 4-panel comedy with a single quiet link below the comic pointing to the real Econ99 Story or Explore rule showing how that "future trick" already works somewhere on Earth.
+
+## Thoughtful Future Tech Rules
+- **Calm, repairable future:** Everyday 2075 tools are matte, durable, modular, and quiet—no cluttered cyberpunk holograms, neon clutter, or sealed black rectangles.
+- **Visual signatures that scream "future" effortlessly:**
+  - Matching soft mint-cyan (`#6CE0CF`) **Commons Band** on Nora's wrist and **Translator Collar** on Biscuit's neck.
+  - Hovering ceramic tea mug with a faint mint ring under it (Zora's favorite).
+  - Curved timber-and-glass shop window looking out onto solar roofs, lush greenery, and a sleek quiet monorail.
+- **Clunky 2000s relics belong on the shelves & bench:** Paper receipts, plastic credit cards, disposable drills, tangled dongles, medical bills, and rent checks stand out immediately against the calm future shop.
+
+## Comic Writing Rules
+1. **Short bubbles only:** Aim for **5–8 words per speech bubble** (max 10). Never write paragraphs inside a panel.
+2. **Use silent beats:** Let a wordless stare, a raised eyebrow, or a tilted dog head carry Panel 3 whenever possible.
+3. **2–3 characters per panel:** Keeps visual framing clean and character references rock-solid.
+4. **Show the future casually:** Never explain "in our post-capitalist utopia." Just let a Tool Library sign, a Co-op Courtyard, or free repair bench sit casually in frame.

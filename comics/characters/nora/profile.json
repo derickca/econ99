@@ -1,0 +1,49 @@
+{
+  "id": "nora",
+  "name": "Nora",
+  "species": "Human",
+  "role": "Co-founder & 2000s Relic Hunter at No Charge",
+  "perspective": "Genuinely fascinated by the early 2000s (2000–2030). Collects strange vintage artifacts and tries to imagine what everyday life back then actually felt like—keeping the comic warm and curious instead of smug.",
+  "relationships": {
+    "zora": "Close friend and museum co-founder; Nora brings in weird 2000s relics and Zora deadpans about them.",
+    "bram": "Equal co-op partner; Nora hunts down broken 2000s gadgets and Bram opens them up on the repair bench.",
+    "biscuit": "Equal housemate and constant companion; wears a matching glowing mint Commons Band to Biscuit's translator collar."
+  },
+  "voiceRules": [
+    "Enthusiastic, warm, genuinely inquisitive—never condescending.",
+    "Introduces real 2000+ artifacts and habits in 5–8 words.",
+    "Often defends or tries to empathize with 2000s humans before realizing how wild a rule actually was."
+  ],
+  "signatureTech": "Slim glowing mint-cyan Commons Band (#6CE0CF) on her right wrist (matching Biscuit's translator collar).",
+  "paletteHex": {
+    "overshirt": "#C85A32",
+    "tshirt": "#FBF8F1",
+    "trousers": "#4A4E44",
+    "wristband": "#6CE0CF",
+    "hair": "#4A3528"
+  },
+  "identityDna": "Nora, a cheerful young human woman in her late 20s with curly dark brown hair (#4A3528) tied up in a loose messy bun with soft framing strands, round thin-rimmed dark glasses, warm curious eyes, wearing an open relaxed terracotta utility overshirt (#C85A32) with chest pockets and slightly rolled sleeves over a plain warm cream crewneck t-shirt (#FBF8F1), relaxed dark olive-charcoal trousers (#4A4E44), comfortable low-top shoes, and a single slim glowing mint-cyan Commons Band (#6CE0CF) on her right wrist.",
+  "anchorImage": "comics/characters/nora/anchor.jpg",
+  "poses": [
+    {
+      "id": "front",
+      "label": "Front neutral",
+      "file": "comics/characters/nora/poses/front.jpg"
+    },
+    {
+      "id": "three-quarter",
+      "label": "3/4 excited holding relic",
+      "file": "comics/characters/nora/poses/three-quarter.jpg"
+    },
+    {
+      "id": "profile",
+      "label": "Side profile thinking",
+      "file": "comics/characters/nora/poses/profile.jpg"
+    },
+    {
+      "id": "surprised",
+      "label": "Wide-eyed realization",
+      "file": "comics/characters/nora/poses/surprised.jpg"
+    }
+  ]
+}

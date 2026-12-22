@@ -1,0 +1,33 @@
+{
+  "id": "bram",
+  "name": "Bram",
+  "species": "Android (Equal citizen)",
+  "role": "Co-founder & Lead Repair Engineer at No Charge",
+  "perspective": "Full legal person and equal co-op partner who runs the free repair bench because they genuinely love fixing things. Earnest, literal logic brain that visibly glitches when trying to compute irrational 2000s profit incentives.",
+  "relationships": {
+    "nora": "Equal co-owner; repairs the vintage 2000s gadgets Nora rescues and marvels at planned obsolescence.",
+    "zora": "Equal co-owner; Zora's sarcasm occasionally makes Bram pause to check if she is joking.",
+    "biscuit": "Equal housemate; Biscuit sits by Bram's workbench while Bram floats a hand across the shop to grab a tool or treat."
+  },
+  "voiceRules": [
+    "Earnest, literal, gentle, precise—5 to 8 words.",
+    "Short-circuits on absurd 2000s logic (e.g., glued-shut batteries or unprofitable cures).",
+    "No owner, never servile—speaks with quiet pride as an equal partner."
+  ],
+  "signatureTech": "Seamless matte-ivory ceramic upper chassis (#F2ECE1) with glowing mint-cyan magnetic-levitation gaps (#6CE0CF) at the neck, elbows, and wrists—letting Bram float a hand across the shop to fetch tools or hover their head slightly higher when astonished. Expressive dark obsidian face screen with glowing mint-teal eyes/smile; NO halo.",
+  "paletteHex": {
+    "chassis": "#F2ECE1",
+    "maglevGlow": "#6CE0CF",
+    "screenEyes": "#6CE0CF",
+    "vest": "#1F6E58",
+    "trousers": "#9E9589"
+  },
+  "identityDna": "Bram, a friendly futuristic equal-citizen android with a smooth sculpted matte-ivory ceramic oval head (#F2ECE1, clean smooth bare top with NO halo and NO antennae) floating effortlessly above a subtle glowing mint-cyan magnetic-levitation neck gap (#6CE0CF), flush dark obsidian face screen displaying two warm glowing mint-teal oval eyes (#6CE0CF) and a gentle glowing smile line, circular ivory side ear-discs, smooth seamless matte-ivory torso and sleek tapered arms with glowing mint-cyan magnetic-levitation floating gaps at both elbows and both wrists (zero clunky mechanical hinges or bolts), wearing an open forest-green canvas zip repair utility vest (#1F6E58) with angled front pockets, relaxed warm stone-taupe everyday trousers (#9E9589), and minimalist ivory slip-on shoes.",
+  "anchorImage": "comics/characters/bram/anchor.jpg",
+  "poses": [
+    { "id": "front", "label": "Front friendly neutral", "file": "comics/characters/bram/poses/front.jpg" },
+    { "id": "maglev-reach", "label": "3/4 floating hand reaching out for a tool", "file": "comics/characters/bram/poses/maglev-reach.jpg" },
+    { "id": "profile", "label": "Side profile listening attentively", "file": "comics/characters/bram/poses/profile.jpg" },
+    { "id": "baffled", "label": "Astonished '???' screen with head hovering slightly higher", "file": "comics/characters/bram/poses/baffled.jpg" }
+  ]
+}

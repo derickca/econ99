@@ -1,0 +1,48 @@
+{
+  "id": "biscuit",
+  "name": "Biscuit",
+  "species": "Talking Dog (Equal housemate via translator collar)",
+  "role": "Co-founder, Shop Greeter & Blunt Innocent at No Charge",
+  "perspective": "Knows zero 2000s history and cares deeply about naps, snacks, shared yards, and sticks. Asks devastatingly simple 4-word questions that cut straight through complicated economic myths.",
+  "relationships": {
+    "nora": "Equal housemate; wears a glowing mint-cyan translator collar matching Nora's Commons Band.",
+    "zora": "Appreciates Zora's calm energy and always watches her hovering tea mug.",
+    "bram": "Naps beside Bram's repair bench and delivers the blunt punchline after Bram's technical breakdown."
+  },
+  "voiceRules": [
+    "Blunt, innocent, zero jargon—usually 3 to 6 words.",
+    "Treats absurd 2000s rules like a dog hearing an obvious trick ('You can OWN dirt?').",
+    "Considers himself an equal shop partner; still avoids dish duty."
+  ],
+  "signatureTech": "Sleek glowing mint-cyan voice-translator ring collar (#6CE0CF) matching Nora's Commons Band.",
+  "paletteHex": {
+    "fur": "#D49B54",
+    "muzzleLight": "#E9C896",
+    "collar": "#6CE0CF",
+    "nose": "#1F2925"
+  },
+  "identityDna": "Biscuit, a chunky lovable scruffy golden-honey mutt dog (#D49B54) with soft floppy triangular ears, scruffy cheek tufts and chest fur, warm dark expressive eyes, rounded black nose (#1F2925), wagging fluffy tail, wearing a sleek smooth glowing mint-cyan voice-translator ring collar (#6CE0CF) around his neck.",
+  "anchorImage": "comics/characters/biscuit/anchor.jpg",
+  "poses": [
+    {
+      "id": "front",
+      "label": "Sitting front happy",
+      "file": "comics/characters/biscuit/poses/front.jpg"
+    },
+    {
+      "id": "head-tilt",
+      "label": "3/4 deeply confused head tilt",
+      "file": "comics/characters/biscuit/poses/head-tilt.jpg"
+    },
+    {
+      "id": "profile",
+      "label": "Side profile sitting attentive",
+      "file": "comics/characters/biscuit/poses/profile.jpg"
+    },
+    {
+      "id": "pointing",
+      "label": "Paw raised asking a blunt question",
+      "file": "comics/characters/biscuit/poses/pointing.jpg"
+    }
+  ]
+}

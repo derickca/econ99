@@ -1,0 +1,37 @@
+{
+  "seriesTitle": "No Charge",
+  "setting": "No Charge — Co-op 2000s Museum & Repair Shop",
+  "artStyleName": "Clean-Line Solarpunk (Ligne Claire)",
+  "stylePromptBlock": "Clean-line European comic strip illustration (ligne claire style, inspired by Tintin and Hilda). Crisp uniform dark charcoal ink outlines (#1F2925) of steady medium-thin line weight, flat warm matte editorial color fills with subtle clean cell shading and zero painterly clutter or photorealistic gradients. Warm inviting daylight lighting, expressive clear cartoon faces, bold unmistakable silhouettes. No text, no speech bubbles, no letters, no watermarks.",
+  "palette": {
+    "paperCream": "#FBF8F1",
+    "inkCharcoal": "#1F2925",
+    "forestGreen": "#1F6E58",
+    "terracotta": "#C85A32",
+    "ochreGold": "#D99B26",
+    "mintGlow": "#6CE0CF",
+    "softSage": "#96C49D",
+    "ceramicIvory": "#F2ECE1",
+    "warmHoneyFur": "#D49B54",
+    "skyBlue": "#CFE4E8"
+  },
+  "panelRules": {
+    "panelAspectRatio": "1:1",
+    "stripLayout": "4-panel horizontal (desktop) / 2x2 grid or vertical stack (mobile)",
+    "speechBubbleReserve": "Keep the top 25% of every panel clean and uncluttered (simple wall, ceiling, or sky) so vector speech bubbles overlay cleanly without covering faces or props.",
+    "maxCharactersPerPanel": 3,
+    "speechBubbleRendering": "Always rendered in code (SVG/HTML) from strip.json — never baked into AI panel images."
+  },
+  "futureTechGuide": {
+    "everydayFutureTech": [
+      "Slim glowing mint-cyan Commons Bands (Nora's wristband) and matching Voice-Translator Collar (Biscuit) — soft #6CE0CF matte ring glow, zero bulky straps or screens.",
+      "Magnetic/hovering ceramic tea mugs with a tiny soft mint levitation ring underneath.",
+      "Curved solar-glass architecture, rooftop gardens, and quiet elevated sky-trams visible in soft background lines.",
+      "Minimalist modular repair tools with clean matte ivory and forest-green shells — repairable by design, visible fasteners, zero sealed black glass bricks."
+    ],
+    "vintage2000sRelics": [
+      "Long thermal paper receipts, plastic chip credit cards, bulky single-use yellow power drills, tangled proprietary charging cables, paper medical bills, shrink-wrapped gadgets, Monopoly boxes, and framed 2021 NFT printouts.",
+      "All 2000s relics live on the museum shelves or repair bench and are clearly recognizable as clunky early-21st-century artifacts."
+    ]
+  }
+}

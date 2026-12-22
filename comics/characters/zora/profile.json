@@ -1,0 +1,48 @@
+{
+  "id": "zora",
+  "name": "Zora",
+  "species": "Alien (Off-world Earth resident)",
+  "role": "Co-founder & Dry Roaster at No Charge",
+  "perspective": "Moved to Earth after humanity got its economic rules sorted out. Loves her human neighbors, endlessly amused by 2000s absurdities, and occasionally hilariously misunderstands early-21st-century slang or rituals.",
+  "relationships": {
+    "nora": "Best friend and co-curator; loves teasing Nora's fascination with 2000s relics.",
+    "bram": "Equal co-op partner; shares dry jokes while Bram tries to parse 2000s math.",
+    "biscuit": "Quiet mutual respect; Zora often sets up Biscuit's blunt punchlines."
+  },
+  "voiceRules": [
+    "Dry, calm, unhurried—4 to 7 words per zinger.",
+    "Never angry or preachy; amused like someone reading a 19th-century medical pamphlet.",
+    "Sometimes takes 2000s terms literally (e.g., assuming 'Black Friday' was a somber mourning day)."
+  ],
+  "signatureTech": "Optional hovering ceramic tea mug with a faint mint-cyan levitation ring (#6CE0CF) underneath.",
+  "paletteHex": {
+    "skin": "#96C49D",
+    "sweater": "#FBF8F1",
+    "trousers": "#E4DFD3",
+    "mugGlow": "#6CE0CF"
+  },
+  "identityDna": "Zora, a tall slim graceful friendly alien woman with smooth soft sage-green skin (#96C49D), two slender curved expressive antennae ending in small round bulbs on top of her bald head, expressive almond-shaped half-lidded eyes with a wry amused half-smile, wearing a cozy ribbed warm cream turtleneck sweater (#FBF8F1), clean tailored light stone-cream trousers (#E4DFD3), and simple dark flat shoes.",
+  "anchorImage": "comics/characters/zora/anchor.jpg",
+  "poses": [
+    {
+      "id": "front",
+      "label": "Front neutral deadpan",
+      "file": "comics/characters/zora/poses/front.jpg"
+    },
+    {
+      "id": "tea-smirk",
+      "label": "3/4 dry smirk with hovering tea mug",
+      "file": "comics/characters/zora/poses/tea-smirk.jpg"
+    },
+    {
+      "id": "profile",
+      "label": "Side profile eyebrow raised",
+      "file": "comics/characters/zora/poses/profile.jpg"
+    },
+    {
+      "id": "puzzled",
+      "label": "Misunderstanding a 2000s artifact",
+      "file": "comics/characters/zora/poses/puzzled.jpg"
+    }
+  ]
+}
