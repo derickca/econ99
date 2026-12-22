@@ -551,12 +551,20 @@
       "url": "https://en.wikipedia.org/wiki/W%C3%B6rgl#The_W%C3%B6rgl_Experiment"
     },
     {
-      "slug": "world-bank-poverty-pip",
-      "title": "World Bank Poverty Data",
+      "slug": "world-bank-shipping-costs",
+      "title": "World Bank Shipping Research",
       "outlet": "World Bank",
       "evidence": "Observed",
-      "summary": "Global household survey data tracking extreme poverty falling from over 40% in 1981 to under 10%.",
-      "url": "https://pip.worldbank.org/"
+      "summary": "World Bank maritime transport review documenting how container ships carry 95% of traded manufactured goods worldwide.",
+      "url": "https://documents1.worldbank.org/curated/en/099436104042241280/pdf/IDU0c20d2ae90046304ca009ab508217e50747bd.pdf"
+    },
+    {
+      "slug": "world-bank-land-tenure",
+      "title": "World Bank Land Tenure",
+      "outlet": "World Bank",
+      "evidence": "Observed",
+      "summary": "Global policy overview explaining how clear, registered land deeds support property transfers, home investment, and formal borrowing.",
+      "url": "https://www.worldbank.org/ext/en/topic/urban-development/land"
     },
     {
       "slug": "ministry-for-the-future",

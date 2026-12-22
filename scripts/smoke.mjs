@@ -11,7 +11,7 @@ const checks = [
   ['/family/basic-services/', 200, '<title>'],
   ['/model/community-land-trusts/', 200, '<title>'],
   ['/case/soviet-gosplan/', 200, '<title>'],
-  ['/case/global-poverty-drop/', 200, '<title>'],
+  ['/case/container-shipping-scale/', 200, '<title>'],
   ['/citations/', 200, '<title>'],
   ['/citation/trekonomics/', 200, '<title>'],
   ['/about/', 200, '<title>'],

@@ -197,9 +197,8 @@
             "category": "Wealth",
             "evidence": "Observed",
             "text": "Clear private deeds make buying, building, and borrowing against property straightforward.",
-            "citationSlug": "world-bank-poverty-pip",
-            "citeLabel": "World Bank",
-            "caseSlug": "global-poverty-drop"
+            "citationSlug": "world-bank-land-tenure",
+            "citeLabel": "World Bank Land"
           },
           "risk": {
             "category": "Wealth",
@@ -563,7 +562,7 @@
         "care": "private"
       },
       "goodStories": [
-        "global-poverty-drop",
+        "container-shipping-scale",
         "mrna-vaccine-sprint",
         "semiconductor-boom"
       ],
@@ -596,17 +595,10 @@
         {
           "category": "Wealth",
           "evidence": "Observed",
-          "text": "Expanded trade and market growth helped cut extreme global poverty from over 40% to under 10%.",
-          "citationSlug": "world-bank-poverty-pip",
-          "citeLabel": "Global poverty drop",
-          "caseSlug": "global-poverty-drop"
-        },
-        {
-          "category": "Conservation",
-          "evidence": "Debated",
-          "text": "Forty-three countries grew GDP while cutting consumption carbon emissions, amid debate over whether decoupling moves fast enough.",
-          "citationSlug": "owid-co2-gdp-decoupling",
-          "citeLabel": "OWID decoupling"
+          "text": "Container shipping and competing supply chains scaled factories worldwide, cutting costs on everyday appliances, clothing, and tools.",
+          "citationSlug": "world-bank-shipping-costs",
+          "citeLabel": "Container shipping",
+          "caseSlug": "container-shipping-scale"
         }
       ],
       "risks": [

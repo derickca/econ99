@@ -1947,24 +1947,24 @@
       "catch": "Works well for focused policy questions, but participation drops on routine budgets or polarized cultural fights."
     },
     {
-      "slug": "global-poverty-drop",
-      "title": "Global extreme poverty drop",
+      "slug": "container-shipping-scale",
+      "title": "Container shipping and consumer goods",
       "where": "Global",
       "region": "Global",
-      "topic": "Standards of living",
-      "years": "1981–2024",
+      "topic": "Supply chains & scale",
+      "years": "1956–today",
       "status": "active",
-      "statusNote": "Active · Over 1B lifted",
+      "statusNote": "Active · 95% of manufactured trade",
       "families": [],
       "models": [],
       "exploreModels": [
         "capitalism"
       ],
-      "summary": "Expanded trade and market growth helped cut extreme global poverty from over 40% in 1981 to under 10% today.",
-      "worked": "Competitive markets and global supply chains lifted over a billion people out of extreme poverty, led by East and South Asia.",
-      "catch": "Gains were uneven across regions, and rapid industrial growth sharply increased carbon emissions and local inequality.",
-      "sourceName": "World Bank — Poverty and Inequality Platform",
-      "sourceUrl": "https://pip.worldbank.org/"
+      "summary": "Standard shipping containers and competing private carriers turned ocean freight into a fast global network for everyday goods.",
+      "worked": "Standardized boxes, cranes, and rival shipping lines slashed port delays and brought appliances, clothing, and tools to stores at far lower cost.",
+      "catch": "Heavy ocean freight still burns bunker fuel and leaves global supply chains exposed to port bottlenecks and displaced dockworkers.",
+      "sourceName": "World Bank — Maritime Shipping Research",
+      "sourceUrl": "https://documents1.worldbank.org/curated/en/099436104042241280/pdf/IDU0c20d2ae90046304ca009ab508217e50747bd.pdf"
     },
     {
       "slug": "mrna-vaccine-sprint",

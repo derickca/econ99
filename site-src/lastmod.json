@@ -4,32 +4,32 @@
     "lastmod": "2026-12-21"
   },
   "/explore/": {
-    "hash": "d9ccd5133802",
-    "lastmod": "2026-12-21"
+    "hash": "6a43266885e5",
+    "lastmod": "2026-12-22"
   },
   "/cases/": {
-    "hash": "8c2251931c2f",
-    "lastmod": "2026-12-21"
+    "hash": "defcb964ad5d",
+    "lastmod": "2026-12-22"
   },
   "/case/2008-financial-crisis/": {
-    "hash": "287723f57de3",
-    "lastmod": "2026-12-21"
+    "hash": "df86b0611a39",
+    "lastmod": "2026-12-22"
   },
   "/case/ampled-coop/": {
     "hash": "d53c3cbc479f",
     "lastmod": "2026-12-21"
   },
   "/case/empty-antibiotic-pipeline/": {
-    "hash": "bb2e2a6a4c76",
-    "lastmod": "2026-12-21"
+    "hash": "9eb78154d21c",
+    "lastmod": "2026-12-22"
   },
   "/case/pfas-forever-chemicals/": {
-    "hash": "b47a9805667e",
-    "lastmod": "2026-12-21"
+    "hash": "b413c36c02ae",
+    "lastmod": "2026-12-22"
   },
   "/case/opioid-profit-crisis/": {
-    "hash": "824c968ff514",
-    "lastmod": "2026-12-21"
+    "hash": "f806b2565be2",
+    "lastmod": "2026-12-22"
   },
   "/case/soviet-gosplan/": {
     "hash": "b8e3ec3223a8",
@@ -80,24 +80,24 @@
     "lastmod": "2026-12-21"
   },
   "/case/digital-ad-monopolies/": {
-    "hash": "8921f090174c",
-    "lastmod": "2026-12-21"
+    "hash": "2bed896e7cff",
+    "lastmod": "2026-12-22"
   },
   "/case/england-nhs-waits/": {
     "hash": "d9b3fe2ea66e",
     "lastmod": "2026-12-21"
   },
   "/case/us-healthcare-costs/": {
-    "hash": "251c22e0fcdb",
-    "lastmod": "2026-12-21"
+    "hash": "24faa98ee3f2",
+    "lastmod": "2026-12-22"
   },
   "/case/france-indicative-plan/": {
     "hash": "d72dbdf9fa6e",
     "lastmod": "2026-12-21"
   },
   "/case/housing-financialization/": {
-    "hash": "e93bcfb0dbf9",
-    "lastmod": "2026-12-21"
+    "hash": "542cda24674d",
+    "lastmod": "2026-12-22"
   },
   "/case/israeli-kibbutzim/": {
     "hash": "5111f50a37bf",
@@ -108,8 +108,8 @@
     "lastmod": "2026-12-21"
   },
   "/case/fossil-fuel-emissions/": {
-    "hash": "2f887ff0cc14",
-    "lastmod": "2026-12-21"
+    "hash": "82196be6f294",
+    "lastmod": "2026-12-22"
   },
   "/case/fagor-mondragon/": {
     "hash": "7e21c978f6bd",
@@ -128,8 +128,8 @@
     "lastmod": "2026-12-21"
   },
   "/case/global-wealth-tax-havens/": {
-    "hash": "eaf1d2a2621e",
-    "lastmod": "2026-12-21"
+    "hash": "35a43c3c6cc9",
+    "lastmod": "2026-12-22"
   },
   "/case/oss-burnout-relicensing/": {
     "hash": "a9fff89f7376",
@@ -167,6 +167,10 @@
     "hash": "9336b79d4682",
     "lastmod": "2026-12-21"
   },
+  "/case/container-shipping-scale/": {
+    "hash": "79b4cb633e27",
+    "lastmod": "2026-12-22"
+  },
   "/case/drivers-coop-nyc/": {
     "hash": "63f2b5becaa1",
     "lastmod": "2026-12-21"
@@ -184,12 +188,8 @@
     "lastmod": "2026-12-21"
   },
   "/case/germany-codetermination/": {
-    "hash": "4ec7d7ef0551",
-    "lastmod": "2026-12-21"
-  },
-  "/case/global-poverty-drop/": {
-    "hash": "cd22922bcc3a",
-    "lastmod": "2026-12-21"
+    "hash": "c17c0b7b03ae",
+    "lastmod": "2026-12-22"
   },
   "/case/haida-stewardship/": {
     "hash": "ae8ec10e777e",
@@ -216,8 +216,8 @@
     "lastmod": "2026-12-21"
   },
   "/case/kerala-local-planning/": {
-    "hash": "906f5f5409ac",
-    "lastmod": "2026-12-21"
+    "hash": "8c317b9e6252",
+    "lastmod": "2026-12-22"
   },
   "/case/maori-whanganui-river/": {
     "hash": "fa8e85a21ce9",
@@ -244,8 +244,8 @@
     "lastmod": "2026-12-21"
   },
   "/case/mrna-vaccine-sprint/": {
-    "hash": "d3df372bc405",
-    "lastmod": "2026-12-21"
+    "hash": "aa1844369a73",
+    "lastmod": "2026-12-22"
   },
   "/case/public-rd-gps-internet/": {
     "hash": "117ce78abf70",
@@ -260,8 +260,8 @@
     "lastmod": "2026-12-21"
   },
   "/case/semiconductor-boom/": {
-    "hash": "ce06164f31db",
-    "lastmod": "2026-12-21"
+    "hash": "05db5161d100",
+    "lastmod": "2026-12-22"
   },
   "/case/singapore-public-land/": {
     "hash": "5f9b15b8b3e2",
@@ -552,8 +552,8 @@
     "lastmod": "2026-12-21"
   },
   "/citations/": {
-    "hash": "fe825aaae3bb",
-    "lastmod": "2026-12-21"
+    "hash": "78b0fd02e6eb",
+    "lastmod": "2026-12-22"
   },
   "/citation/abramitzky-kibbutzim/": {
     "hash": "c3bb2e49545e",
@@ -875,9 +875,13 @@
     "hash": "df207b6627e0",
     "lastmod": "2026-12-21"
   },
-  "/citation/world-bank-poverty-pip/": {
-    "hash": "1b1781365dcd",
-    "lastmod": "2026-12-21"
+  "/citation/world-bank-land-tenure/": {
+    "hash": "7156153746e2",
+    "lastmod": "2026-12-22"
+  },
+  "/citation/world-bank-shipping-costs/": {
+    "hash": "e92bf9b37bd3",
+    "lastmod": "2026-12-22"
   },
   "/citation/wir-2026-inequality/": {
     "hash": "4098de7b7d94",
@@ -892,8 +896,8 @@
     "lastmod": "2026-12-21"
   },
   "/citation/owid-co2-gdp-decoupling/": {
-    "hash": "b7441693afef",
-    "lastmod": "2026-12-21"
+    "hash": "0d569c0cb1b5",
+    "lastmod": "2026-12-22"
   },
   "/citation/qjae-walmart-planning/": {
     "hash": "78a2794d5b78",
