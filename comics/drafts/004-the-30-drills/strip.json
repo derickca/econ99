@@ -1,0 +1,57 @@
+{
+  "number": "004",
+  "slug": "004-the-30-drills",
+  "status": "draft",
+  "title": "The 30 Drills",
+  "concept": "Libraries of Things & Shared Commons",
+  "econ99Link": "/explore/?left=capitalism&right=shared-commons",
+  "footerNote": "Real today: Tool libraries operate in 100+ cities → econ99.certifiable.media",
+  "notes": "Draft 1 — tests silent Panel 3 beat and casual background worldbuilding (Tool Library across the street).",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "three-quarter" },
+        { "id": "bram", "pose": "front" }
+      ],
+      "camera": "Medium wide shot inside No Charge showing a huge comical pile of twenty identical bulky yellow vintage power drills stacked on the wooden workbench between Nora (left) and Bram (right).",
+      "scene": "Nora gestures proudly at the absurd mountain of identical chunky yellow 2018 cordless drills piled on the table. Bram stands on the right examining one drill curiously.",
+      "bubbles": [
+        { "speaker": "nora", "text": "All from one single 2018 street!", "x": 0.42, "y": 0.035, "tailX": 0.28, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "bram", "pose": "front" },
+        { "id": "zora", "pose": "front" }
+      ],
+      "camera": "Medium two-shot, Bram on the left holding up one yellow drill to inspect it, Zora standing calmly on the right with arms crossed.",
+      "scene": "Bram holds up one dusty yellow vintage drill at eye level, glowing mint-teal eyes calm and earnest as he reports the usage stats; Zora listens deadpan on the right.",
+      "bubbles": [
+        { "speaker": "bram", "text": "Average lifetime use: 13 minutes.", "x": 0.44, "y": 0.035, "tailX": 0.32, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" },
+        { "id": "biscuit", "pose": "head-tilt" }
+      ],
+      "camera": "Deadpan medium two-shot, Zora on the left and Biscuit on the right, looking down slightly toward the corner of the yellow drill pile.",
+      "scene": "Wordless silent comic beat: Zora raises one skeptical eyebrow while calmly sipping from her hovering ceramic tea mug; Biscuit sits beside her tilting his head sharply sideways in silent dog disbelief.",
+      "bubbles": []
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "pointing" }
+      ],
+      "camera": "Medium shot of Biscuit sitting on the left-center pointing one chunky paw toward the large curved shop window on the right.",
+      "scene": "Biscuit raises one front paw innocently toward the sunlit curved shop window, glowing mint-cyan collar shining softly. Clearly visible across the leafy sunlit future street outside the window is a cozy neighborhood shopfront with a clean green sign reading 'TOOL LIBRARY'.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "Did they not have a shed?", "x": 0.44, "y": 0.04, "tailX": 0.34, "maxChars": 19 }
+      ]
+    }
+  ]
+}

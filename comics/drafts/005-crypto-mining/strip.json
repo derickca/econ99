@@ -1,0 +1,58 @@
+{
+  "number": "005",
+  "slug": "005-crypto-mining",
+  "status": "draft",
+  "title": "Crypto Mining",
+  "concept": "Speculation vs. Real-World Value",
+  "econ99Link": "/explore/?left=capitalism&right=ecological-limits",
+  "footerNote": "Real today: Ecological limits & useful work → econ99.certifiable.media",
+  "notes": "Draft 1 — tests Biscuit's innocent misunderstanding + stick punchline.",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "front" },
+        { "id": "zora", "pose": "front" }
+      ],
+      "camera": "Medium shot inside No Charge beside a low wooden museum table; Biscuit on the left sniffing eagerly at a dusty boxy 2021 computer graphics card, Zora standing calmly on the right.",
+      "scene": "A dusty vintage 2021 three-fan graphics card sits on a small museum stand with a tiny neat placard reading 'CRYPTO MINER'. Biscuit sniffs it happily with bright eager eyes and wagging tail, glowing mint collar shining. Zora watches calmly from the right.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "Ooh! For digging shiny rocks?", "x": 0.42, "y": 0.035, "tailX": 0.3, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "head-tilt" },
+        { "id": "zora", "pose": "tea-smirk" }
+      ],
+      "camera": "Medium two-shot, Biscuit tilting his head on the left, Zora standing on the right with her hovering tea mug.",
+      "scene": "Zora on the right raises a dry eyebrow above her hovering cream tea mug, delivering a calm deadpan explanation. Biscuit on the left tilts his head sharply sideways in growing confusion.",
+      "bubbles": [
+        { "speaker": "zora", "text": "No. Burning a nation's power on fake math.", "x": 0.54, "y": 0.035, "tailX": 0.68, "maxChars": 22 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "head-tilt" },
+        { "id": "bram", "pose": "baffled" }
+      ],
+      "camera": "Silent medium two-shot, Biscuit sitting on the left and Bram standing on the right beside the dusty vintage graphics card on the table.",
+      "scene": "Completely silent comic beat: Biscuit stares blankly at the dusty 2021 graphics card with a skeptical frown; Bram stands beside him with '???' glowing on his obsidian face screen and shoulders slightly raised.",
+      "bubbles": []
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "pointing" },
+        { "id": "zora", "pose": "front" }
+      ],
+      "camera": "Medium shot, Biscuit on the left proudly nudging a simple wooden fetch stick across the warm shop floor toward Zora on the right.",
+      "scene": "Biscuit grins proudly with bright happy eyes, using one chunky paw to slide a plain wooden branch stick neatly across the floor toward Zora's shoes, glowing mint-cyan collar shining. Zora smiles warmly with amused approval on the right.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "My hobby is better.", "x": 0.42, "y": 0.04, "tailX": 0.32, "maxChars": 18 }
+      ]
+    }
+  ]
+}

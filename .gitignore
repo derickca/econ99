@@ -3,3 +3,5 @@ node_modules/
 .dev.vars
 .wrangler/
 *.log
+comics/**/strip.svg
+comics/**/strip.png

@@ -1,0 +1,58 @@
+{
+  "number": "001",
+  "slug": "001-you-can-own-dirt",
+  "status": "draft",
+  "title": "You Can Own Dirt?",
+  "concept": "Community Land Trusts & Social Housing",
+  "econ99Link": "/case/vienna-public-housing/",
+  "footerNote": "Real today: Community Land Trusts & Vienna social housing → econ99.certifiable.media",
+  "notes": "Draft 1 — tests Nora + Biscuit + Zora interplay and Biscuit's blunt 4-word punchline.",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "three-quarter" },
+        { "id": "biscuit", "pose": "front" }
+      ],
+      "camera": "Medium shot, Nora on the left half facing slightly right, Biscuit sitting happily on a wooden shop stool on the right half looking up at her.",
+      "scene": "Nora holds up a framed yellowed 2020s paper notice with tiny legible red-stamped text reading 'RENT DUE: $2,400'. Biscuit looks up eagerly from the right, tail wagging, glowing mint-cyan collar shining softly. Shelves with quirky vintage 2000s relics sit softly in the lower background.",
+      "bubbles": [
+        { "speaker": "nora", "text": "They paid half their wage to a landlord.", "x": 0.42, "y": 0.035, "tailX": 0.34, "maxChars": 22 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "nora", "pose": "front" },
+        { "id": "biscuit", "pose": "pointing" }
+      ],
+      "camera": "Medium close-up centered slightly right on Biscuit sitting on the stool lifting one chunky paw earnestly; Nora stands listening on the far left.",
+      "scene": "Biscuit lifts one front paw excitedly with bright innocent eyes and a happy grin, his glowing mint-cyan translator collar lit softly as he asks a question. Nora smiles warmly listening on the left.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "Oh! Who built the house?", "x": 0.62, "y": 0.04, "tailX": 0.66, "maxChars": 18 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" }
+      ],
+      "camera": "Medium close-up centered on Zora in the lower two-thirds of the frame, clean uncluttered warm cream wall above her antennae.",
+      "scene": "Zora stands calmly with one wry eyebrow raised and a dry amused half-smile, holding her palm up beneath her small cream ceramic tea mug hovering effortlessly on a faint glowing mint-cyan ring. Soft sunlit shop plants in the lower background.",
+      "bubbles": [
+        { "speaker": "zora", "text": "Nope. Just owned the dirt.", "x": 0.5, "y": 0.04, "tailX": 0.5, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "head-tilt" }
+      ],
+      "camera": "Expressive close-up on Biscuit centered in the lower two-thirds, with a sunlit curved shop window softly behind him showing a lush green neighborhood co-op courtyard garden outside.",
+      "scene": "Biscuit tilts his head sharply sideways in utter comic bewilderment, eyebrows furrowed, skeptical wiggly mouth, glowing mint-cyan translator collar lit softly as he speaks.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "You can OWN dirt?", "x": 0.5, "y": 0.04, "tailX": 0.5, "maxChars": 18 }
+      ]
+    }
+  ]
+}

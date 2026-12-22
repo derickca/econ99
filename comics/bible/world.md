@@ -24,6 +24,15 @@ The name carries three quiet puns:
 
 ## Comic Writing Rules
 1. **Short bubbles only:** Aim for **5–8 words per speech bubble** (max 10). Never write paragraphs inside a panel.
-2. **Use silent beats:** Let a wordless stare, a raised eyebrow, or a tilted dog head carry Panel 3 whenever possible.
+2. **Use silent beats:** Let a wordless stare, a raised eyebrow, or a tilted dog head carry Panel 3 or Panel 4 whenever possible.
 3. **2–3 characters per panel:** Keeps visual framing clean and character references rock-solid.
-4. **Show the future casually:** Never explain "in our post-capitalist utopia." Just let a Tool Library sign, a Co-op Courtyard, or free repair bench sit casually in frame.
+4. **Show the future casually:** Never explain "in our post-capitalist utopia." Just let a Tool Library sign, a Co-op Courtyard, or a free repair bench sit casually in frame.
+
+## Production & Visual Consistency Guidelines (Batch 1 Learnings)
+1. **Full-bleed walls, never "empty top box":** Ask for a tall natural cream wall above characters' heads—never phrase it as "leave the top 28% empty," or the image model draws a literal horizontal header bar or inner border.
+2. **Frame heads in the lower two-thirds:** Keep Zora's tall antennae and Bram's hovering head comfortably below the top 22% bubble zone so speech bubbles never clip them.
+3. **Guard against 2-character feature bleed:** When Nora and Zora share a panel, explicitly restate their distinct species silhouettes (human bun + glasses vs. bald sage-green head + two green antennae) so features never cross over.
+4. **Keep Bram grounded unless using maglev:** Specify Bram standing normally on both feet on the shop floor unless a panel explicitly calls for floating a hand or lifting his head in shock.
+5. **Inspect every assembled strip before marking ready:** Always inspect rendered `strip.png` files for bubble padding, tail alignment, prop spelling, and character drift—and re-roll single panels with `gen-strip.mjs --panel N --force`.
+6. **Draft Stash → Promote with Companion Article:** All new comics incubate in `comics/drafts/`. Only strips that earn a genuine laugh *and* teach one crisp post-capitalist takeaway get promoted to `comics/published/` alongside a short companion article and `certifiable.media` reader feedback box.
+

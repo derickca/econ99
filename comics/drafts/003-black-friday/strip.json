@@ -1,0 +1,58 @@
+{
+  "number": "003",
+  "slug": "003-black-friday",
+  "status": "draft",
+  "title": "Black Friday",
+  "concept": "Future Misunderstandings & Enoughness",
+  "econ99Link": "/explore/?left=capitalism&right=ecological-limits",
+  "footerNote": "Real today: Post-growth & repair economies → econ99.certifiable.media",
+  "notes": "Draft 1 — tests a funny future misunderstanding with a wordless Panel 4 silent reaction beat.",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "three-quarter" },
+        { "id": "zora", "pose": "front" }
+      ],
+      "camera": "Medium shot inside No Charge beside an open cardboard archive crate on the counter; Nora on the left, Zora on the right.",
+      "scene": "Nora pulls a loud crumpled red-and-yellow vintage 2014 store flyer reading 'BLACK FRIDAY' out of a dusty crate with bright curiosity. Zora watches from the right with arms lightly crossed.",
+      "bubbles": [
+        { "speaker": "nora", "text": "Ooh, a 2014 'Black Friday' flyer!", "x": 0.42, "y": 0.035, "tailX": 0.32, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "nora", "pose": "front" },
+        { "id": "zora", "pose": "profile" }
+      ],
+      "camera": "Medium shot, Nora looking slightly puzzled on the left, Zora on the right bowing her head solemnly.",
+      "scene": "Zora closes her eyes gently and bows her head with both hands folded respectfully at her chest in solemn sympathy, thinking it was a sad memorial holiday. Nora blinks in mild surprise on the left.",
+      "bubbles": [
+        { "speaker": "zora", "text": "Ah. Their solemn day of mourning.", "x": 0.56, "y": 0.035, "tailX": 0.66, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "nora", "pose": "surprised" },
+        { "id": "zora", "pose": "puzzled" }
+      ],
+      "camera": "Medium two-shot, Nora shrugging awkwardly on the left, Zora leaning slightly forward in genuine bewilderment on the right.",
+      "scene": "Nora lifts both hands awkwardly with a sheepish wince as she explains the truth; Zora's eyes widen slightly and her antennae curl inward in pure confusion.",
+      "bubbles": [
+        { "speaker": "nora", "text": "No... they stampeded stores for cheap TVs.", "x": 0.45, "y": 0.035, "tailX": 0.3, "maxChars": 22 }
+      ]
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "bram", "pose": "baffled" },
+        { "id": "biscuit", "pose": "head-tilt" }
+      ],
+      "camera": "Deadpan medium two-shot, Bram on the left and Biscuit sitting on a stool on the right, both staring quietly forward in comic silence.",
+      "scene": "Completely silent reaction beat: Bram stands on the left with '???' glowing on his obsidian face screen while resting a hand on a neatly repaired modular flat-screen on the free repair shelf; Biscuit sits on the right with his head tilted sharply sideways in skeptical dog confusion.",
+      "bubbles": []
+    }
+  ]
+}
