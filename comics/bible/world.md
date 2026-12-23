@@ -33,6 +33,9 @@ The name carries three quiet puns:
 2. **Frame heads in the lower two-thirds:** Keep Zora's tall antennae and Bram's hovering head comfortably below the top 22% bubble zone so speech bubbles never clip them.
 3. **Guard against 2-character feature bleed:** When Nora and Zora share a panel, explicitly restate their distinct species silhouettes (human bun + glasses vs. bald sage-green head + two green antennae) so features never cross over.
 4. **Keep Bram grounded unless using maglev:** Specify Bram standing normally on both feet on the shop floor unless a panel explicitly calls for floating a hand or lifting his head in shock.
-5. **Inspect every assembled strip before marking ready:** Always inspect rendered `strip.png` files for bubble padding, tail alignment, prop spelling, and character drift—and re-roll single panels with `gen-strip.mjs --panel N --force`.
+5. **Inspect every assembled strip before marking ready:** Always inspect rendered `strip.jpg` files for bubble padding, tail alignment, prop spelling, and character drift—and re-roll single panels with `gen-strip.mjs --panel N --force`.
 6. **Draft Stash → Promote with Companion Article:** All new comics incubate in `comics/drafts/`. Only strips that earn a genuine laugh *and* teach one crisp post-capitalist takeaway get promoted to `comics/published/` alongside a short companion article and `certifiable.media` reader feedback box.
+7. **Never end a strip on a policy proposal (Swarm v1 learning):** Let the 4-panel strip land the human laugh or absurdity (e.g., *"So getting better... was the bug?"*), and let the short companion article underneath pitch the real-world policy solution (drug prize funds, CLTs, worker co-ops, tool libraries).
+8. **Subtle self-standing signage:** Where natural, include a quiet `NO CHARGE · Est. 2075` sign or window decal in backgrounds so any shared strip makes sense even to a first-time viewer.
+
 

@@ -63,6 +63,31 @@ function renderBubble(b, panelSize) {
     </g>`;
   }
 
+  if (b.type === 'paywall') {
+    const pwW = Math.min(panelSize - 24, Math.max(210, Math.round(longest * charW + padX * 2 + 28)));
+    const pwH = lines.length * lineH + padY * 2 + 6;
+    const pwX = Math.max(12, Math.min(panelSize - pwW - 12, Math.round((b.x ?? 0.5) * panelSize - pwW / 2)));
+    const pwTailX = Math.round((b.tailX ?? (b.x ?? 0.5)) * panelSize);
+    const pwTailTipY = Math.round(b.tailY ? b.tailY * panelSize : y + pwH + 20);
+    const pwCenter = Math.max(pwX + 26, Math.min(pwX + pwW - 26, pwTailX));
+    const lockX = pwX + 16;
+    const lockY = y + Math.round(pwH / 2) - 11;
+    const pwTexts = lines.map((line, idx) =>
+      `<text x="${pwX + 44 + (pwW - 56) / 2}" y="${y + padY + 3 + Math.round(fontSize * 0.92) + idx * lineH}" text-anchor="middle" font-family="'DejaVu Sans', system-ui, sans-serif" font-size="${fontSize - 1}" font-weight="800" letter-spacing="0.4" fill="#9E2A2B">${esc(line)}</text>`
+    ).join('');
+    return `<g class="bubble paywall">
+      <path d="M ${pwCenter - 8} ${y + pwH - 2} L ${pwTailX} ${pwTailTipY} L ${pwCenter + 8} ${y + pwH - 2} Z" fill="#FFF4E6" stroke="#9E2A2B" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="${pwX}" y="${y}" width="${pwW}" height="${pwH}" rx="12" ry="12" fill="#FFF4E6" stroke="#9E2A2B" stroke-width="2.8" stroke-dasharray="6 3"/>
+      <path d="M ${pwCenter - 6.5} ${y + pwH - 3} L ${pwTailX} ${pwTailTipY - 3} L ${pwCenter + 6.5} ${y + pwH - 3} Z" fill="#FFF4E6"/>
+      <g transform="translate(${lockX}, ${lockY})">
+        <path d="M 5 10 V 6 A 6 6 0 0 1 17 6 V 10" fill="none" stroke="#9E2A2B" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="2" y="10" width="18" height="13" rx="3" fill="#C85A32" stroke="#1F2925" stroke-width="1.8"/>
+        <circle cx="11" cy="16" r="2" fill="#FFF4E6"/>
+      </g>
+      ${pwTexts}
+    </g>`;
+  }
+
   const tailX = Math.round((b.tailX ?? (b.x ?? 0.5)) * panelSize);
   const tailTipY = Math.round(b.tailY ? b.tailY * panelSize : y + h + 20);
   const anchorCenter = Math.max(x + 26, Math.min(x + w - 26, tailX));

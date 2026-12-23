@@ -1,0 +1,59 @@
+{
+  "number": "P1",
+  "slug": "p1-grand-opening",
+  "status": "draft",
+  "title": "Grand Opening",
+  "concept": "Gift & Repair Commons",
+  "econ99Link": "/explore/?left=capitalism&right=shared-commons",
+  "footerNote": "Real today: Repair cafés & free civic libraries → econ99.certifiable.media",
+  "notes": "Pilot 1 (v2 post-swarm consensus): Pinned About/Intro strip introducing No Charge, Est. 2075, co-op ownership, and Bram's sagging 2% battery punchline.",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "front" },
+        { "id": "bram", "pose": "front" },
+        { "id": "biscuit", "pose": "front" }
+      ],
+      "camera": "Wide exterior street shot of the sunlit neighborhood corner shop in 2075; tall bright calm sky in the top quarter of the frame, with the wooden shop sign mounted in the middle third right above the shop door and Nora (left), Bram (center), and Biscuit (right) standing on the sidewalk in the lower half.",
+      "scene": "Warm sunlit street outside the cozy solarpunk corner shopfront with lush planter boxes, curved glass windows, and a quiet monorail softly visible in the distant sky. Mounted cleanly in the middle of the frame above the wooden doorway (comfortably below the top sky) is a crisp hand-painted wooden sign reading 'NO CHARGE' in bold letters with tidy subtitle '2000s Museum & Free Repair · Est. 2075'. Nora (human with curly brown bun and round glasses) smiles gesturing up at the sign; Bram (strictly matching reference: dark charcoal obsidian face screen with two glowing mint-teal dot eyes and smile, ivory head floating on mint maglev neck gap, forest-green zip vest) beams proudly beside her; Biscuit wags happily on the right.",
+      "bubbles": [
+        { "speaker": "nora", "text": "Sign's up! Our co-op is open.", "x": 0.28, "y": 0.02, "tailX": 0.28, "maxChars": 17 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "bram", "pose": "maglev-reach" },
+        { "id": "biscuit", "pose": "pointing" }
+      ],
+      "camera": "Medium shot outside the shop entrance; Bram stands on the left while his floating maglev hand reaches high up with a small paintbrush, Biscuit sits on the right lifting a paw curiously.",
+      "scene": "Bram stands calmly on the left while his detached right forearm and hand float gracefully upward along a soft mint-cyan maglev stream, touching up the painted letter 'E' on the wooden 'NO CHARGE' sign edge. Biscuit sits on the right looking up curiously with one front paw raised and glowing mint collar lit.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "Why 'No Charge'?", "x": 0.72, "y": 0.34, "tailX": 0.72, "maxChars": 16 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" }
+      ],
+      "camera": "Medium shot inside No Charge centered on Zora in the lower two-thirds beside a neat sunlit museum display case.",
+      "scene": "Zora stands calmly with her dry half-lidded smirk and hovering ceramic tea mug floating above her palm on a faint mint ring. Beside her sits a tidy glass display case labeled '2000–2030' holding a vintage credit card, paper receipt, and flip phone.",
+      "bubbles": [
+        { "speaker": "zora", "text": "In the 2000s, almost everything had a fee.", "x": 0.74, "y": 0.025, "tailX": 0.56, "maxChars": 16 }
+      ]
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "bram", "pose": "baffled" }
+      ],
+      "camera": "Comic close-up on Bram centered in the lower two-thirds inside the cozy repair shop, clean warm cream wall above.",
+      "scene": "Bram slumps sleepily against the wooden workbench with shoulders drooped and his smooth matte-ivory head sagging slightly closer to his collar on a dim flickering mint-cyan maglev ring; his dark obsidian face screen displays a tiny red-amber low-battery icon and glowing text '2%'.",
+      "bubbles": [
+        { "speaker": "bram", "text": "...Also, someone plug me in.", "x": 0.5, "y": 0.035, "tailX": 0.5, "maxChars": 20 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "number": "P2",
+  "slug": "p2-whos-the-boss",
+  "status": "draft",
+  "title": "Who's the Boss?",
+  "concept": "Worker Co-ops & Democratic Workplaces",
+  "econ99Link": "/explore/?left=capitalism&right=worker-owned",
+  "footerNote": "Real today: Worker co-ops & Mondragon → econ99.certifiable.media",
+  "notes": "Pilot 2 (v2 post-swarm consensus): Equal-citizen onboarding + 'Did they get a vote?' bridge + circle-pointing co-op visual gag in P4.",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "three-quarter" },
+        { "id": "bram", "pose": "front" }
+      ],
+      "camera": "Medium two-shot inside No Charge beside an open archive box; Nora on the left holding up a cheap framed award, Bram standing on the right.",
+      "scene": "Nora smiles eagerly holding up a dusty vintage 2024 plastic-framed paper certificate clearly reading 'EMPLOYEE OF THE MONTH' with a gold foil star. Bram stands on the right leaning in with polite curiosity.",
+      "bubbles": [
+        { "speaker": "nora", "text": "Bram! A 2024 'Employee of the Month'!", "x": 0.44, "y": 0.03, "tailX": 0.3, "maxChars": 22 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "bram", "pose": "maglev-reach" }
+      ],
+      "camera": "Medium close-up on Bram in the lower two-thirds inspecting the cheap paper plaque.",
+      "scene": "Bram floats his detached right forearm slightly forward on a gentle mint-cyan maglev stream, turning the cheap plastic 'EMPLOYEE OF THE MONTH' frame over earnestly to check if there is anything else on the back.",
+      "bubbles": [
+        { "speaker": "bram", "text": "Paper? Did they get a vote?", "x": 0.68, "y": 0.035, "tailX": 0.48, "maxChars": 18 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" },
+        { "id": "bram", "pose": "front" }
+      ],
+      "camera": "Medium two-shot, Zora on the left with her hovering tea mug, Bram on the right looking mildly stunned.",
+      "scene": "Zora raises one dry eyebrow above her hovering cream tea mug on the left; Bram stands on the right looking down at the cheap paper plaque in quiet disbelief.",
+      "bubbles": [
+        { "speaker": "zora", "text": "No. Still got laid off Friday.", "x": 0.44, "y": 0.035, "tailX": 0.32, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "nora", "pose": "front" },
+        { "id": "bram", "pose": "front" },
+        { "id": "zora", "pose": "front" },
+        { "id": "biscuit", "pose": "pointing" }
+      ],
+      "camera": "Medium-wide playful four-character group shot in the lower two-thirds of No Charge shop floor; clean warm cream upper wall above their heads.",
+      "scene": "Playful circular co-op pointing gag: Nora (far left, curly brown bun, round glasses, terracotta overshirt) points warmly at Bram; Bram (center-left, STRICTLY matte-ivory ceramic oval head with DARK CHARCOAL OBSIDIAN FACE SCREEN displaying two bright glowing mint-teal oval eyes and smile, floating on mint maglev neck gap, forest-green zip vest) points cheerfully at Zora; Zora (far right, STRICTLY bald sage-green alien head with TWO prominent curved green bulb-tipped antennae on top and NO pointed ears, cream turtleneck) points calmly back toward Nora; and Biscuit (front-center sitting proudly with glowing mint collar) grins widely while pointing one chunky paw directly at his own chest!",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "So who's the boss here?", "x": 0.5, "y": 0.035, "tailX": 0.5, "maxChars": 22 }
+      ]
+    }
+  ]
+}

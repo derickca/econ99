@@ -3,10 +3,10 @@
   "slug": "002-glued-shut",
   "status": "draft",
   "title": "Glued Shut",
-  "concept": "Right-to-Repair & Anti-Obsolescence",
+  "concept": "Right-to-Repair & Modular Design",
   "econ99Link": "/explore/?left=capitalism&right=ecological-limits",
   "footerNote": "Real today: Right-to-Repair laws & modular Fairphone → econ99.certifiable.media",
-  "notes": "Draft 1 — showcases Maglev Bram's floating-hand repair ability and head-hover shock gag.",
+  "notes": "v2 (post-swarm consensus): Factual 'battery's glued in' + outcome-based P3 wording, plus re-rolling P3 to remove thin white border.",
   "panels": [
     {
       "image": "panels/p1.jpg",
@@ -15,9 +15,9 @@
         { "id": "bram", "pose": "front" }
       ],
       "camera": "Medium shot across the wooden repair workbench, Nora on the left handing an old phone across to Bram on the right.",
-      "scene": "Nora smiles eagerly on the left, holding out a chunky vintage 2022 black glass smartphone toward Bram on the right. Bram looks down warmly at the phone across the neat repair bench.",
+      "scene": "Nora smiles eagerly on the left, holding out a chunky vintage 2022 black glass smartphone toward Bram on the right. Bram stands normally on both feet looking warmly at the phone across the neat repair bench.",
       "bubbles": [
-        { "speaker": "nora", "text": "2022 phone! Just needs a battery.", "x": 0.42, "y": 0.035, "tailX": 0.3, "maxChars": 20 }
+        { "speaker": "nora", "text": "2022 phone! Just needs a battery.", "x": 0.42, "y": 0.03, "tailX": 0.3, "maxChars": 20 }
       ]
     },
     {
@@ -26,9 +26,9 @@
         { "id": "bram", "pose": "maglev-reach" }
       ],
       "camera": "Medium shot of Bram on the left-center reaching gracefully across the wooden repair bench toward the vintage phone on the right.",
-      "scene": "Bram stands calmly while his detached right forearm and hand float cleanly forward across a soft glowing mint-cyan maglev stream holding a small screwdriver. As his floating hand tries to lift the back of the 2022 black phone, sticky messy white strands of factory glue stretch out, sealing the phone completely shut. Bram looks surprised.",
+      "scene": "Bram stands calmly while his detached right forearm and hand float cleanly forward across a soft glowing mint-cyan maglev stream holding a small screwdriver. As his floating hand tries to lift the back of the 2022 black phone, sticky messy white strands of factory glue stretch out, sealing the battery inside. Bram looks surprised.",
       "bubbles": [
-        { "speaker": "bram", "text": "Wait... it's glued solid.", "x": 0.68, "y": 0.04, "tailX": 0.43, "maxChars": 18 }
+        { "speaker": "bram", "text": "Wait... the battery's glued in?!", "x": 0.67, "y": 0.035, "tailX": 0.43, "maxChars": 19 }
       ]
     },
     {
@@ -37,10 +37,10 @@
         { "id": "zora", "pose": "tea-smirk" },
         { "id": "bram", "pose": "front" }
       ],
-      "camera": "Medium two-shot, Zora leaning casually on the left with her hovering tea mug, Bram standing on the right holding the glued-shut vintage phone.",
+      "camera": "Medium two-shot in the lower two-thirds, Zora leaning casually on the left with her hovering tea mug, Bram standing on the right holding the glued vintage phone.",
       "scene": "Zora smirks dryly from the left with her hovering cream tea mug above her palm, speaking calmly to Bram. Bram on the right stares down at the glued phone in quiet confusion.",
       "bubbles": [
-        { "speaker": "zora", "text": "So you'd trash it and buy a new one.", "x": 0.44, "y": 0.035, "tailX": 0.32, "maxChars": 21 }
+        { "speaker": "zora", "text": "So most people just bought a new one.", "x": 0.46, "y": 0.03, "tailX": 0.32, "maxChars": 21 }
       ]
     },
     {

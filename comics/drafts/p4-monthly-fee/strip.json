@@ -1,0 +1,58 @@
+{
+  "number": "P4",
+  "slug": "p4-monthly-fee",
+  "status": "draft",
+  "title": "Monthly Fee",
+  "concept": "Open-Source & Public Digital Commons",
+  "econ99Link": "/explore/?left=capitalism&right=shared-commons",
+  "footerNote": "Real today: Open-source software & public digital commons → econ99.certifiable.media",
+  "notes": "Pilot 4 (v2 post-swarm consensus): Flipped P1 to Nora (protecting Biscuit's zero-history voice) + padlock 'UPGRADE TO PREMIUM BARK' visual bubble gag in P4.",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "three-quarter" },
+        { "id": "biscuit", "pose": "front" }
+      ],
+      "camera": "Medium two-shot inside No Charge; Nora on the left holding open a thick vintage binder labeled '2025 SUBSCRIPTIONS', Biscuit sitting on a stool on the right tapping his glowing mint collar curiously.",
+      "scene": "Nora opens a chunky vintage archive binder labeled '2025 SUBSCRIPTIONS' on the wooden counter, pointing playfully toward Biscuit's glowing mint-cyan translator collar (matching Nora's glowing mint wristband). Biscuit looks up attentively.",
+      "bubbles": [
+        { "speaker": "nora", "text": "In 2025, your collar would cost $19.99 a month.", "x": 0.48, "y": 0.03, "tailX": 0.3, "maxChars": 24 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "nora", "pose": "front" },
+        { "id": "biscuit", "pose": "head-tilt" }
+      ],
+      "camera": "Medium close-up, Nora grimacing slightly over the binder on the left, Biscuit tilting his head skeptically on the right.",
+      "scene": "Nora flips a page in the 2025 subscriptions binder with a wry wince; Biscuit tilts his head sharply sideways in growing disbelief, collar glowing softly.",
+      "bubbles": [
+        { "speaker": "nora", "text": "Plus ads between sentences.", "x": 0.42, "y": 0.035, "tailX": 0.32, "maxChars": 19 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" }
+      ],
+      "camera": "Medium close-up centered on Zora in the lower two-thirds, clean warm cream shop wall above.",
+      "scene": "Zora smirks dryly with one raised eyebrow while holding her palm beneath her hovering ceramic tea mug on its faint mint ring.",
+      "bubbles": [
+        { "speaker": "zora", "text": "Miss a payment? Muted.", "x": 0.5, "y": 0.035, "tailX": 0.5, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "head-tilt" }
+      ],
+      "camera": "Expressive comic close-up centered on Biscuit in the lower two-thirds inside No Charge, clean warm cream wall above.",
+      "scene": "Biscuit sits wide-eyed with ears perked in pure comic horror, mouth opened wide trying to protest while tapping his glowing mint-cyan translator collar with one frantic paw.",
+      "bubbles": [
+        { "speaker": "biscuit", "type": "paywall", "text": "UPGRADE TO PREMIUM BARK", "x": 0.5, "y": 0.035, "tailX": 0.5, "maxChars": 16 }
+      ]
+    }
+  ]
+}

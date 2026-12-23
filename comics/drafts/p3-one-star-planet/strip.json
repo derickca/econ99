@@ -1,0 +1,57 @@
+{
+  "number": "P3",
+  "slug": "p3-one-star-planet",
+  "status": "draft",
+  "title": "One-Star Planet",
+  "concept": "Housing as a Human Right (Zora's Backstory)",
+  "econ99Link": "/explore/?left=capitalism&right=democratic-socialism",
+  "footerNote": "Real today: Public housing & Finland Housing First → econ99.certifiable.media",
+  "notes": "Pilot 3 (v2 post-swarm unanimous winner): Separate from #001 — Zora's standalone off-world arrival backstory via a one-star alien Earth travel guide ('The star was for dogs.').",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "front" },
+        { "id": "zora", "pose": "front" }
+      ],
+      "camera": "Medium two-shot inside No Charge beside the sunlit curved window showing the lush 2075 green city skyline and sky-tram; Nora on the left, Zora on the right.",
+      "scene": "Nora leans warmly toward Zora with friendly curiosity, gesturing lightly toward the sunny 2075 skyline outside. Zora stands calmly on the right with a small wry half-smile.",
+      "bubbles": [
+        { "speaker": "nora", "text": "Why'd you only move here in 2060?", "x": 0.44, "y": 0.03, "tailX": 0.3, "maxChars": 21 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" }
+      ],
+      "camera": "Medium close-up centered on Zora in the lower two-thirds holding up a colorful vintage retro-futuristic galactic paperback travel guide facing forward toward the viewer so the cover is large and legible.",
+      "scene": "Zora holds up a quirky thin retro-sci-fi alien travel guidebook facing clearly toward the viewer. The bold clean cover reads 'EARTH' at the top, followed by one filled gold star and four empty star outlines, and clean bold cover blurb text: 'Natives pay rent on their own planet.' Zora gives a dry smirk beside it.",
+      "bubbles": [
+        { "speaker": "zora", "text": "Our 2024 review.", "x": 0.5, "y": 0.035, "tailX": 0.56, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "nora", "pose": "surprised" }
+      ],
+      "camera": "Close-up on Nora centered in the lower two-thirds looking down at the open alien travel guide in her hands.",
+      "scene": "Wordless silent comic beat: Nora holds the small alien travel guide open, reading it with an awkward sheepish wince and slightly raised shoulders, unable to argue with it.",
+      "bubbles": []
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "head-tilt" },
+        { "id": "zora", "pose": "front" }
+      ],
+      "camera": "Medium two-shot, Biscuit perched on a shop stool on the left peeking curiously at the guidebook, Zora standing warmly on the right smiling softly down at Biscuit.",
+      "scene": "Biscuit tilts his head curiously on the left with his glowing mint collar lit; Zora smiles warmly and affectionately down at Biscuit from the right, gently patting near him with genuine fondness.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "Only one star?", "x": 0.28, "y": 0.035, "tailX": 0.28, "maxChars": 16 },
+        { "speaker": "zora", "text": "The star was for dogs.", "x": 0.72, "y": 0.045, "tailX": 0.72, "maxChars": 16 }
+      ]
+    }
+  ]
+}

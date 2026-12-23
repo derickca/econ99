@@ -5,8 +5,8 @@
   "title": "No Profit in Cures",
   "concept": "Public R&D & Open Medicine Prize Funds",
   "econ99Link": "/case/empty-antibiotic-pipeline/",
-  "footerNote": "Real today: Public R&D & antibiotic prize proposals → econ99.certifiable.media",
-  "notes": "Draft 1 — grounded directly in the WHO empty antibiotic pipeline story on Econ99.",
+  "footerNote": "Real today: WHO antibiotic gap & public drug prizes → econ99.certifiable.media",
+  "notes": "v2 (post-swarm consensus): Fixed false 'stopped making' -> 'almost nobody made', replaced policy-pitch P4 with Bram's literal-logic punchline ('So getting better... was the bug?').",
   "panels": [
     {
       "image": "panels/p1.jpg",
@@ -17,7 +17,7 @@
       "camera": "Medium two-shot inside No Charge, Bram on the left holding a slim minimalist translucent glass future slate, Nora leaning in curiously on the right.",
       "scene": "Bram holds a paper-thin minimalist translucent glass reader glowing faintly mint-cyan, reading calmly from a 2025 historical medical archive. Nora leans over from the right, listening intently.",
       "bubbles": [
-        { "speaker": "bram", "text": "In 2025, they stopped making new antibiotics.", "x": 0.46, "y": 0.035, "tailX": 0.3, "maxChars": 23 }
+        { "speaker": "bram", "text": "By 2025, almost nobody made new antibiotics.", "x": 0.46, "y": 0.03, "tailX": 0.3, "maxChars": 23 }
       ]
     },
     {
@@ -29,7 +29,7 @@
       "camera": "Medium two-shot, Nora looking bright and hopeful on the left, Zora standing deadpan with arms crossed on the right.",
       "scene": "Nora raises her hands excitedly with wide hopeful eyes, assuming humanity had conquered all bacteria; Zora stands calmly on the right with deadpan half-lidded eyes.",
       "bubbles": [
-        { "speaker": "nora", "text": "Whoa—did they beat all infections?", "x": 0.44, "y": 0.035, "tailX": 0.3, "maxChars": 20 }
+        { "speaker": "nora", "text": "Whoa—they beat every germ?", "x": 0.44, "y": 0.035, "tailX": 0.3, "maxChars": 20 }
       ]
     },
     {
@@ -40,7 +40,7 @@
       "camera": "Medium close-up centered on Zora in the lower two-thirds, clean warm cream shop wall above.",
       "scene": "Zora holds up her palm with her hovering cream tea mug floating on its faint mint ring, one eyebrow arched in dry ironic disbelief.",
       "bubbles": [
-        { "speaker": "zora", "text": "Nope. Cures only sell once. Bad profit.", "x": 0.5, "y": 0.035, "tailX": 0.5, "maxChars": 22 }
+        { "speaker": "zora", "text": "Nope. Cures sell once. Bad business.", "x": 0.5, "y": 0.03, "tailX": 0.5, "maxChars": 22 }
       ]
     },
     {
@@ -51,7 +51,7 @@
       "camera": "Expressive close-up on Bram centered in the lower two-thirds, clean warm cream wall above.",
       "scene": "Bram's matte-ivory head floats an extra two inches higher above his glowing mint-cyan neck gap, palms upturned in earnest logical confusion, obsidian face screen displaying glowing mint-teal '???'.",
       "bubbles": [
-        { "speaker": "bram", "text": "Why not just... pay scientists a prize?", "x": 0.5, "y": 0.035, "tailX": 0.5, "maxChars": 22 }
+        { "speaker": "bram", "text": "So getting better... was the bug?", "x": 0.5, "y": 0.03, "tailX": 0.5, "maxChars": 20 }
       ]
     }
   ]
