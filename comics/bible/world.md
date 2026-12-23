@@ -37,5 +37,8 @@ The name carries three quiet puns:
 6. **Draft Stash → Promote with Companion Article:** All new comics incubate in `comics/drafts/`. Only strips that earn a genuine laugh *and* teach one crisp post-capitalist takeaway get promoted to `comics/published/` alongside a short companion article and `certifiable.media` reader feedback box.
 7. **Never end a strip on a policy proposal (Swarm v1 learning):** Let the 4-panel strip land the human laugh or absurdity (e.g., *"So getting better... was the bug?"*), and let the short companion article underneath pitch the real-world policy solution (drug prize funds, CLTs, worker co-ops, tool libraries).
 8. **Subtle self-standing signage:** Where natural, include a quiet `NO CHARGE · Est. 2075` sign or window decal in backgrounds so any shared strip makes sense even to a first-time viewer.
+9. **Aim for 7–8/10 NYT / *xkcd* reader intelligence:** Skip broad surface-level memes and trust smart readers to connect the final 10% themselves. Target surprising real structural paradoxes (GDP counting disasters/excluding care, tying jobs to survival during automation, unearned transit land windfalls, paywalled public R&D).
+10. **Punchline Factory workflow (beat AI predictability):** Never settle for the first logical punchline. Generate 6–12 wildly different comedic swings per premise across distinct engines (literal escalation, misdirection, physical visual gags, deadpan understatement, species/role flips), discard 90%, and let the human showrunner remix the winners before drawing a single panel.
+
 
 

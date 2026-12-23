@@ -1,0 +1,60 @@
+{
+  "number": "008",
+  "slug": "008-ahead-of-my-time",
+  "status": "draft",
+  "title": "Ahead of My Time",
+  "concept": "AI Automation & Shared Dividends",
+  "econ99Link": "/explore/?left=capitalism&right=automated-dividends",
+  "footerNote": "Real today: Sovereign funds & shared AI dividends → econ99.certifiable.media",
+  "notes": "Showrunner-remixed 8/10 NYT/xkcd level strip on AI job panic and Biscuit's classic deadpan exit.",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "three-quarter" },
+        { "id": "bram", "pose": "front" }
+      ],
+      "camera": "Medium two-shot inside No Charge in the lower two-thirds beneath a tall warm cream shop wall; Nora on the left holding up a vintage 2025 newspaper, Bram listening calmly on the right.",
+      "scene": "Nora holds up a yellowed vintage 2025 newspaper facing clearly toward the viewer with a bold crisp front-page headline reading 'AI THREATENS JOBS'. Nora looks wryly amazed as she shows it to Bram on the right (matte-ivory floating head, dark charcoal obsidian screen with glowing mint-teal eyes, forest-green zip vest).",
+      "bubbles": [
+        { "speaker": "nora", "text": "They were scared machines would do the work.", "x": 0.36, "y": 0.02, "tailX": 0.28, "maxChars": 20 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "bram", "pose": "front" },
+        { "id": "nora", "pose": "front" }
+      ],
+      "camera": "Medium close-up centered slightly right on Bram in the lower two-thirds explaining earnestly; Nora stands listening on the far left.",
+      "scene": "Bram (matte-ivory ceramic head floating on glowing mint-cyan maglev neck gap, dark obsidian face screen with thoughtful glowing mint-teal eyes, forest-green zip vest) gestures earnestly with one hand as he explains the historical rule. Nora listens thoughtfully on the left with the folded newspaper under her arm.",
+      "bubbles": [
+        { "speaker": "bram", "text": "Because they tied 'having a job' with 'afford to live.'", "x": 0.54, "y": 0.025, "tailX": 0.6, "maxChars": 25 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "biscuit", "pose": "front" }
+      ],
+      "camera": "Cozy medium shot in the lower two-thirds inside a sunny patch of floor in No Charge near the curved green-skyline window; tall uncluttered warm cream wall above.",
+      "scene": "Biscuit curls up contentedly in a snug cozy ball on a soft woven forest-green floor cushion in a warm sunbeam, chin resting lazily on his front paws, eyes blissfully half-closed as he settles in for a nap, his sleek glowing mint-cyan translator collar shining softly.",
+      "bubbles": [
+        { "speaker": "biscuit", "text": "Let me know when robots come to take my job.", "x": 0.5, "y": 0.03, "tailX": 0.5, "maxChars": 23 }
+      ]
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" },
+        { "id": "biscuit", "pose": "front" }
+      ],
+      "camera": "Medium shot in the lower two-thirds; Zora stands calmly on the left looking down with a dry amused smirk and hovering tea mug, Biscuit remains curled up snugly on his floor cushion on the right cracking one smug happy eye open.",
+      "scene": "Zora stands on the left holding her hovering ceramic tea mug above her palm on a faint mint ring, one eyebrow raised dryly as she looks down at Biscuit. Biscuit stays happily curled up on his sunny green floor cushion on the right, opening one sly, deeply satisfied eye with a tiny smug dog grin and glowing mint collar.",
+      "bubbles": [
+        { "speaker": "zora", "text": "But you don't have a job.", "x": 0.62, "y": 0.02, "tailX": 0.42, "maxChars": 17 },
+        { "speaker": "biscuit", "text": "Ahead of my time.", "x": 0.75, "y": 0.24, "tailX": 0.72, "maxChars": 15 }
+      ]
+    }
+  ]
+}

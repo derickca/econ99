@@ -48,42 +48,53 @@ async function main() {
   parts.push({ text: opts.prompt });
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(opts.model)}:generateContent`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,
+  const payload = JSON.stringify({
+    contents: [{ parts }],
+    generationConfig: {
+      responseModalities: ['IMAGE'],
+      imageConfig: { aspectRatio: opts.aspect },
     },
-    body: JSON.stringify({
-      contents: [{ parts }],
-      generationConfig: {
-        responseModalities: ['IMAGE'],
-        imageConfig: { aspectRatio: opts.aspect },
-      },
-    }),
   });
 
-  if (!res.ok) {
-    const errText = await res.text();
-    console.error(`Gemini API error ${res.status}: ${errText.slice(0, 500)}`);
-    process.exit(1);
-  }
-
-  const json = await res.json();
-  const candidates = json.candidates || [];
   let imgPart = null;
-  for (const c of candidates) {
-    for (const p of (c.content && c.content.parts) || []) {
-      if (p.inlineData && p.inlineData.data) {
-        imgPart = p.inlineData;
-        break;
+  let lastErr = '';
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      body: payload,
+    });
+
+    if (!res.ok) {
+      lastErr = `Gemini API error ${res.status}: ${(await res.text()).slice(0, 400)}`;
+      if (res.status >= 500 && attempt < 2) {
+        await new Promise(r => setTimeout(r, 1500));
+        continue;
       }
+      console.error(lastErr);
+      process.exit(1);
+    }
+
+    const json = await res.json();
+    for (const c of json.candidates || []) {
+      for (const p of (c.content && c.content.parts) || []) {
+        if (p.inlineData && p.inlineData.data) {
+          imgPart = p.inlineData;
+          break;
+        }
+      }
+      if (imgPart) break;
     }
     if (imgPart) break;
+    lastErr = `No image returned by Gemini API (attempt ${attempt}): ${JSON.stringify(json).slice(0, 400)}`;
+    if (attempt < 2) await new Promise(r => setTimeout(r, 1500));
   }
 
   if (!imgPart) {
-    console.error('No image returned by Gemini API:', JSON.stringify(json).slice(0, 500));
+    console.error(lastErr);
     process.exit(1);
   }
 

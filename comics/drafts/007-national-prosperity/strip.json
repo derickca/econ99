@@ -1,0 +1,63 @@
+{
+  "number": "007",
+  "slug": "007-national-prosperity",
+  "status": "draft",
+  "title": "National Prosperity",
+  "concept": "Beyond GDP & Invisible Care Work",
+  "econ99Link": "/explore/?left=capitalism&right=care-centered",
+  "footerNote": "Real today: Wellbeing budgets & care economies → econ99.certifiable.media",
+  "notes": "Showrunner-remixed 8/10 NYT/xkcd level strip on GDP paradoxes (Samuelson care paradox + oil spill cleanup counting as growth).",
+  "panels": [
+    {
+      "image": "panels/p1.jpg",
+      "cast": [
+        { "id": "nora", "pose": "three-quarter" },
+        { "id": "bram", "pose": "front" }
+      ],
+      "camera": "Medium wide two-shot inside No Charge with characters standing firmly on the shop floor in the lower half beneath a tall empty warm cream wall; Nora on the left holding a vintage 2020s folded newspaper, Bram standing normally on both feet on the right.",
+      "scene": "Nora holds open a yellowed vintage 2020s newspaper with a bold legible front-page headline reading 'GDP GROWTH REPORT'. Bram stands firmly on both feet on the shop floor on the right (NOT floating—feet planted naturally on the floor; dark charcoal obsidian face screen with glowing mint-teal eyes, ivory head over mint maglev neck gap, forest-green zip vest) gesturing matter-of-factly toward the paper.",
+      "bubbles": [
+        { "speaker": "nora", "text": "They measured 'economic output.'", "x": 0.27, "y": 0.02, "tailX": 0.28, "maxChars": 16 },
+        { "speaker": "bram", "text": "And raising kids counted as $0.", "x": 0.73, "y": 0.08, "tailX": 0.72, "maxChars": 16 }
+      ]
+    },
+    {
+      "image": "panels/p2.jpg",
+      "cast": [
+        { "id": "nora", "pose": "front" },
+        { "id": "bram", "pose": "baffled" }
+      ],
+      "camera": "Medium two-shot inside No Charge in the lower two-thirds; Nora on the left explaining with a wry grin, Bram on the right cheerfully mimicking a mind-blown explosion gesture with both hands.",
+      "scene": "Nora stands on the left holding the newspaper at her side with an amused raised eyebrow. Bram on the right (dark obsidian face screen displaying bright excited glowing mint-teal eyes and wide smile) spreads both floating maglev hands outward in a dramatic playful 'mind-blown explosion' gesture with tiny comic motion lines around his fingers.",
+      "bubbles": [
+        { "speaker": "nora", "text": "Unless they paid each other to watch their kids.", "x": 0.3, "y": 0.02, "tailX": 0.28, "maxChars": 19 },
+        { "speaker": "bram", "text": "Boom. National prosperity!", "x": 0.74, "y": 0.17, "tailX": 0.72, "maxChars": 15 }
+      ]
+    },
+    {
+      "image": "panels/p3.jpg",
+      "cast": [
+        { "id": "nora", "pose": "surprised" },
+        { "id": "bram", "pose": "maglev-reach" },
+        { "id": "biscuit", "pose": "head-tilt" }
+      ],
+      "camera": "Dynamic comic medium shot in the lower two-thirds of the shop; Nora on the left and Bram on the right frantically passing a single green paper '$100' bill rapidly back and forth across the workbench while Biscuit sits in the lower center-left watching wide-eyed.",
+      "scene": "Hilarious fast-motion gag: Nora (left) and Bram (right, floating maglev hands zipped forward with comic speed lines) rapidly pass the exact same green vintage '$100' bill back and forth between them across the wooden table like an urgent relay race. Biscuit sits in the foreground looking up at the flying $100 bill in sheer wide-eyed disbelief, holding a yellow tennis ball lightly in his mouth.",
+      "bubbles": [
+        { "speaker": "bram", "text": "Don't stop, we need to save the economy!", "x": 0.54, "y": 0.025, "tailX": 0.68, "maxChars": 22 }
+      ]
+    },
+    {
+      "image": "panels/p4.jpg",
+      "cast": [
+        { "id": "zora", "pose": "tea-smirk" },
+        { "id": "biscuit", "pose": "head-tilt" }
+      ],
+      "camera": "Medium close-up in the lower two-thirds of No Charge; Zora on the left with her calm dry hovering tea mug smirk, Biscuit sitting on the right looking utterly bewildered.",
+      "scene": "Zora stands calmly on the left with one dry eyebrow raised and her small cream ceramic tea mug hovering above her palm on a faint mint ring. On the right, Biscuit tilts his head in stunned, completely defeated bewilderment as his jaw goes slack and his yellow tennis ball drops straight out of his open mouth mid-air toward the floor (with tiny comic drop lines).",
+      "bubbles": [
+        { "speaker": "zora", "text": "They also counted oil spills as economic growth.", "x": 0.66, "y": 0.025, "tailX": 0.4, "maxChars": 22 }
+      ]
+    }
+  ]
+}
