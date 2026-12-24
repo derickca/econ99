@@ -20,7 +20,7 @@
       },
       "floorY": 88,
       "suggestedForeground": "repair-bench-fg",
-      "url": "/assets/studio-set-repair-bench.96da273b.jpg"
+      "url": "/assets/studio-set-repair-bench.5ed90b93.jpg"
     },
     {
       "id": "tea-lounge",
@@ -35,7 +35,7 @@
       },
       "floorY": 90,
       "suggestedForeground": "tea-table-fg",
-      "url": "/assets/studio-set-tea-lounge.894f0bf7.jpg"
+      "url": "/assets/studio-set-tea-lounge.b97785b6.jpg"
     },
     {
       "id": "museum-wall",
@@ -116,31 +116,31 @@
           "id": "anchor",
           "label": "Relaxed",
           "file": "comics/studio/sprites/nora/anchor.png",
-          "url": "/assets/studio-char-nora-anchor.a1b8c50f.png"
+          "url": "/assets/studio-char-nora-anchor.3e4e0038.png"
         },
         {
           "id": "front",
           "label": "Friendly Front",
           "file": "comics/studio/sprites/nora/front.png",
-          "url": "/assets/studio-char-nora-front.6cc4f8e4.png"
+          "url": "/assets/studio-char-nora-front.15d6f5e8.png"
         },
         {
           "id": "three-quarter",
           "label": "Holding Note",
           "file": "comics/studio/sprites/nora/three-quarter.png",
-          "url": "/assets/studio-char-nora-three-quarter.db50fa4e.png"
+          "url": "/assets/studio-char-nora-three-quarter.e35461d1.png"
         },
         {
           "id": "surprised",
           "label": "Surprised",
           "file": "comics/studio/sprites/nora/surprised.png",
-          "url": "/assets/studio-char-nora-surprised.ffd61771.png"
+          "url": "/assets/studio-char-nora-surprised.c8dcd65c.png"
         },
         {
           "id": "profile",
           "label": "Thinking",
           "file": "comics/studio/sprites/nora/profile.png",
-          "url": "/assets/studio-char-nora-profile.d3ed2379.png"
+          "url": "/assets/studio-char-nora-profile.796c92ce.png"
         }
       ]
     },
@@ -156,31 +156,31 @@
           "id": "anchor",
           "label": "Deadpan",
           "file": "comics/studio/sprites/zora/anchor.png",
-          "url": "/assets/studio-char-zora-anchor.496c0a11.png"
+          "url": "/assets/studio-char-zora-anchor.f3cbde48.png"
         },
         {
           "id": "front",
           "label": "Arms Crossed",
           "file": "comics/studio/sprites/zora/front.png",
-          "url": "/assets/studio-char-zora-front.f85c53e4.png"
+          "url": "/assets/studio-char-zora-front.7348e173.png"
         },
         {
           "id": "tea-smirk",
           "label": "Tea Smirk",
           "file": "comics/studio/sprites/zora/tea-smirk.png",
-          "url": "/assets/studio-char-zora-tea-smirk.c01233f9.png"
+          "url": "/assets/studio-char-zora-tea-smirk.ea47b71d.png"
         },
         {
           "id": "puzzled",
           "label": "Puzzled",
           "file": "comics/studio/sprites/zora/puzzled.png",
-          "url": "/assets/studio-char-zora-puzzled.d06ec215.png"
+          "url": "/assets/studio-char-zora-puzzled.4401556b.png"
         },
         {
           "id": "profile",
           "label": "Side Glance",
           "file": "comics/studio/sprites/zora/profile.png",
-          "url": "/assets/studio-char-zora-profile.54ef9dc7.png"
+          "url": "/assets/studio-char-zora-profile.d3e5a902.png"
         }
       ]
     },
@@ -196,31 +196,31 @@
           "id": "anchor",
           "label": "Ready",
           "file": "comics/studio/sprites/bram/anchor.png",
-          "url": "/assets/studio-char-bram-anchor.bdbb5578.png"
+          "url": "/assets/studio-char-bram-anchor.66e41a01.png"
         },
         {
           "id": "front",
           "label": "Happy",
           "file": "comics/studio/sprites/bram/front.png",
-          "url": "/assets/studio-char-bram-front.d92e0093.png"
+          "url": "/assets/studio-char-bram-front.c5404387.png"
         },
         {
           "id": "baffled",
           "label": "Baffled ???",
           "file": "comics/studio/sprites/bram/baffled.png",
-          "url": "/assets/studio-char-bram-baffled.1d5ec301.png"
+          "url": "/assets/studio-char-bram-baffled.61fa3aa1.png"
         },
         {
           "id": "maglev-reach",
-          "label": "Maglev Reach",
+          "label": "One-Hand Reach",
           "file": "comics/studio/sprites/bram/maglev-reach.png",
-          "url": "/assets/studio-char-bram-maglev-reach.6a348b9f.png"
+          "url": "/assets/studio-char-bram-maglev-reach.c78a2c92.png"
         },
         {
           "id": "profile",
           "label": "Side View",
           "file": "comics/studio/sprites/bram/profile.png",
-          "url": "/assets/studio-char-bram-profile.1a6a1a54.png"
+          "url": "/assets/studio-char-bram-profile.d7dc9d24.png"
         }
       ]
     },
@@ -236,36 +236,50 @@
           "id": "anchor",
           "label": "Happy Sit",
           "file": "comics/studio/sprites/biscuit/anchor.png",
-          "url": "/assets/studio-char-biscuit-anchor.6ab8c73e.png"
+          "url": "/assets/studio-char-biscuit-anchor.adfa84de.png"
         },
         {
           "id": "front",
           "label": "Big Grin",
           "file": "comics/studio/sprites/biscuit/front.png",
-          "url": "/assets/studio-char-biscuit-front.05a69d86.png"
+          "url": "/assets/studio-char-biscuit-front.9700f222.png"
         },
         {
           "id": "head-tilt",
           "label": "Head Tilt",
           "file": "comics/studio/sprites/biscuit/head-tilt.png",
-          "url": "/assets/studio-char-biscuit-head-tilt.9641be4e.png"
+          "url": "/assets/studio-char-biscuit-head-tilt.15b5b99c.png"
         },
         {
           "id": "pointing",
           "label": "Paw Up",
           "file": "comics/studio/sprites/biscuit/pointing.png",
-          "url": "/assets/studio-char-biscuit-pointing.2b747d04.png"
+          "url": "/assets/studio-char-biscuit-pointing.b1713bfa.png"
         },
         {
           "id": "profile",
           "label": "Side Sit",
           "file": "comics/studio/sprites/biscuit/profile.png",
-          "url": "/assets/studio-char-biscuit-profile.9b47d245.png"
+          "url": "/assets/studio-char-biscuit-profile.ee8e2331.png"
         }
       ]
     }
   ],
   "props": [
+    {
+      "id": "bram-hand-grab",
+      "name": "Bram's Floating Hand (Grab)",
+      "file": "comics/studio/props/bram-hand-grab.png",
+      "defaultHeightPct": 11,
+      "url": "/assets/studio-prop-bram-hand-grab.47f410c4.png"
+    },
+    {
+      "id": "bram-hand-open",
+      "name": "Bram's Floating Hand (Open)",
+      "file": "comics/studio/props/bram-hand-open.png",
+      "defaultHeightPct": 11,
+      "url": "/assets/studio-prop-bram-hand-open.5a6ec92b.png"
+    },
     {
       "id": "newspaper",
       "name": "2000s Newspaper",

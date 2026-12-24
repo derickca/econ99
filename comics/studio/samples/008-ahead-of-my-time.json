@@ -25,11 +25,11 @@
     {
       "id": "f2",
       "scene": "repair-bench",
-      "camera": { "zoom": 1.25, "panX": 50, "panY": 52, "flipX": false },
+      "camera": { "zoom": 1.14, "panX": 50, "panY": 52, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "bram", "pose": "baffled", "x": 50, "y": 89, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l1", "kind": "character", "char": "bram", "pose": "baffled", "x": 50, "y": 89, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": false },
         { "id": "l2", "kind": "foreground", "asset": "repair-bench-fg", "x": 50, "y": 96, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": false },
-        { "id": "l3", "kind": "prop", "asset": "yellow-drill", "x": 34, "y": 73, "scale": 0.9, "flipX": false, "rotation": 0, "shadow": false }
+        { "id": "l3", "kind": "prop", "asset": "yellow-drill", "x": 34, "y": 53, "scale": 0.9, "flipX": false, "rotation": 0, "shadow": false }
       ],
       "bubbles": [
         { "id": "b1", "speaker": "bram", "style": "speech", "text": "Because they tied \"having a job\" to \"affording to live.\"", "x": 50, "y": 14, "w": 64, "tailX": 50, "tailY": 31, "beat": 1 }
@@ -38,9 +38,9 @@
     {
       "id": "f3",
       "scene": "tea-lounge",
-      "camera": { "zoom": 1.35, "panX": 58, "panY": 62, "flipX": false },
+      "camera": { "zoom": 1.2, "panX": 50, "panY": 60, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "biscuit", "pose": "anchor", "x": 52, "y": 92, "scale": 1.12, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l1", "kind": "character", "char": "biscuit", "pose": "anchor", "x": 52, "y": 90, "scale": 1.12, "flipX": false, "rotation": 0, "shadow": true },
         { "id": "l2", "kind": "prop", "asset": "tea-mug", "x": 26, "y": 72, "scale": 0.95, "flipX": false, "rotation": 0, "shadow": false }
       ],
       "bubbles": [
@@ -50,10 +50,10 @@
     {
       "id": "f4",
       "scene": "tea-lounge",
-      "camera": { "zoom": 1.22, "panX": 56, "panY": 56, "flipX": false },
+      "camera": { "zoom": 1.16, "panX": 50, "panY": 56, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "zora", "pose": "front", "x": 31, "y": 91, "scale": 1.02, "flipX": false, "rotation": 0, "shadow": true },
-        { "id": "l2", "kind": "character", "char": "biscuit", "pose": "pointing", "x": 69, "y": 92, "scale": 1.06, "flipX": true, "rotation": 0, "shadow": true }
+        { "id": "l1", "kind": "character", "char": "zora", "pose": "front", "x": 31, "y": 90, "scale": 1.02, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "character", "char": "biscuit", "pose": "pointing", "x": 69, "y": 90, "scale": 1.06, "flipX": true, "rotation": 0, "shadow": true }
       ],
       "bubbles": [
         { "id": "b1", "speaker": "zora", "style": "speech", "text": "But you don't have a job.", "x": 32, "y": 13, "w": 44, "tailX": 31, "tailY": 29, "beat": 1 },

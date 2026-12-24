@@ -12,7 +12,7 @@
     {
       "id": "f1",
       "scene": "tea-lounge",
-      "camera": { "zoom": 1.25, "panX": 22, "panY": 52, "flipX": false },
+      "camera": { "zoom": 1.15, "panX": 50, "panY": 54, "flipX": false },
       "layers": [
         { "id": "l1", "kind": "character", "char": "nora", "pose": "front", "x": 31, "y": 91, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
         { "id": "l2", "kind": "character", "char": "bram", "pose": "front", "x": 69, "y": 91, "scale": 1.0, "flipX": true, "rotation": 0, "shadow": true },
@@ -26,7 +26,7 @@
     {
       "id": "f2",
       "scene": "tea-lounge",
-      "camera": { "zoom": 1.48, "panX": 24, "panY": 46, "flipX": false },
+      "camera": { "zoom": 1.38, "panX": 50, "panY": 48, "flipX": false },
       "layers": [
         { "id": "l1", "kind": "character", "char": "nora", "pose": "surprised", "x": 30, "y": 95, "scale": 1.06, "flipX": false, "rotation": 0, "shadow": true },
         { "id": "l2", "kind": "character", "char": "bram", "pose": "baffled", "x": 70, "y": 95, "scale": 1.06, "flipX": false, "rotation": 0, "shadow": true }
@@ -39,16 +39,17 @@
     {
       "id": "f3",
       "scene": "repair-bench",
-      "camera": { "zoom": 1.22, "panX": 48, "panY": 52, "flipX": false },
+      "camera": { "zoom": 1.12, "panX": 50, "panY": 52, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "nora", "pose": "surprised", "x": 27, "y": 89, "scale": 0.98, "flipX": false, "rotation": 0, "shadow": false },
-        { "id": "l2", "kind": "character", "char": "bram", "pose": "maglev-reach", "x": 73, "y": 89, "scale": 0.98, "flipX": true, "rotation": 0, "shadow": false },
-        { "id": "l3", "kind": "foreground", "asset": "repair-bench-fg", "x": 50, "y": 98, "scale": 0.94, "flipX": false, "rotation": 0, "shadow": false },
-        { "id": "l4", "kind": "prop", "asset": "dollar-bill", "x": 50, "y": 53, "scale": 1.05, "flipX": false, "rotation": -12, "shadow": false },
-        { "id": "l5", "kind": "character", "char": "biscuit", "pose": "head-tilt", "x": 50, "y": 96, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": true }
+        { "id": "l1", "kind": "character", "char": "nora", "pose": "surprised", "x": 24, "y": 89, "scale": 0.98, "flipX": false, "rotation": 0, "shadow": false },
+        { "id": "l2", "kind": "character", "char": "bram", "pose": "maglev-reach", "x": 76, "y": 89, "scale": 0.98, "flipX": true, "rotation": 0, "shadow": false },
+        { "id": "l3", "kind": "foreground", "asset": "repair-bench-fg", "x": 50, "y": 98, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": false },
+        { "id": "l4", "kind": "prop", "asset": "dollar-bill", "x": 46, "y": 54, "scale": 0.95, "flipX": false, "rotation": -12, "shadow": false },
+        { "id": "l5", "kind": "prop", "asset": "bram-hand-grab", "x": 54, "y": 53, "scale": 0.85, "flipX": true, "rotation": -8, "shadow": false },
+        { "id": "l6", "kind": "character", "char": "biscuit", "pose": "head-tilt", "x": 50, "y": 96, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": true }
       ],
       "bubbles": [
-        { "id": "b1", "speaker": "bram", "style": "speech", "text": "Don't stop — we need to save the economy!", "x": 56, "y": 14, "w": 56, "tailX": 70, "tailY": 30, "beat": 1 }
+        { "id": "b1", "speaker": "bram", "style": "speech", "text": "Don't stop — we need to save the economy!", "x": 56, "y": 14, "w": 56, "tailX": 73, "tailY": 30, "beat": 1 }
       ]
     },
     {

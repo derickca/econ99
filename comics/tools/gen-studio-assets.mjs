@@ -19,11 +19,11 @@ const ASSETS = [
     out: 'comics/studio/sets/repair-bench.jpg',
     prompt: [
       style.stylePromptBlock,
-      'EMPTY ROOM BACKGROUND PLATE — ZERO CHARACTERS, ZERO PEOPLE, ZERO ANIMALS, ZERO ROBOTS. Completely uninhabited interior.',
-      'Exact architectural view: Inside "No Charge" (Co-op 2000s Museum & Repair Shop, Est. 2075), standing in the Tea Corner facing EAST into The Repair Bay.',
+      'EMPTY ROOM BACKGROUND PLATE — ZERO CHARACTERS, ZERO PEOPLE, ZERO ANIMALS, ZERO ROBOTS, ZERO WORKBENCH, ZERO TABLES, ZERO COUNTERS ON THE FLOOR.',
+      'Exact architectural view: Inside "No Charge" (Co-op 2000s Museum & Repair Shop, Est. 2075), standing in the center aisle facing EAST toward The Repair Bay wall.',
       'LEFT SIDE OF FRAME: A half-glass timber doorway leading to the North Parts Vault (neat glass jars dimly visible inside).',
-      'CENTER OF FRAME: A wide light-wood Repair Bench standing across the lower third, with an articulated warm lamp and a neat forest-green (#1F6E58) modular Tool Pegboard mounted on the warm cream (#FBF8F1) East wall behind it.',
-      'RIGHT SIDE OF FRAME: Curved sunlit timber-and-glass arched front window looking out onto lush rooftop greenery and a faint quiet sky-tram, with low birch "FREE TOOL LIBRARY" cubbies and a potted monstera plant below the window.',
+      'CENTER OF FRAME: A neat forest-green (#1F6E58) modular Tool Pegboard mounted mid-height on the warm cream (#FBF8F1) East wall holding tidy hanging wrenches, screwdrivers, and a warm wall-mounted swing lamp. COMPLETELY OPEN, EMPTY sunlit light-wood floor planks below the pegboard (NO workbench, NO desk, NO table, NO counter standing on the floor — foreground furniture is placed as a movable separate layer!).',
+      'RIGHT SIDE OF FRAME: Curved sunlit timber-and-glass arched front window looking out onto lush rooftop greenery and a faint quiet sky-tram, with low built-in wall cubbies and a potted monstera tucked tight in the far right corner.',
       'COMPOSITION: Full-bleed continuous interior from edge to edge with tall warm cream upper wall space above the pegboard and doorway so comic speech bubbles sit cleanly above characters. Zero text clutter, zero borders, zero inner frames.',
     ].join('\n\n'),
   },
@@ -34,11 +34,10 @@ const ASSETS = [
     out: 'comics/studio/sets/tea-lounge.jpg',
     prompt: [
       style.stylePromptBlock,
-      'EMPTY ROOM BACKGROUND PLATE — ZERO CHARACTERS, ZERO PEOPLE, ZERO ANIMALS, ZERO ROBOTS. Completely uninhabited interior.',
-      'Exact architectural view: Inside "No Charge" (Co-op 2000s Museum & Repair Shop, Est. 2075), looking SOUTH from the center aisle toward The Tea Corner and sunlit front windows.',
-      'LEFT SIDE OF FRAME: The front edge of Bram’s light-wood Repair Bench and low Free Tool Library cubbies.',
-      'CENTER OF FRAME: A cozy round light-wood Tea Table with two simple curved timber chairs, resting on a warm woven terracotta oval rug in a bright sunbeam right inside big arched timber-and-glass storefront windows and double doors. Through the arched windows, sunlit car-free Commons Lane, planters, lush greenery, and a quiet elevated mint-and-green sky-tram in soft background lines.',
-      'RIGHT SIDE OF FRAME: The edge of the birch 2000s Museum display shelves and a glass pedestal case with a potted plant.',
+      'EMPTY ROOM BACKGROUND PLATE — ZERO CHARACTERS, ZERO PEOPLE, ZERO ANIMALS, ZERO ROBOTS, ZERO TABLES, ZERO CHAIRS, ZERO WORKBENCHES ON THE FLOOR.',
+      'Exact architectural view: Inside "No Charge" (Co-op 2000s Museum & Repair Shop, Est. 2075), looking SOUTH from the center aisle toward The Tea Corner and sunlit front storefront windows.',
+      'CENTER OF FRAME: Big arched timber-and-glass storefront windows and welcoming double doors across the back wall. Through the arched windows, sunlit car-free Commons Lane, planters, lush greenery, and a quiet elevated mint-and-green sky-tram in soft background lines. On the sunlit light-wood floor in front of the windows lies a flat warm woven terracotta oval rug — COMPLETELY EMPTY FLOOR AND EMPTY RUG (NO tea table, NO chairs, NO stools, NO workbench anywhere on the floor so movable foreground furniture and napping characters can be placed freely!).',
+      'LEFT & RIGHT EDGES: Subtle warm cream wall trim and the very far edge of built-in birch shelving flush against the side walls, leaving the entire middle floor clear and unobstructed.',
       'COMPOSITION: Full-bleed continuous interior from edge to edge with tall warm cream (#FBF8F1) upper wall/ceiling space above the arched window tops for comic speech bubbles. Zero borders, zero inner frames.',
     ].join('\n\n'),
   },
@@ -99,6 +98,53 @@ const ASSETS = [
       'ISOLATED SINGLE FURNITURE PROP CUTOUT ON PURE SOLID FLAT WHITE BACKGROUND (#FFFFFF). Zero room background, zero floor, zero shadows on the background, zero characters.',
       'Eye-level straight-on comic illustration of a cozy round light-wood Tea Table (warm birch wood tabletop and clean tapered legs, crisp dark charcoal #1F2925 ligne claire ink outline, clean tabletop surface).',
       'Must be completely closed by clean dark ink outlines against pure solid flat white #FFFFFF so it can be cleanly cut out as a transparent foreground overlay layer.',
+    ].join('\n\n'),
+  },
+
+  // ---- BRAM DETACHED MAGLEV HAND SYSTEM (clean subtle #6CE0CF wrist ring, ZERO cyan splash!) ----
+  {
+    id: 'bram-maglev-reach',
+    kind: 'character',
+    aspect: '3:4',
+    ref: 'comics/characters/bram/anchor.jpg',
+    rawOut: 'comics/characters/bram/poses/maglev-reach.jpg',
+    out: 'comics/studio/sprites/bram/maglev-reach.png',
+    maxDim: 560,
+    isCharacter: true,
+    prompt: [
+      style.stylePromptBlock,
+      'FULL-BODY CHARACTER POSE SHEET ON PURE SOLID FLAT WARM CREAM BACKGROUND (#FBF8F1). ZERO FLOOR SHADOW, ZERO GROUND OVAL, ZERO TEXT, ZERO BACKGROUND OBJECTS.',
+      'Match the exact character in the reference image: Bram, friendly futuristic equal-citizen android with smooth sculpted matte-ivory ceramic oval head (#F2ECE1, clean smooth bare top with NO halo), dark obsidian face screen with warm glowing mint-teal eyes and smile (#6CE0CF), glowing mint-cyan maglev neck/elbow/wrist seams, open forest-green canvas zip repair vest (#1F6E58), relaxed warm stone-taupe trousers (#9E9589), and minimalist ivory slip-on shoes.',
+      'CRITICAL POSE DETAIL: Bram stands in a relaxed 3/4 view facing slightly right, extending their right forearm forward/outward — AND THEIR RIGHT HAND IS COMPLETELY DETACHED AND ABSENT FROM THE IMAGE! The right forearm ends cleanly at the smooth rounded matte-ivory wrist cuff with ONLY the standard thin glowing mint-cyan (#6CE0CF) ring along the wrist edge. ZERO floating hand drawn anywhere in the frame, ZERO cyan splash, ZERO energy beams, ZERO sparkles, ZERO lightning! Their left hand remains normally attached at their left side with its normal thin mint-cyan wrist ring.',
+      'Full body visible from head to shoes with comfortable margin around all edges against pure solid flat cream #FBF8F1.',
+    ].join('\n\n'),
+  },
+  {
+    id: 'bram-hand-open',
+    kind: 'prop',
+    aspect: '1:1',
+    ref: 'comics/characters/bram/anchor.jpg',
+    rawOut: 'comics/studio/raw/prop-bram-hand-open.jpg',
+    out: 'comics/studio/props/bram-hand-open.png',
+    maxDim: 260,
+    prompt: [
+      style.stylePromptBlock,
+      'ISOLATED SINGLE DETACHED ANDROID HAND PROP ON PURE SOLID FLAT WHITE BACKGROUND (#FFFFFF). STRICTLY ONLY THE HAND — ZERO FOREARM, ZERO WRIST STUB BEHIND THE CYAN RING, ZERO BODY, ZERO SPLASH, ZERO SPARKLES.',
+      'Match the exact matte-ivory ceramic hand design of Bram from the reference image: one clean detached smooth matte-ivory ceramic android hand (#F2ECE1) with slender articulated fingers open palm-up reaching gracefully to the right. The hand terminates cleanly at the wrist base with ONLY a thin glowing mint-cyan (#6CE0CF) maglev cap forming the very bottom-left edge of the hand (NOTHING extending past the cyan cap). Bold crisp #1F2925 charcoal ligne claire ink outline.',
+    ].join('\n\n'),
+  },
+  {
+    id: 'bram-hand-grab',
+    kind: 'prop',
+    aspect: '1:1',
+    ref: 'comics/characters/bram/anchor.jpg',
+    rawOut: 'comics/studio/raw/prop-bram-hand-grab.jpg',
+    out: 'comics/studio/props/bram-hand-grab.png',
+    maxDim: 260,
+    prompt: [
+      style.stylePromptBlock,
+      'ISOLATED SINGLE DETACHED ANDROID HAND PROP ON PURE SOLID FLAT WHITE BACKGROUND (#FFFFFF). Zero body, zero forearm, zero prop held inside, zero background, zero splash, zero sparkles, zero lightning.',
+      'Match the exact matte-ivory ceramic hand design of Bram from the reference image: one clean detached smooth matte-ivory ceramic android hand (#F2ECE1) with fingers curled in a gentle pinching/gripping pose ready to hold a banknote, tool, or mug, cleanly capped at the wrist with ONLY a neat thin glowing mint-cyan (#6CE0CF) maglev wrist rim (same subtle style as Bram’s normal wrist ring — NO cyan splash or energy burst). Bold crisp #1F2925 charcoal ligne claire ink outline.',
     ].join('\n\n'),
   },
 
@@ -214,21 +260,24 @@ async function main() {
       }
       fs.mkdirSync(path.dirname(genTarget), { recursive: true });
       console.log(`→ Generating ${a.id} (${a.kind})`);
+      const refPath = a.ref ? path.join(repo, a.ref) : styleRef;
       await run(process.execPath, [
         path.join(repo, 'comics/tools/gen-image.mjs'),
-        '--ref', styleRef,
+        '--ref', refPath,
         '--aspect', a.aspect,
         '--out', genTarget,
         '--prompt', a.prompt,
       ]);
       if (a.rawOut) {
-        await run('python3', [
+        const extractArgs = [
           path.join(repo, 'comics/tools/extract-sprites.py'),
           genTarget,
           finalTarget,
           '--max-dim', String(a.maxDim || 560),
-          '--tol', '30',
-        ]);
+          '--tol', a.isCharacter ? '36' : '30',
+        ];
+        if (a.isCharacter) extractArgs.push('--character');
+        await run('python3', extractArgs);
       }
     }
   }

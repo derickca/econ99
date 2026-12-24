@@ -113,7 +113,7 @@
         { "id": "anchor", "label": "Ready", "file": "comics/studio/sprites/bram/anchor.png" },
         { "id": "front", "label": "Happy", "file": "comics/studio/sprites/bram/front.png" },
         { "id": "baffled", "label": "Baffled ???", "file": "comics/studio/sprites/bram/baffled.png" },
-        { "id": "maglev-reach", "label": "Maglev Reach", "file": "comics/studio/sprites/bram/maglev-reach.png" },
+        { "id": "maglev-reach", "label": "One-Hand Reach", "file": "comics/studio/sprites/bram/maglev-reach.png" },
         { "id": "profile", "label": "Side View", "file": "comics/studio/sprites/bram/profile.png" }
       ]
     },
@@ -134,6 +134,8 @@
     }
   ],
   "props": [
+    { "id": "bram-hand-grab", "name": "Bram's Floating Hand (Grab)", "file": "comics/studio/props/bram-hand-grab.png", "defaultHeightPct": 11 },
+    { "id": "bram-hand-open", "name": "Bram's Floating Hand (Open)", "file": "comics/studio/props/bram-hand-open.png", "defaultHeightPct": 11 },
     { "id": "newspaper", "name": "2000s Newspaper", "file": "comics/studio/props/newspaper.png", "defaultHeightPct": 16 },
     { "id": "dollar-bill", "name": "$100 Bill", "file": "comics/studio/props/dollar-bill.png", "defaultHeightPct": 12 },
     { "id": "yellow-drill", "name": "Yellow Drill", "file": "comics/studio/props/yellow-drill.png", "defaultHeightPct": 18 },

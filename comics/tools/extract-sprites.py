@@ -34,8 +34,9 @@ def extract_sprite(src_path, dst_path, max_dim=560, tol=36, is_character=False):
         return max(abs(r - br), abs(g - bg), abs(b - bb))
 
     def is_pale_ground_oval(r, g, b):
-        # Soft neutral/warm grey-cream puddle printed under feet on reference plates
-        return (r >= 200 and g >= 195 and b >= 184 and max(r, g, b) - min(r, g, b) <= 22)
+        # Soft neutral/warm beige-taupe floor shadow puddle printed under feet on reference plates.
+        # Capped below bright ivory (>230) so Bram's matte-ivory shoes stay 100% solid.
+        return (172 <= r <= 232 and 162 <= g <= 224 and 144 <= b <= 210 and max(r, g, b) - min(r, g, b) <= 34)
 
     visited = bytearray(w * h)
     bg_mask = bytearray(w * h)
@@ -65,8 +66,8 @@ def extract_sprite(src_path, dst_path, max_dim=560, tol=36, is_character=False):
                 idx = ny * w + nx
                 if not visited[idx]:
                     r, g, b, _ = px[nx, ny]
-                    # Near the very bottom (feet zone), also flood through the pale floor oval shadow
-                    match = color_dist(r, g, b) <= tol or (is_character and ny > int(h * 0.84) and is_pale_ground_oval(r, g, b))
+                    # Near the bottom (feet/paws zone), flood through the pale floor shadow oval right up to the dark shoe outline
+                    match = color_dist(r, g, b) <= tol or (is_character and ny > int(h * 0.85) and is_pale_ground_oval(r, g, b))
                     if match:
                         visited[idx] = 1
                         bg_mask[idx] = 1
@@ -111,10 +112,9 @@ def extract_sprite(src_path, dst_path, max_dim=560, tol=36, is_character=False):
                                         cq.append((nx, ny))
                                     elif nr < 90 and ng < 90 and nb < 90:
                                         touches_dark += 1
-                    # Between-the-legs pockets live in lower half (min_y > 0.50*h) and are bounded by outlines,
-                    # and we skip tiny highlights (< 60 px) or Zora's cream trousers (Zora's trousers sit in 0.48..0.90
-                    # and are much cooler/darker stone #DDD8CC vs pure paper #FAF7F0).
-                    if len(comp) >= 60 and min_y >= int(h * 0.52) and max_y >= int(h * 0.82):
+                    # Between-the-legs pockets are tall vertical gaps (height >= 12% of image) in the lower half;
+                    # short horizontal shapes at the bottom (like Bram's matte-ivory shoes) are preserved 100% intact.
+                    if len(comp) >= 120 and min_y >= int(h * 0.52) and max_y >= int(h * 0.82) and (max_y - min_y) >= int(h * 0.12):
                         for cx, cy in comp:
                             bg_mask[cy * w + cx] = 1
 
