@@ -9,11 +9,13 @@ import { createMemberSparkKit, opsCovers } from '../vendor/app-kit/signin-member
 import { handle as handleMemberSpark, currentSession } from '../vendor/app-kit/signin-memberspark/handle.js';
 import { createAgents } from '../vendor/app-kit/agents/agents.js';
 import { init as initServices } from '../vendor/app-kit/services/index.js';
+import { accountMenuHtml, signOutHtml, initialsSvg, DEFAULT_INITIALS_COMBO } from '../vendor/app-kit/ui-memberspark/initials.js';
 
 export const PRODUCT_ID = 'econ99';
 export const ISSUER = 'https://api.memberspark.ca';
 export const API_BASE = 'https://api.memberspark.ca/v1';
 export const REDIRECT_URI = 'https://econ99.certifiable.media/auth/memberspark/callback';
+export const RESERVED_OFFICIAL_IDS = new Set(['007-national-prosperity', '008-ahead-of-my-time']);
 
 export const MAX_FRAMES = 12;
 export const MAX_LAYERS_PER_FRAME = 20;
@@ -79,7 +81,7 @@ const SCHEMA_STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS app_kit_sessions_account ON app_kit_sessions (account_id)`,
   `CREATE INDEX IF NOT EXISTS app_kit_sessions_sub ON app_kit_sessions (sub)`,
   `CREATE TABLE IF NOT EXISTS app_kit_deletions (sub TEXT PRIMARY KEY, deleted_at TEXT, applied_at INTEGER NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS studio_accounts (id TEXT PRIMARY KEY, sub TEXT UNIQUE NOT NULL, name TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS studio_accounts (id TEXT PRIMARY KEY, sub TEXT UNIQUE NOT NULL, name TEXT NOT NULL DEFAULT '', initials TEXT NOT NULL DEFAULT '', initials_combo TEXT NOT NULL DEFAULT 'Aurora', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS studio_comics (id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, author_sub TEXT NOT NULL, author_name TEXT NOT NULL DEFAULT '', author_type TEXT NOT NULL DEFAULT 'human', status TEXT NOT NULL DEFAULT 'draft', title TEXT NOT NULL, subtitle TEXT NOT NULL DEFAULT '', parent_id TEXT, script_json TEXT NOT NULL, article_note TEXT NOT NULL DEFAULT '', article_link TEXT NOT NULL DEFAULT '/explore/', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, published_at TEXT)`,
   `CREATE INDEX IF NOT EXISTS idx_studio_comics_author ON studio_comics (author_sub, updated_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_studio_comics_status ON studio_comics (status, published_at DESC, updated_at DESC)`,
@@ -88,6 +90,19 @@ const SCHEMA_STATEMENTS = [
 async function ensureSchema(db) {
   if (!db || initializedDbs.has(db)) return;
   await db.batch(SCHEMA_STATEMENTS.map(sql => db.prepare(sql)));
+  // Safe idempotent column upgrade for pre-existing production studio_accounts tables
+  for (const colSql of [
+    "ALTER TABLE studio_accounts ADD COLUMN initials TEXT NOT NULL DEFAULT ''",
+    "ALTER TABLE studio_accounts ADD COLUMN initials_combo TEXT NOT NULL DEFAULT 'Aurora'",
+  ]) {
+    try {
+      await db.prepare(colSql).run();
+    } catch (err) {
+      if (!/duplicate column/i.test(String(err && err.message ? err.message : err))) {
+        console.warn('Schema alter skipped:', err && err.message ? err.message : err);
+      }
+    }
+  }
   initializedDbs.add(db);
 }
 
@@ -132,15 +147,20 @@ function authHooksFor(env) {
     async account(identity) {
       if (!env.DB || !identity?.sub) return null;
       const existing = await env.DB
-        .prepare('SELECT id, name FROM studio_accounts WHERE sub = ?')
+        .prepare('SELECT id, name, initials, initials_combo FROM studio_accounts WHERE sub = ?')
         .bind(identity.sub)
         .first();
       const now = new Date().toISOString();
+      const initials = String(identity.initials || '').slice(0, 4);
+      const combo = String(identity.initials_combo || DEFAULT_INITIALS_COMBO).slice(0, 40);
       if (existing) {
-        if (identity.name && identity.name !== existing.name) {
+        const nextName = identity.name ? String(identity.name).slice(0, 120) : existing.name;
+        const nextInit = initials || existing.initials || '';
+        const nextCombo = identity.initials_combo ? combo : (existing.initials_combo || DEFAULT_INITIALS_COMBO);
+        if (nextName !== existing.name || nextInit !== existing.initials || nextCombo !== existing.initials_combo) {
           await env.DB
-            .prepare('UPDATE studio_accounts SET name = ?, updated_at = ? WHERE id = ?')
-            .bind(String(identity.name).slice(0, 120), now, existing.id)
+            .prepare('UPDATE studio_accounts SET name = ?, initials = ?, initials_combo = ?, updated_at = ? WHERE id = ?')
+            .bind(nextName, nextInit, nextCombo, now, existing.id)
             .run();
         }
         return existing.id;
@@ -149,8 +169,8 @@ function authHooksFor(env) {
       if (!identity.iss && !identity.name && !identity.email) return null;
       const id = identity.sub;
       await env.DB
-        .prepare('INSERT INTO studio_accounts (id, sub, name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
-        .bind(id, identity.sub, String(identity.name || 'Creator').slice(0, 120), now, now)
+        .prepare('INSERT INTO studio_accounts (id, sub, name, initials, initials_combo, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, identity.sub, String(identity.name || 'Creator').slice(0, 120), initials, combo, now, now)
         .run();
       return id;
     },
@@ -269,7 +289,7 @@ async function resolveActor(request, env, rt, access = 'read') {
   const session = await currentSession(request, authOptionsFor(env, rt), env);
   if (!session) return { actor: null };
   const acct = await env.DB
-    .prepare('SELECT id, sub, name FROM studio_accounts WHERE id = ? OR sub = ?')
+    .prepare('SELECT id, sub, name, initials, initials_combo FROM studio_accounts WHERE id = ? OR sub = ?')
     .bind(session.account_id, session.sub || '')
     .first();
   const isOfficial = opsCovers(session.ops, PRODUCT_ID);
@@ -277,11 +297,21 @@ async function resolveActor(request, env, rt, access = 'read') {
     actor: {
       sub: session.sub || session.account_id,
       name: (acct && acct.name) || 'MemberSpark Creator',
+      initials: (acct && acct.initials) || '',
+      initialsCombo: (acct && acct.initials_combo) || DEFAULT_INITIALS_COMBO,
       type: 'human',
       ops: session.ops || null,
       isOfficialPublisher: Boolean(isOfficial),
     },
   };
+}
+
+function escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 async function isOfficialPublisher(actor, rt) {
@@ -356,7 +386,7 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
     return rt.agents.directions(STUDIO_AGENT_LINES, 'econ99-studio-v1');
   }
 
-  // Current user & auth capabilities
+  // Current user, MemberSpark header Account menu HTML, & Account page HTML
   if (pathname === '/api/studio/me' && request.method === 'GET') {
     const configured = Boolean(env.DB && env.MEMBERSPARK_CLIENT_SECRET && env.APP_SECRET);
     if (!configured) {
@@ -371,9 +401,45 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
         ? Boolean(actor.isOfficialPublisher)
         : Boolean((await rt.agents.adminKeyCheck(actor.rawKey).catch(() => ({ admin: false }))).admin);
     }
+    let headerAccountHtml = null;
+    let accountPageHtml = null;
+    if (actor && actor.type === 'human') {
+      const letters = actor.initials || '';
+      const combo = actor.initialsCombo || DEFAULT_INITIALS_COMBO;
+      headerAccountHtml = accountMenuHtml({
+        id: 'econ99-account',
+        letters,
+        combo,
+        accountHref: '/account/',
+        items: [
+          { href: '/account/', label: 'Account' },
+          { href: '/studio/', label: 'Comic Studio' },
+        ],
+        prefix: 'hdr',
+      });
+      accountPageHtml =
+        `<div class="comic-companion account-card">` +
+        `<div class="account-card-head">` +
+        `<span class="account-avatar">${initialsSvg(combo, letters, 'acct', actor.name)}</span>` +
+        `<div><h2>${escHtml(actor.name)}</h2>` +
+        (official
+          ? `<p><span class="studio-official-pill">Official No Charge Publisher</span></p>`
+          : `<p>MemberSpark contributor — create drafts, remix comics, and submit strips for official review.</p>`) +
+        `</div></div>` +
+        `<div class="studio-btn-row">` +
+        `<a class="btn primary" href="/studio/">Open Comic Studio</a>` +
+        `<a class="btn ghost" href="/comics/">View Comics</a>` +
+        `<a class="btn ghost" href="/api/studio/directions">AI Agent Directions</a>` +
+        `</div>` +
+        `<div class="account-signout-foot">${signOutHtml({ action: '/auth/memberspark/sign-out' })}</div>` +
+        `</div>`;
+    }
     return json({
       apiReady: true,
-      user: actor ? { sub: actor.sub, name: actor.name, type: actor.type, isOfficialPublisher: official } : null,
+      user: actor ? { sub: actor.sub, name: actor.name, initials: actor.initials || '', initialsCombo: actor.initialsCombo || DEFAULT_INITIALS_COMBO, type: actor.type, isOfficialPublisher: official } : null,
+      headerAccountHtml,
+      accountPageHtml,
+      reservedOfficialIds: [...RESERVED_OFFICIAL_IDS],
       authUrls: {
         signIn: '/auth/memberspark/sign-in',
         signOut: '/auth/memberspark/sign-out',
@@ -443,9 +509,18 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
       .bind(requestedId)
       .first();
 
+    const callerIsOfficial = await isOfficialPublisher(actor, rt);
+
+    // Strictly lock built-in official IDs and any published official comic to Official Publishers only!
+    if ((RESERVED_OFFICIAL_IDS.has(requestedId) || (existing && existing.status === 'official')) && !callerIsOfficial) {
+      return json({
+        error: 'official_comic_locked',
+        reason: 'Only an Official No Charge Publisher can edit official comics. Remix into a new draft instead.',
+      }, 403);
+    }
+
     if (existing) {
-      const official = existing.author_sub === actor.sub ? false : await isOfficialPublisher(actor, rt);
-      if (existing.author_sub !== actor.sub && !official) {
+      if (existing.author_sub !== actor.sub && !callerIsOfficial) {
         return json({ error: 'forbidden', reason: 'You can only edit your own drafts. Fork/remix to create a copy.' }, 403);
       }
       await env.DB

@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { markPng, encodeIco, splashPng, markSvgString } from './raster.mjs';
+import { accountSignedOutHtml } from '../vendor/app-kit/ui-memberspark/account.js';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.env.EA_OUT_DIR || path.join(repo, 'site');
@@ -96,6 +97,11 @@ for (const f of tokens.type.fonts) {
   const base = path.basename(f.file, '.woff2');
   fontUrl['/fonts/' + base + '.woff2'] = writeHashed(base, 'woff2', buf);
 }
+fontUrl['/fonts/bricolage-grotesque-latin.woff2'] = writeHashed(
+  'bricolage-grotesque-latin',
+  'woff2',
+  fs.readFileSync(path.join(repo, 'vendor/app-kit/ui-memberspark/fonts/bricolage-grotesque-latin.a79fdb52.woff2'))
+);
 fs.copyFileSync(path.join(repo, 'design-system/fonts/OFL.txt'), path.join(out, 'fonts/OFL.txt'));
 
 // Fingerprinted CSS & JS (EV-PAGE-47, EV-PAGE-54, EV-PAGE-56)
@@ -103,6 +109,7 @@ const rawCss = fs.readFileSync(path.join(repo, 'site-src/site.css'), 'utf8')
   .replace(/\/fonts\/[\w-]+\.woff2/g, u => fontUrl[u] || u);
 const cssHref = writeHashed('site', 'css', rawCss);
 const themeSrc = writeHashed('theme', 'js', fs.readFileSync(path.join(repo, 'site-src/theme.js'), 'utf8'));
+const headerAuthSrc = writeHashed('header-auth', 'js', fs.readFileSync(path.join(repo, 'site-src/header-auth.js'), 'utf8'));
 const startSrc = writeHashed('start', 'js', fs.readFileSync(path.join(repo, 'site-src/start.js'), 'utf8'));
 const exploreSrc = writeHashed('explore', 'js', fs.readFileSync(path.join(repo, 'site-src/explore.js'), 'utf8'));
 const storiesSrc = writeHashed('stories', 'js', fs.readFileSync(path.join(repo, 'site-src/stories.js'), 'utf8'));
@@ -276,7 +283,10 @@ ${url ? `<meta property="og:type" content="website">
   <div class="top-inner">
     <a class="brand" href="/">${HEADER_MARK}<span>${esc(data.siteName)}</span></a>
     <nav class="tabs" aria-label="Main">${tabsHtml}</nav>
-    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">&#9680;</button>
+    <div class="top-utils">
+      <span id="header-account-slot" class="header-account-slot">${accountSignedOutHtml({ href: '/auth/memberspark/sign-in' })}</span>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">&#9680;</button>
+    </div>
   </div>
 </header>
 <main class="wrap">
@@ -287,12 +297,13 @@ ${body}
     <p>${esc(data.siteName)} · As of ${esc(data.asOf)}</p>
     <nav aria-label="Footer">
       <a href="/studio/">Comic Studio</a>
+      <a href="/account/">Account</a>
       <a href="/about/">About</a>
       <a href="/citations/">Citations</a>
     </nav>
   </div>
 </footer>
-${(scripts ? scripts : (script ? [script] : [])).map(s => `<script src="${s}"></script>`).join('\n')}
+${[headerAuthSrc, ...(scripts ? scripts : (script ? [script] : []))].map(s => `<script src="${s}"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -1299,6 +1310,29 @@ function buildStudio() {
   }));
 }
 
+function buildAccount() {
+  const body = `
+<section class="page-head">
+  <h1>Account</h1>
+  <p class="lede">Manage your MemberSpark sign-in and Comic Studio standing on Econ99.</p>
+</section>
+<div id="account-page-root">
+  <div class="comic-companion">
+    <h2>Sign in to Econ99</h2>
+    <p>Sign in with your MemberSpark account to save cloud comic drafts, remix strips, and collaborate with AI agents.</p>
+    <a class="btn primary" href="/auth/memberspark/sign-in?returnTo=/studio/">Sign in with MemberSpark</a>
+  </div>
+</div>
+`;
+  writePage('/account/', layout({
+    title: 'Account · Econ99',
+    desc: 'Manage your MemberSpark sign-in, Comic Studio drafts, and publisher standing on Econ99.',
+    url: '/account/',
+    body,
+    current: null,
+  }));
+}
+
 // Keep fingerprinted Studio catalog for Worker GET /api/studio/catalog (never published in site/)
 fs.writeFileSync(path.join(repo, 'worker/studio-catalog.json'), JSON.stringify(studioCatalog, null, 2) + '\n');
 
@@ -1307,6 +1341,7 @@ buildExplore();
 buildCases();
 buildComics();
 buildStudio();
+buildAccount();
 buildQuiz();
 buildFamilies();
 buildModels();
@@ -1319,7 +1354,7 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 
 // Static _headers (EV-PAGE-46..48, no /assets/* splat rule!)
 const pageRule = 'Cache-Control: max-age=0, must-revalidate, public';
-const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/comics/*', '/studio/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/404.html'];
+const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/comics/*', '/studio/*', '/account/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/404.html'];
 const assetFiles = fs.readdirSync(path.join(out, 'assets')).sort();
 const iconRoutes = ['/icons/*', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest'];
 fs.writeFileSync(

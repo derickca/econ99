@@ -16,6 +16,7 @@ const checks = [
   ['/citation/trekonomics/', 200, '<title>'],
   ['/comics/', 200, '<title>'],
   ['/studio/', 200, '<title>'],
+  ['/account/', 200, '<title>'],
   ['/api/studio/catalog', 200, '"scenes"'],
   ['/api/studio/directions', 200, 'Econ99'],
   ['/api/studio/me', 200, '"apiReady":true'],

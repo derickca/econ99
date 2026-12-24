@@ -242,3 +242,60 @@ test('blank unmigrated D1 database self-bootstraps idempotently via ensureSchema
   assert.deepEqual(body.comics, []);
 });
 
+test('non-official accounts cannot overwrite reserved official strip IDs or official comics', async () => {
+  const db = await makeMigratedDb();
+  const env = { DB: db, MEMBERSPARK_CLIENT_SECRET: 'sec', APP_SECRET: '0123456789abcdef0123456789abcdef' };
+
+  const userKey = await mintValidKey('USERLOCK34567AAA', 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB');
+  const adminKey = await mintValidKey('ADMINLOCK4567BBB', 'CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC');
+  const fakeFetch = makeFakeCentreFetch({
+    [userKey]: { sub: 'sub-regular-user', keyId: 'k3', keyName: 'RegularBot', access: 'write', admin: false },
+    [adminKey]: { sub: 'sub-derick', keyId: 'k4', keyName: 'DerickBot', access: 'write', admin: true },
+  });
+  const overrides = { fetch: fakeFetch, issuer: 'https://fake.memberspark.test', apiBase: 'https://fake.memberspark.test/api/v1' };
+
+  // Community user attempting to save over reserved official sample ID must get 403 official_comic_locked
+  const blocked = await handleStudioAndAuth(
+    new Request('https://econ99.certifiable.media/api/studio/comics', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${userKey}` },
+      body: JSON.stringify({ ...sampleComicPayload, id: '007-national-prosperity' }),
+    }),
+    env, null, overrides
+  );
+  assert.equal(blocked.status, 403);
+  const blockedBody = await blocked.json();
+  assert.equal(blockedBody.error, 'official_comic_locked');
+
+  // Official publisher CAN save to reserved official ID
+  const allowed = await handleStudioAndAuth(
+    new Request('https://econ99.certifiable.media/api/studio/comics', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${adminKey}` },
+      body: JSON.stringify({ ...sampleComicPayload, id: '007-national-prosperity' }),
+    }),
+    env, null, overrides
+  );
+  assert.equal(allowed.status, 201);
+});
+
+test('MemberSpark headerAccountHtml obeys EV-SIGN-9 (no Sign out in header; Sign out at foot of /account/)', async () => {
+  const { accountMenuHtml, signOutHtml } = await import('../vendor/app-kit/ui-memberspark/initials.js');
+  const headerHtml = accountMenuHtml({
+    id: 'econ99-account',
+    letters: 'DC',
+    combo: 'Aurora',
+    accountHref: '/account/',
+    items: [
+      { href: '/account/', label: 'Account' },
+      { href: '/studio/', label: 'Comic Studio' },
+    ],
+  });
+  assert.ok(!/sign\s*out/i.test(headerHtml), 'header account menu must never contain Sign out');
+  assert.match(headerHtml, /href="\/account\/"/);
+  const outHtml = signOutHtml({ action: '/auth/memberspark/sign-out' });
+  assert.match(outHtml, /action="\/auth\/memberspark\/sign-out"/);
+  assert.match(outHtml, /Sign out/);
+});
+
+

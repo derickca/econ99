@@ -1,7 +1,9 @@
 // Layer-by-Layer Visual HTML Comic Studio Editor for Econ99 (/studio/).
-// Supports prebuilt scenes with zoom/pan/flip, ordered character/foreground/prop layers,
-// direct canvas drag-and-drop, draggable speech bubbles & tails, live Player preview,
-// JSON import/export for human + AI collaboration, local drafts stash, and PNG export.
+// - Silky 60fps in-place pointer drag-and-drop for characters, foregrounds, props, bubbles & tail pointers
+// - Floating quick-action bar directly under the canvas (Flip, Front/Back, Scale, Delete)
+// - Strict Official Comic lock: only accounts with econ99 ops standing can edit official strips;
+//   everyone else gets a 1-click "Remix into my draft" fork
+// - Syncs auth cleanly with the global MemberSpark header Account control
 (function () {
   'use strict';
 
@@ -14,6 +16,7 @@
   const catalog = boot.catalog;
   const officialSamples = Array.isArray(boot.comics) ? boot.comics : [];
   const STORAGE_KEY = 'econ99_studio_drafts_v1';
+  const reservedOfficialIds = new Set(officialSamples.map(c => c.id));
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -83,9 +86,19 @@
     };
   }
 
-  let drafts = loadLocalDrafts();
+  function forkAsRemix(src) {
+    const copy = deepClone(src);
+    copy.parentId = src.id;
+    copy.id = slugify(src.title) + '-remix-' + Date.now().toString(36).slice(-4);
+    copy.title = `${src.title} (Remix)`;
+    copy.status = 'draft';
+    delete copy.publishedAt;
+    return copy;
+  }
 
-  // Determine initial comic: ?remix=<id>, ?draft=<id>, first draft, or first sample
+  let drafts = loadLocalDrafts();
+  let cloudDrafts = [];
+
   const params = new URLSearchParams(window.location.search);
   const remixId = params.get('remix');
   const draftId = params.get('draft');
@@ -93,13 +106,7 @@
 
   if (remixId) {
     const src = officialSamples.find(c => c.id === remixId) || drafts.find(c => c.id === remixId);
-    if (src) {
-      activeComic = deepClone(src);
-      activeComic.parentId = src.id;
-      activeComic.id = slugify(src.title) + '-remix-' + Date.now().toString(36).slice(-4);
-      activeComic.title = `${src.title} (Remix)`;
-      activeComic.status = 'draft';
-    }
+    if (src) activeComic = forkAsRemix(src);
   } else if (draftId) {
     const found = drafts.find(c => c.id === draftId);
     if (found) activeComic = deepClone(found);
@@ -112,7 +119,7 @@
 
   const ui = {
     frameIdx: 0,
-    tab: 'scene', // 'scene' | 'layers' | 'bubbles' | 'json'
+    tab: 'layers', // 'scene' | 'layers' | 'bubbles' | 'json'
     selectedKind: null, // 'layer' | 'bubble' | null
     selectedId: null,
     previewMode: false,
@@ -121,6 +128,15 @@
     authUser: null,
     remoteEnabled: false,
   };
+
+  function isOfficialComic(comic) {
+    if (!comic) return false;
+    return comic.status === 'official' || reservedOfficialIds.has(comic.id);
+  }
+
+  function isReadOnly() {
+    return isOfficialComic(activeComic) && !(ui.authUser && ui.authUser.isOfficialPublisher);
+  }
 
   function currentFrame() {
     if (!activeComic.frames || !activeComic.frames.length) {
@@ -138,33 +154,30 @@
   }
 
   function persistCurrentDraft() {
+    if (isReadOnly()) {
+      setStatus('Official strips are read-only — click "Remix into my draft" to save your own copy.');
+      return false;
+    }
     activeComic.updatedAt = new Date().toISOString();
     const idx = drafts.findIndex(d => d.id === activeComic.id);
     const copy = deepClone(activeComic);
     if (idx >= 0) drafts[idx] = copy;
     else drafts.unshift(copy);
     const ok = saveLocalDrafts(drafts);
-    if (ok) setStatus(`Saved "${activeComic.title}" to browser drafts (${drafts.length} saved).`);
+    if (ok) setStatus(`Saved "${activeComic.title}" locally (${drafts.length} saved).`);
     else setStatus('Could not save to browser storage — copy JSON to keep a backup.');
+    return ok;
   }
 
-  let cloudDrafts = [];
-
-  // Optional live server sync hook (activates automatically with Slice 4 MemberSpark + D1 API)
-  async function probeRemoteApi() {
-    try {
-      const res = await fetch('/api/studio/me', { headers: { accept: 'application/json' } });
-      if (!res.ok) return;
-      const info = await res.json();
-      if (info && info.apiReady) {
-        ui.remoteEnabled = true;
-        ui.authUser = info.user || null;
-        if (ui.authUser) await loadCloudDrafts();
-        render();
-      }
-    } catch (err) {
-      console.info('Studio running in local browser mode:', err && err.message ? err.message : err);
+  async function applyAuthPayload(info) {
+    if (!info || !info.apiReady) return;
+    ui.remoteEnabled = true;
+    ui.authUser = info.user || null;
+    if (Array.isArray(info.reservedOfficialIds)) {
+      for (const id of info.reservedOfficialIds) reservedOfficialIds.add(id);
     }
+    if (ui.authUser) await loadCloudDrafts();
+    render();
   }
 
   async function loadCloudDrafts() {
@@ -188,6 +201,10 @@
 
   async function saveRemoteDraft() {
     if (!ui.remoteEnabled || !ui.authUser) return false;
+    if (isReadOnly()) {
+      setStatus('Official strips are locked. Click "Remix into my draft" to create your own editable version.');
+      return false;
+    }
     setStatus('Saving to cloud studio…');
     try {
       const res = await fetch('/api/studio/comics', {
@@ -206,7 +223,7 @@
         if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
         else cloudDrafts.unshift(deepClone(activeComic));
       }
-      setStatus(`Saved "${activeComic.title}" to your cloud studio (${cloudDrafts.length} cloud drafts).`);
+      setStatus(`Saved "${activeComic.title}" to cloud studio (${cloudDrafts.length} cloud drafts).`);
       render();
       return true;
     } catch (err) {
@@ -236,33 +253,32 @@
         const idx = cloudDrafts.findIndex(c => c.id === activeComic.id);
         if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
       }
-      if (target === 'official') {
-        setStatus(`Published "${activeComic.title}" live to /comics/!`);
-      } else if (target === 'submitted') {
-        setStatus(`Submitted "${activeComic.title}" for official review.`);
-      } else {
-        setStatus(`Moved "${activeComic.title}" to "${target}".`);
-      }
+      if (target === 'official') setStatus(`Published "${activeComic.title}" live to /comics/!`);
+      else if (target === 'submitted') setStatus(`Submitted "${activeComic.title}" for official review.`);
+      else setStatus(`Moved "${activeComic.title}" to "${target}".`);
       render();
     } catch (err) {
       setStatus(`Publish error: ${err.message || err}`);
     }
   }
 
+  // Re-render the stage cleanly when switching frames/scenes/poses, and attach smooth 60fps drag handlers
   function renderStageOnly() {
     const stageHost = document.getElementById('studio-stage-host');
     if (!stageHost) return;
     const frame = currentFrame();
+    const locked = isReadOnly();
     engine.renderFrame(stageHost, frame, catalog, {
       maxBeat: 99,
-      interactive: true,
-      selectedKind: ui.selectedKind,
-      selectedId: ui.selectedId,
+      interactive: !locked,
+      selectedKind: locked ? null : ui.selectedKind,
+      selectedId: locked ? null : ui.selectedId,
       frameNumber: `${ui.frameIdx + 1}/${activeComic.frames.length}`,
     });
-    attachCanvasDrag(stageHost);
+    if (!locked) attachCanvasDrag(stageHost);
   }
 
+  // Smooth 60fps in-place pointer drag — NEVER destroys the DOM during pointermove!
   function attachCanvasDrag(stageHost) {
     const stage = stageHost.querySelector('.comic-stage');
     if (!stage) return;
@@ -276,8 +292,19 @@
       return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
     }
 
+    function highlightInPlace(kind, id) {
+      stage.querySelectorAll('.is-selected').forEach(n => n.classList.remove('is-selected'));
+      const selector = kind === 'bubble'
+        ? `.comic-bubble[data-bubble-id="${CSS.escape(id)}"]`
+        : `.comic-layer[data-layer-id="${CSS.escape(id)}"]`;
+      const target = stage.querySelector(selector);
+      if (target) target.classList.add('is-selected');
+    }
+
     stage.addEventListener('pointerdown', e => {
+      if (isReadOnly()) return;
       const frame = currentFrame();
+
       const tailBtn = e.target.closest('[data-tail-for]');
       if (tailBtn) {
         const bid = tailBtn.getAttribute('data-tail-for');
@@ -285,7 +312,7 @@
         if (!b) return;
         e.preventDefault();
         stage.setPointerCapture(e.pointerId);
-        drag = { mode: 'tail', item: b };
+        drag = { mode: 'tail', item: b, el: tailBtn, moved: false };
         return;
       }
 
@@ -296,16 +323,13 @@
         if (!b) return;
         e.preventDefault();
         const pt = pctFromEvent(e);
-        const changed = ui.selectedKind !== 'bubble' || ui.selectedId !== bid;
         ui.selectedKind = 'bubble';
         ui.selectedId = bid;
         ui.tab = 'bubbles';
-        if (changed) render();
-        const freshStage = document.querySelector('#studio-stage-host .comic-stage');
-        if (freshStage) {
-          try { freshStage.setPointerCapture(e.pointerId); } catch (err) { console.warn(err); }
-        }
-        drag = { mode: 'bubble', item: b, dx: b.x - pt.x, dy: b.y - pt.y };
+        highlightInPlace('bubble', bid);
+        stage.setPointerCapture(e.pointerId);
+        bubbleEl.classList.add('is-dragging');
+        drag = { mode: 'bubble', item: b, el: bubbleEl, dx: b.x - pt.x, dy: b.y - pt.y, moved: false };
         return;
       }
 
@@ -316,38 +340,47 @@
         if (!l) return;
         e.preventDefault();
         const pt = pctFromEvent(e);
-        const changed = ui.selectedKind !== 'layer' || ui.selectedId !== lid;
         ui.selectedKind = 'layer';
         ui.selectedId = lid;
         ui.tab = 'layers';
-        if (changed) render();
-        const freshStage = document.querySelector('#studio-stage-host .comic-stage');
-        if (freshStage) {
-          try { freshStage.setPointerCapture(e.pointerId); } catch (err) { console.warn(err); }
-        }
-        drag = { mode: 'layer', item: l, dx: l.x - pt.x, dy: l.y - pt.y };
+        highlightInPlace('layer', lid);
+        stage.setPointerCapture(e.pointerId);
+        layerEl.classList.add('is-dragging');
+        drag = { mode: 'layer', item: l, el: layerEl, dx: l.x - pt.x, dy: l.y - pt.y, moved: false };
       }
     });
 
     stage.addEventListener('pointermove', e => {
       if (!drag) return;
+      const frame = currentFrame();
       const pt = pctFromEvent(e);
+      drag.moved = true;
+
       if (drag.mode === 'tail') {
         drag.item.tailX = engine.clamp(pt.x, 2, 98);
         drag.item.tailY = engine.clamp(pt.y, 2, 98);
+        drag.el.style.left = `${drag.item.tailX}%`;
+        drag.el.style.top = `${drag.item.tailY}%`;
+        engine.syncBubblesSvg(stage, frame, catalog, 99);
       } else if (drag.mode === 'bubble') {
         drag.item.x = engine.clamp(Math.round((pt.x + drag.dx) * 10) / 10, 6, 94);
         drag.item.y = engine.clamp(Math.round((pt.y + drag.dy) * 10) / 10, 5, 92);
+        drag.el.style.left = `${drag.item.x}%`;
+        drag.el.style.top = `${drag.item.y}%`;
+        engine.syncBubblesSvg(stage, frame, catalog, 99);
       } else if (drag.mode === 'layer') {
         drag.item.x = engine.clamp(Math.round((pt.x + drag.dx) * 10) / 10, -10, 110);
         drag.item.y = engine.clamp(Math.round((pt.y + drag.dy) * 10) / 10, 5, 118);
+        drag.el.style.left = `${drag.item.x}%`;
+        drag.el.style.top = `${drag.item.y}%`;
       }
-      renderStageOnly();
     });
 
     const endDrag = () => {
       if (!drag) return;
+      if (drag.el) drag.el.classList.remove('is-dragging');
       drag = null;
+      // Sync inspector & quick bar cleanly once drag ends
       render();
     };
     stage.addEventListener('pointerup', endDrag);
@@ -378,6 +411,7 @@
     inp.max = String(max);
     inp.step = String(step);
     inp.value = String(value);
+    inp.disabled = isReadOnly();
     inp.addEventListener('input', () => {
       const n = Number(inp.value);
       valSpan.textContent = `${n}${unit || ''}`;
@@ -388,9 +422,95 @@
     return wrap;
   }
 
+  // Quick-action bar directly below the stage for fast 1-click editing of the selected item
+  function buildQuickBar(frame) {
+    const bar = document.createElement('div');
+    bar.className = 'studio-quickbar';
+    if (isReadOnly()) return bar;
+
+    if (ui.selectedKind === 'layer') {
+      const layers = frame.layers || [];
+      const idx = layers.findIndex(l => l.id === ui.selectedId);
+      if (idx < 0) return bar;
+      const sel = layers[idx];
+      const name = document.createElement('span');
+      name.className = 'studio-quick-label';
+      name.textContent = engine.resolveLayerMedia(sel, catalog).label;
+      bar.appendChild(name);
+
+      bar.appendChild(makeBtn('Flip', 'btn ghost', () => { sel.flipX = !sel.flipX; render(); }));
+      const fwd = makeBtn('Forward ↑', 'btn ghost', () => {
+        if (idx < layers.length - 1) {
+          [layers[idx], layers[idx + 1]] = [layers[idx + 1], layers[idx]];
+          render();
+        }
+      });
+      fwd.disabled = idx === layers.length - 1;
+      bar.appendChild(fwd);
+
+      const back = makeBtn('Back ↓', 'btn ghost', () => {
+        if (idx > 0) {
+          [layers[idx], layers[idx - 1]] = [layers[idx - 1], layers[idx]];
+          render();
+        }
+      });
+      back.disabled = idx === 0;
+      bar.appendChild(back);
+
+      bar.appendChild(makeBtn('− Size', 'btn ghost', () => {
+        sel.scale = engine.clamp(Math.round(((sel.scale == null ? 1 : sel.scale) - 0.1) * 100) / 100, 0.3, 2.0);
+        render();
+      }));
+      bar.appendChild(makeBtn('+ Size', 'btn ghost', () => {
+        sel.scale = engine.clamp(Math.round(((sel.scale == null ? 1 : sel.scale) + 0.1) * 100) / 100, 0.3, 2.0);
+        render();
+      }));
+      bar.appendChild(makeBtn('Delete', 'btn ghost', () => {
+        layers.splice(idx, 1);
+        ui.selectedKind = null;
+        ui.selectedId = null;
+        render();
+      }));
+      return bar;
+    }
+
+    if (ui.selectedKind === 'bubble') {
+      const bubbles = frame.bubbles || [];
+      const idx = bubbles.findIndex(b => b.id === ui.selectedId);
+      if (idx < 0) return bar;
+      const sel = bubbles[idx];
+      const name = document.createElement('span');
+      name.className = 'studio-quick-label';
+      name.textContent = 'Selected Bubble (drag bubble or orange tail dot)';
+      bar.appendChild(name);
+      bar.appendChild(makeBtn('− Narrower', 'btn ghost', () => {
+        sel.w = engine.clamp((sel.w == null ? 46 : sel.w) - 6, 24, 84);
+        render();
+      }));
+      bar.appendChild(makeBtn('+ Wider', 'btn ghost', () => {
+        sel.w = engine.clamp((sel.w == null ? 46 : sel.w) + 6, 24, 84);
+        render();
+      }));
+      bar.appendChild(makeBtn('Delete', 'btn ghost', () => {
+        bubbles.splice(idx, 1);
+        ui.selectedKind = null;
+        ui.selectedId = null;
+        render();
+      }));
+      return bar;
+    }
+
+    const tip = document.createElement('span');
+    tip.className = 'studio-quick-label';
+    tip.textContent = 'Click & drag any character, prop, or speech bubble on the frame to move it.';
+    bar.appendChild(tip);
+    return bar;
+  }
+
   function buildSceneTab(frame) {
     const box = document.createElement('div');
     box.className = 'studio-pane-body';
+    const locked = isReadOnly();
 
     const h = document.createElement('h3');
     h.textContent = '1. Pick a locked room set';
@@ -401,6 +521,7 @@
     for (const s of catalog.scenes) {
       const card = document.createElement('button');
       card.type = 'button';
+      card.disabled = locked;
       card.className = 'studio-scene-card' + (frame.scene === s.id ? ' is-active' : '');
       const img = document.createElement('img');
       img.src = s.url;
@@ -440,15 +561,19 @@
 
     const camBtns = document.createElement('div');
     camBtns.className = 'studio-btn-row';
-    camBtns.appendChild(makeBtn(cam.flipX ? 'Background Flipped: On' : 'Flip Background', 'btn ghost', () => {
+    const flipBtn = makeBtn(cam.flipX ? 'Background Flipped: On' : 'Flip Background', 'btn ghost', () => {
       frame.camera.flipX = !frame.camera.flipX;
       render();
-    }));
-    camBtns.appendChild(makeBtn('Reset Camera', 'btn ghost', () => {
+    });
+    flipBtn.disabled = locked;
+    const resetBtn = makeBtn('Reset Camera', 'btn ghost', () => {
       const sc = engine.findScene(catalog, frame.scene);
       frame.camera = Object.assign({}, (sc && sc.defaultCamera) || { zoom: 1, panX: 50, panY: 50, flipX: false });
       render();
-    }));
+    });
+    resetBtn.disabled = locked;
+    camBtns.appendChild(flipBtn);
+    camBtns.appendChild(resetBtn);
     box.appendChild(camBtns);
     return box;
   }
@@ -456,15 +581,15 @@
   function buildLayersTab(frame) {
     const box = document.createElement('div');
     box.className = 'studio-pane-body';
+    const locked = isReadOnly();
 
-    // Quick add characters
     const chH = document.createElement('h3');
     chH.textContent = 'Add Character';
     box.appendChild(chH);
     const chRow = document.createElement('div');
     chRow.className = 'studio-btn-row';
     for (const c of catalog.characters) {
-      chRow.appendChild(makeBtn(`+ ${c.name}`, 'btn ghost', () => {
+      const b = makeBtn(`+ ${c.name}`, 'btn ghost', () => {
         const layer = {
           id: uid('l'),
           kind: 'character',
@@ -481,18 +606,19 @@
         ui.selectedKind = 'layer';
         ui.selectedId = layer.id;
         render();
-      }));
+      });
+      b.disabled = locked;
+      chRow.appendChild(b);
     }
     box.appendChild(chRow);
 
-    // Quick add foreground furniture + props
     const fgH = document.createElement('h3');
     fgH.textContent = 'Add Foreground Furniture (for depth)';
     box.appendChild(fgH);
     const fgRow = document.createElement('div');
     fgRow.className = 'studio-btn-row';
     for (const f of catalog.foregrounds) {
-      fgRow.appendChild(makeBtn(`+ ${f.name}`, 'btn ghost', () => {
+      const b = makeBtn(`+ ${f.name}`, 'btn ghost', () => {
         const layer = {
           id: uid('l'),
           kind: 'foreground',
@@ -508,7 +634,9 @@
         ui.selectedKind = 'layer';
         ui.selectedId = layer.id;
         render();
-      }));
+      });
+      b.disabled = locked;
+      fgRow.appendChild(b);
     }
     box.appendChild(fgRow);
 
@@ -518,7 +646,7 @@
     const prRow = document.createElement('div');
     prRow.className = 'studio-btn-row';
     for (const p of catalog.props) {
-      prRow.appendChild(makeBtn(`+ ${p.name}`, 'btn ghost', () => {
+      const b = makeBtn(`+ ${p.name}`, 'btn ghost', () => {
         const layer = {
           id: uid('l'),
           kind: 'prop',
@@ -534,11 +662,12 @@
         ui.selectedKind = 'layer';
         ui.selectedId = layer.id;
         render();
-      }));
+      });
+      b.disabled = locked;
+      prRow.appendChild(b);
     }
     box.appendChild(prRow);
 
-    // Ordered layer stack (front to back)
     const stH = document.createElement('h3');
     stH.textContent = 'Layer Stack (top renders in front)';
     box.appendChild(stH);
@@ -566,25 +695,21 @@
 
       const moveUp = makeBtn('↑', 'studio-mini-btn', () => {
         if (i < layers.length - 1) {
-          const tmp = layers[i + 1];
-          layers[i + 1] = layers[i];
-          layers[i] = tmp;
+          [layers[i], layers[i + 1]] = [layers[i + 1], layers[i]];
           render();
         }
       });
       moveUp.title = 'Bring forward';
-      moveUp.disabled = i === layers.length - 1;
+      moveUp.disabled = locked || i === layers.length - 1;
 
       const moveDown = makeBtn('↓', 'studio-mini-btn', () => {
         if (i > 0) {
-          const tmp = layers[i - 1];
-          layers[i - 1] = layers[i];
-          layers[i] = tmp;
+          [layers[i], layers[i - 1]] = [layers[i - 1], layers[i]];
           render();
         }
       });
       moveDown.title = 'Send backward';
-      moveDown.disabled = i === 0;
+      moveDown.disabled = locked || i === 0;
 
       const del = makeBtn('×', 'studio-mini-btn', () => {
         layers.splice(i, 1);
@@ -592,6 +717,7 @@
         render();
       });
       del.title = 'Remove layer';
+      del.disabled = locked;
 
       row.appendChild(moveUp);
       row.appendChild(moveDown);
@@ -600,7 +726,6 @@
     }
     box.appendChild(stack);
 
-    // Selected layer controls
     const sel = ui.selectedKind === 'layer' ? layers.find(l => l.id === ui.selectedId) : null;
     if (sel) {
       const insp = document.createElement('div');
@@ -615,10 +740,12 @@
           const poseWrap = document.createElement('div');
           poseWrap.className = 'studio-btn-row';
           for (const p of ch.poses) {
-            poseWrap.appendChild(makeBtn(p.label, 'btn ' + (sel.pose === p.id ? 'primary' : 'ghost'), () => {
+            const pb = makeBtn(p.label, 'btn ' + (sel.pose === p.id ? 'primary' : 'ghost'), () => {
               sel.pose = p.id;
               render();
-            }));
+            });
+            pb.disabled = locked;
+            poseWrap.appendChild(pb);
           }
           insp.appendChild(poseWrap);
         }
@@ -635,14 +762,18 @@
 
       const toggles = document.createElement('div');
       toggles.className = 'studio-btn-row';
-      toggles.appendChild(makeBtn(sel.flipX ? 'Facing: Flipped' : 'Flip Horizontal', 'btn ghost', () => {
+      const fl = makeBtn(sel.flipX ? 'Facing: Flipped' : 'Flip Horizontal', 'btn ghost', () => {
         sel.flipX = !sel.flipX;
         render();
-      }));
-      toggles.appendChild(makeBtn(sel.shadow ? 'Floor Shadow: On' : 'Floor Shadow: Off', 'btn ghost', () => {
+      });
+      fl.disabled = locked;
+      const sh = makeBtn(sel.shadow ? 'Floor Shadow: On' : 'Floor Shadow: Off', 'btn ghost', () => {
         sel.shadow = !sel.shadow;
         render();
-      }));
+      });
+      sh.disabled = locked;
+      toggles.appendChild(fl);
+      toggles.appendChild(sh);
       insp.appendChild(toggles);
       box.appendChild(insp);
     }
@@ -653,23 +784,28 @@
   function buildBubblesTab(frame) {
     const box = document.createElement('div');
     box.className = 'studio-pane-body';
+    const locked = isReadOnly();
 
     const addRow = document.createElement('div');
     addRow.className = 'studio-btn-row';
-    addRow.appendChild(makeBtn('+ Speech Bubble', 'btn primary', () => {
+    const addSp = makeBtn('+ Speech Bubble', 'btn primary', () => {
       const b = { id: uid('b'), speaker: 'nora', style: 'speech', text: 'New dialogue line.', x: 50, y: 18, w: 48, tailX: 42, tailY: 36, beat: (frame.bubbles.length || 0) + 1 };
       frame.bubbles.push(b);
       ui.selectedKind = 'bubble';
       ui.selectedId = b.id;
       render();
-    }));
-    addRow.appendChild(makeBtn('+ Caption Box', 'btn ghost', () => {
+    });
+    addSp.disabled = locked;
+    const addCap = makeBtn('+ Caption Box', 'btn ghost', () => {
       const b = { id: uid('b'), speaker: 'narrator', style: 'caption', text: 'Meanwhile, back in 2026...', x: 50, y: 10, w: 56, beat: 1 };
       frame.bubbles.push(b);
       ui.selectedKind = 'bubble';
       ui.selectedId = b.id;
       render();
-    }));
+    });
+    addCap.disabled = locked;
+    addRow.appendChild(addSp);
+    addRow.appendChild(addCap);
     box.appendChild(addRow);
 
     const list = document.createElement('div');
@@ -687,6 +823,7 @@
         if (ui.selectedId === b.id) { ui.selectedKind = null; ui.selectedId = null; }
         render();
       });
+      del.disabled = locked;
       row.appendChild(pick);
       row.appendChild(del);
       list.appendChild(row);
@@ -698,7 +835,7 @@
       const insp = document.createElement('div');
       insp.className = 'studio-inspector-box';
       const ih = document.createElement('h4');
-      ih.textContent = 'Edit Speech Bubble (drag bubble or orange tail dot on canvas)';
+      ih.textContent = 'Edit Speech Bubble';
       insp.appendChild(ih);
 
       const taLabel = document.createElement('label');
@@ -707,15 +844,22 @@
       const ta = document.createElement('textarea');
       ta.rows = 2;
       ta.className = 'studio-input';
+      ta.disabled = locked;
       ta.value = sel.text || '';
       ta.addEventListener('input', () => {
         sel.text = ta.value;
-        renderStageOnly();
+        const stage = document.querySelector('#studio-stage-host .comic-stage');
+        const txt = stage && stage.querySelector(`.comic-bubble[data-bubble-id="${CSS.escape(sel.id)}"] .comic-bubble-text`);
+        if (txt) {
+          txt.textContent = sel.text;
+          engine.syncBubblesSvg(stage, frame, catalog, 99);
+        } else {
+          renderStageOnly();
+        }
       });
       taLabel.appendChild(ta);
       insp.appendChild(taLabel);
 
-      // Speaker & style selectors
       const selRow = document.createElement('div');
       selRow.className = 'studio-two-col';
 
@@ -724,6 +868,7 @@
       spLab.textContent = 'Speaker';
       const spSel = document.createElement('select');
       spSel.className = 'studio-input';
+      spSel.disabled = locked;
       for (const opt of [['nora', 'Nora'], ['zora', 'Zora'], ['bram', 'Bram'], ['biscuit', 'Biscuit'], ['narrator', 'Narrator']]) {
         const o = document.createElement('option');
         o.value = opt[0];
@@ -739,6 +884,7 @@
       stLab.textContent = 'Style';
       const stSel = document.createElement('select');
       stSel.className = 'studio-input';
+      stSel.disabled = locked;
       for (const opt of [['speech', 'Speech'], ['thought', 'Thought'], ['caption', 'Caption'], ['whisper', 'Whisper']]) {
         const o = document.createElement('option');
         o.value = opt[0];
@@ -777,6 +923,7 @@
   function buildJsonTab() {
     const box = document.createElement('div');
     box.className = 'studio-pane-body';
+    const locked = isReadOnly();
 
     const p = document.createElement('p');
     p.innerHTML = 'Copy this JSON to collaborate with an AI agent, or paste an AI-generated comic JSON here. Agents with a MemberSpark key can read <a href="/api/studio/directions">/api/studio/directions</a> and <a href="/api/studio/catalog">/api/studio/catalog</a>.';
@@ -785,12 +932,13 @@
     const ta = document.createElement('textarea');
     ta.rows = 14;
     ta.className = 'studio-input studio-mono';
+    ta.readOnly = locked;
     ta.value = JSON.stringify(activeComic, null, 2);
     box.appendChild(ta);
 
     const btns = document.createElement('div');
     btns.className = 'studio-btn-row';
-    btns.appendChild(makeBtn('Apply JSON to Canvas', 'btn primary', () => {
+    const applyBtn = makeBtn('Apply JSON to Canvas', 'btn primary', () => {
       try {
         const parsed = JSON.parse(ta.value);
         if (!parsed || !Array.isArray(parsed.frames) || !parsed.frames.length) {
@@ -806,7 +954,10 @@
       } catch (err) {
         setStatus(`Invalid JSON: ${err.message}`);
       }
-    }));
+    });
+    applyBtn.disabled = locked;
+    btns.appendChild(applyBtn);
+
     btns.appendChild(makeBtn('Copy JSON', 'btn ghost', async () => {
       try {
         await navigator.clipboard.writeText(JSON.stringify(activeComic, null, 2));
@@ -832,9 +983,29 @@
 
   function render() {
     const frame = currentFrame();
+    const locked = isReadOnly();
     root.innerHTML = '';
 
-    // 1. Top Toolbar: Draft Picker + Primary Actions
+    // 1. Official Comic Read-Only Lock Banner (for non-official accounts viewing official strips)
+    if (locked) {
+      const banner = document.createElement('div');
+      banner.className = 'studio-lock-banner';
+      const txt = document.createElement('p');
+      txt.innerHTML = '<strong>Official No Charge strip (read-only).</strong> Only official publishers can edit published strips directly — remix it to make your own editable draft.';
+      const remixBtn = makeBtn('Remix into my draft', 'btn primary', () => {
+        activeComic = forkAsRemix(activeComic);
+        ui.frameIdx = 0;
+        ui.selectedKind = null;
+        ui.selectedId = null;
+        setStatus(`Created your editable remix "${activeComic.title}".`);
+        render();
+      });
+      banner.appendChild(txt);
+      banner.appendChild(remixBtn);
+      root.appendChild(banner);
+    }
+
+    // 2. Top Toolbar: Draft Picker + Actions (auth lives cleanly in the global MemberSpark header!)
     const topBar = document.createElement('div');
     topBar.className = 'studio-topbar';
 
@@ -842,8 +1013,8 @@
     leftGrp.className = 'studio-btn-row';
 
     const sel = document.createElement('select');
-    sel.className = 'studio-input';
-    sel.setAttribute('aria-label', 'Switch draft or sample comic');
+    sel.className = 'studio-input studio-draft-select';
+    sel.setAttribute('aria-label', 'Switch draft or official comic');
 
     if (cloudDrafts.length) {
       const optGroupCloud = document.createElement('optgroup');
@@ -858,23 +1029,38 @@
       sel.appendChild(optGroupCloud);
     }
 
-    const optGroupDrafts = document.createElement('optgroup');
-    optGroupDrafts.label = `Browser Drafts (${drafts.length})`;
-    for (const d of drafts) {
-      const o = document.createElement('option');
-      o.value = 'draft:' + d.id;
-      o.textContent = d.title || d.id;
-      if (d.id === activeComic.id) o.selected = true;
-      optGroupDrafts.appendChild(o);
+    if (drafts.length) {
+      const optGroupDrafts = document.createElement('optgroup');
+      optGroupDrafts.label = `Browser Drafts (${drafts.length})`;
+      for (const d of drafts) {
+        const o = document.createElement('option');
+        o.value = 'draft:' + d.id;
+        o.textContent = d.title || d.id;
+        if (d.id === activeComic.id) o.selected = true;
+        optGroupDrafts.appendChild(o);
+      }
+      sel.appendChild(optGroupDrafts);
     }
-    if (drafts.length) sel.appendChild(optGroupDrafts);
+
+    const knownIds = new Set([
+      ...cloudDrafts.map(c => c.id),
+      ...drafts.map(d => d.id),
+      ...officialSamples.map(s => s.id),
+    ]);
+    if (!knownIds.has(activeComic.id)) {
+      const o = document.createElement('option');
+      o.value = 'current:' + activeComic.id;
+      o.textContent = `${activeComic.title || 'Untitled'} (Unsaved)`;
+      o.selected = true;
+      sel.appendChild(o);
+    }
 
     const optGroupSamples = document.createElement('optgroup');
-    optGroupSamples.label = 'Official Starter Strips';
+    optGroupSamples.label = 'Official No Charge Strips';
     for (const s of officialSamples) {
       const o = document.createElement('option');
       o.value = 'sample:' + s.id;
-      o.textContent = s.title;
+      o.textContent = `${s.title} (Official)`;
       if (s.id === activeComic.id) o.selected = true;
       optGroupSamples.appendChild(o);
     }
@@ -883,16 +1069,13 @@
     sel.addEventListener('change', () => {
       const val = sel.value;
       if (val.startsWith('cloud:')) {
-        const id = val.slice(6);
-        const found = cloudDrafts.find(c => c.id === id);
+        const found = cloudDrafts.find(c => c.id === val.slice(6));
         if (found) activeComic = deepClone(found);
       } else if (val.startsWith('draft:')) {
-        const id = val.slice(6);
-        const found = drafts.find(d => d.id === id);
+        const found = drafts.find(d => d.id === val.slice(6));
         if (found) activeComic = deepClone(found);
       } else if (val.startsWith('sample:')) {
-        const id = val.slice(7);
-        const found = officialSamples.find(s => s.id === id);
+        const found = officialSamples.find(s => s.id === val.slice(7));
         if (found) activeComic = deepClone(found);
       }
       ui.frameIdx = 0;
@@ -922,11 +1105,13 @@
       render();
     }));
 
-    rightGrp.appendChild(makeBtn('Save Draft', 'btn primary', () => {
-      persistCurrentDraft();
-      if (ui.remoteEnabled && ui.authUser) saveRemoteDraft();
-      else render();
-    }));
+    if (!locked) {
+      rightGrp.appendChild(makeBtn('Save Draft', 'btn primary', () => {
+        persistCurrentDraft();
+        if (ui.remoteEnabled && ui.authUser) saveRemoteDraft();
+        else render();
+      }));
+    }
 
     const pngBtn = makeBtn('Download PNG', 'btn ghost', async () => {
       pngBtn.disabled = true;
@@ -951,44 +1136,19 @@
     });
     rightGrp.appendChild(pngBtn);
 
-    if (ui.remoteEnabled) {
-      if (ui.authUser) {
-        if (ui.authUser.isOfficialPublisher) {
-          const pill = document.createElement('span');
-          pill.className = 'studio-official-pill';
-          pill.textContent = 'Official Publisher';
-          rightGrp.appendChild(pill);
-
-          if (activeComic.status !== 'official') {
-            rightGrp.appendChild(makeBtn('Publish to Official', 'btn primary', () => publishComic('official')));
-          } else {
-            rightGrp.appendChild(makeBtn('Unpublish to Draft', 'btn ghost', () => publishComic('draft')));
-          }
+    if (ui.remoteEnabled && ui.authUser && !locked) {
+      if (ui.authUser.isOfficialPublisher) {
+        const pill = document.createElement('span');
+        pill.className = 'studio-official-pill';
+        pill.textContent = 'Official Publisher';
+        rightGrp.appendChild(pill);
+        if (activeComic.status !== 'official') {
+          rightGrp.appendChild(makeBtn('Publish to Official', 'btn primary', () => publishComic('official')));
         } else {
-          rightGrp.appendChild(makeBtn('Submit for Official', 'btn ghost', () => publishComic('submitted')));
+          rightGrp.appendChild(makeBtn('Unpublish to Draft', 'btn ghost', () => publishComic('draft')));
         }
-
-        const badge = document.createElement('span');
-        badge.className = 'studio-auth-badge';
-        badge.textContent = ui.authUser.name || ui.authUser.sub;
-        rightGrp.appendChild(badge);
-
-        const outForm = document.createElement('form');
-        outForm.method = 'post';
-        outForm.action = '/auth/memberspark/sign-out';
-        outForm.className = 'studio-signout-form';
-        const outBtn = document.createElement('button');
-        outBtn.type = 'submit';
-        outBtn.className = 'btn ghost';
-        outBtn.textContent = 'Sign out';
-        outForm.appendChild(outBtn);
-        rightGrp.appendChild(outForm);
       } else {
-        const signInLink = document.createElement('a');
-        signInLink.className = 'btn ghost';
-        signInLink.href = '/auth/memberspark/sign-in?returnTo=/studio/';
-        signInLink.textContent = 'Sign in with MemberSpark';
-        rightGrp.appendChild(signInLink);
+        rightGrp.appendChild(makeBtn('Submit for Official', 'btn ghost', () => publishComic('submitted')));
       }
     }
 
@@ -998,10 +1158,11 @@
     const statusLine = document.createElement('p');
     statusLine.id = 'studio-status-msg';
     statusLine.className = 'studio-status';
-    statusLine.textContent = ui.statusMsg || 'Drag characters, props, bubbles, or the orange tail pointer directly on the frame.';
+    statusLine.textContent = ui.statusMsg || (locked
+      ? 'Viewing an official strip in read-only mode.'
+      : 'Click and drag characters, props, bubbles, or the orange tail pointer directly on the frame.');
     root.appendChild(statusLine);
 
-    // 2. Preview Player Mode
     if (ui.previewMode) {
       const deck = document.createElement('div');
       deck.className = 'comic-player-deck';
@@ -1031,7 +1192,7 @@
       return;
     }
 
-    // 3. Comic Metadata Row (Title + Subtitle)
+    // 3. Comic Metadata Row
     const meta = document.createElement('div');
     meta.className = 'studio-meta-row';
     const tInput = document.createElement('input');
@@ -1039,6 +1200,7 @@
     tInput.className = 'studio-input';
     tInput.placeholder = 'Comic title';
     tInput.setAttribute('aria-label', 'Comic title');
+    tInput.readOnly = locked;
     tInput.value = activeComic.title || '';
     tInput.addEventListener('input', () => { activeComic.title = tInput.value; });
 
@@ -1047,6 +1209,7 @@
     sInput.className = 'studio-input';
     sInput.placeholder = 'Short subtitle or premise';
     sInput.setAttribute('aria-label', 'Comic subtitle');
+    sInput.readOnly = locked;
     sInput.value = activeComic.subtitle || '';
     sInput.addEventListener('input', () => { activeComic.subtitle = sInput.value; });
 
@@ -1066,32 +1229,34 @@
       });
       frameBar.appendChild(btn);
     });
-    frameBar.appendChild(makeBtn('+ Frame', 'btn ghost', () => {
-      activeComic.frames.push(blankFrame());
-      ui.frameIdx = activeComic.frames.length - 1;
-      ui.selectedKind = null;
-      ui.selectedId = null;
-      render();
-    }));
-    frameBar.appendChild(makeBtn('Duplicate Frame', 'btn ghost', () => {
-      const clone = deepClone(frame);
-      clone.id = uid('f');
-      activeComic.frames.splice(ui.frameIdx + 1, 0, clone);
-      ui.frameIdx += 1;
-      render();
-    }));
-    if (activeComic.frames.length > 1) {
-      frameBar.appendChild(makeBtn('Delete Frame', 'btn ghost', () => {
-        activeComic.frames.splice(ui.frameIdx, 1);
-        ui.frameIdx = Math.max(0, ui.frameIdx - 1);
+    if (!locked) {
+      frameBar.appendChild(makeBtn('+ Frame', 'btn ghost', () => {
+        activeComic.frames.push(blankFrame());
+        ui.frameIdx = activeComic.frames.length - 1;
         ui.selectedKind = null;
         ui.selectedId = null;
         render();
       }));
+      frameBar.appendChild(makeBtn('Duplicate Frame', 'btn ghost', () => {
+        const clone = deepClone(frame);
+        clone.id = uid('f');
+        activeComic.frames.splice(ui.frameIdx + 1, 0, clone);
+        ui.frameIdx += 1;
+        render();
+      }));
+      if (activeComic.frames.length > 1) {
+        frameBar.appendChild(makeBtn('Delete Frame', 'btn ghost', () => {
+          activeComic.frames.splice(ui.frameIdx, 1);
+          ui.frameIdx = Math.max(0, ui.frameIdx - 1);
+          ui.selectedKind = null;
+          ui.selectedId = null;
+          render();
+        }));
+      }
     }
     root.appendChild(frameBar);
 
-    // 5. Main Split Workspace: Interactive Canvas + Inspector Panel
+    // 5. Main Split Workspace
     const work = document.createElement('div');
     work.className = 'studio-workspace';
 
@@ -1100,6 +1265,7 @@
     const stageHost = document.createElement('div');
     stageHost.id = 'studio-stage-host';
     stageCol.appendChild(stageHost);
+    stageCol.appendChild(buildQuickBar(frame));
     work.appendChild(stageCol);
 
     const panel = document.createElement('div');
@@ -1126,6 +1292,7 @@
     renderStageOnly();
   }
 
+  window.addEventListener('econ99:auth', e => applyAuthPayload(e.detail));
   render();
-  probeRemoteApi();
+  if (window.__econ99Me) applyAuthPayload(window.__econ99Me);
 })();
