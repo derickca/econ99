@@ -14,6 +14,7 @@ const checks = [
   ['/case/container-shipping-scale/', 200, '<title>'],
   ['/citations/', 200, '<title>'],
   ['/citation/trekonomics/', 200, '<title>'],
+  ['/comics/', 200, '<title>'],
   ['/about/', 200, '<title>'],
   ['/sitemap.xml', 200, '<urlset'],
   ['/robots.txt', 200, 'Sitemap:'],

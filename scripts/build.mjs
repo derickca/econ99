@@ -108,6 +108,33 @@ const exploreSrc = writeHashed('explore', 'js', fs.readFileSync(path.join(repo, 
 const storiesSrc = writeHashed('stories', 'js', fs.readFileSync(path.join(repo, 'site-src/stories.js'), 'utf8'));
 const quizSrc = writeHashed('quiz', 'js', fs.readFileSync(path.join(repo, 'site-src/quiz.js'), 'utf8'));
 const citationsSrc = writeHashed('citations', 'js', fs.readFileSync(path.join(repo, 'site-src/citations.js'), 'utf8'));
+const comicEngineSrc = writeHashed('comic-engine', 'js', fs.readFileSync(path.join(repo, 'site-src/comic-engine.js'), 'utf8'));
+const comicsPlayerSrc = writeHashed('comics-player', 'js', fs.readFileSync(path.join(repo, 'site-src/comics-player.js'), 'utf8'));
+
+// No Charge Open Source Comics Studio catalog & fingerprinted art assets
+const rawStudioCatalog = JSON.parse(fs.readFileSync(path.join(repo, 'comics/studio/catalog.json'), 'utf8'));
+function hashStudioAsset(prefix, relFile) {
+  const abs = path.join(repo, relFile);
+  const ext = path.extname(relFile).replace(/^\./, '').toLowerCase() || 'png';
+  const base = path.basename(relFile, path.extname(relFile));
+  return writeHashed(`studio-${prefix}-${base}`, ext, fs.readFileSync(abs));
+}
+const studioCatalog = {
+  ...rawStudioCatalog,
+  scenes: rawStudioCatalog.scenes.map(s => ({ ...s, url: hashStudioAsset('set', s.file) })),
+  foregrounds: rawStudioCatalog.foregrounds.map(f => ({ ...f, url: hashStudioAsset('fg', f.file) })),
+  characters: rawStudioCatalog.characters.map(c => ({
+    ...c,
+    poses: c.poses.map(p => ({ ...p, url: hashStudioAsset(`char-${c.id}`, p.file) })),
+  })),
+  props: rawStudioCatalog.props.map(p => ({ ...p, url: hashStudioAsset('prop', p.file) })),
+};
+const sampleComicsDir = path.join(repo, 'comics/studio/samples');
+const sampleComics = fs.existsSync(sampleComicsDir)
+  ? fs.readdirSync(sampleComicsDir).filter(f => f.endsWith('.json')).sort().map(f =>
+      JSON.parse(fs.readFileSync(path.join(sampleComicsDir, f), 'utf8'))
+    )
+  : [];
 
 // Icons, manifest, and 1200x630 splash (EV-PAGE-6..12)
 const GROUND = tokens.color.tokens.find(t => t.name === 'ground').value.light;
@@ -158,6 +185,7 @@ const TABS = [
   ['/', 'Start'],
   ['/explore/', 'Explore'],
   ['/cases/', 'Stories'],
+  ['/comics/', 'Comics'],
   ['/quiz/', 'Quiz'],
 ];
 
@@ -203,7 +231,7 @@ function shapeLegendHtml({ includeBaseline = false } = {}) {
   </div>`;
 }
 
-function layout({ title, desc, url, body, current, noindex = false, script = null }) {
+function layout({ title, desc, url, body, current, noindex = false, script = null, scripts = null }) {
   const safeTitle = shortTitle(title, 30);
   const safeDesc = shortDesc(desc, 155);
   const tabsHtml = TABS.map(([href, label]) =>
@@ -262,7 +290,7 @@ ${body}
     </nav>
   </div>
 </footer>
-${script ? `<script src="${script}"></script>` : ''}
+${(scripts ? scripts : (script ? [script] : [])).map(s => `<script src="${s}"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -1202,9 +1230,33 @@ function buildNotFound() {
   }), { sitemap: false });
 }
 
+function buildComics() {
+  const safeJson = JSON.stringify({ catalog: studioCatalog, comics: sampleComics })
+    .replace(/</g, '\\u003c');
+  const body = `
+<section class="page-head">
+  <h1>No Charge Comics</h1>
+  <p class="lede">Short strips from the year 2075 poking fun at early-2000s economic habits. Step through one frame at a time or switch to the full strip.</p>
+</section>
+<div id="comic-player-root" class="comic-shell">
+  <p>Loading comic player…</p>
+</div>
+<script id="comics-bootstrap" type="application/json">${safeJson}</script>
+`;
+  writePage('/comics/', layout({
+    title: 'No Charge Comics · Econ99',
+    desc: 'Frame-by-frame post-capitalism comics from No Charge, a 2075 neighborhood museum and repair shop.',
+    url: '/comics/',
+    body,
+    current: '/comics/',
+    scripts: [comicEngineSrc, comicsPlayerSrc],
+  }));
+}
+
 buildStart();
 buildExplore();
 buildCases();
+buildComics();
 buildQuiz();
 buildFamilies();
 buildModels();
@@ -1217,7 +1269,7 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 
 // Static _headers (EV-PAGE-46..48, no /assets/* splat rule!)
 const pageRule = 'Cache-Control: max-age=0, must-revalidate, public';
-const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/404.html'];
+const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/comics/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/404.html'];
 const assetFiles = fs.readdirSync(path.join(out, 'assets')).sort();
 const iconRoutes = ['/icons/*', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest'];
 fs.writeFileSync(
