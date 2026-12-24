@@ -80,11 +80,18 @@
       "accent": "#C85A32",
       "defaultHeightPct": 58,
       "poses": [
-        { "id": "anchor", "label": "Relaxed", "file": "comics/studio/sprites/nora/anchor.png" },
-        { "id": "front", "label": "Friendly Front", "file": "comics/studio/sprites/nora/front.png" },
-        { "id": "three-quarter", "label": "Holding Note", "file": "comics/studio/sprites/nora/three-quarter.png" },
-        { "id": "surprised", "label": "Surprised", "file": "comics/studio/sprites/nora/surprised.png" },
-        { "id": "profile", "label": "Thinking", "file": "comics/studio/sprites/nora/profile.png" }
+        { "id": "anchor", "label": "Relaxed", "category": "talk", "file": "comics/studio/sprites/nora/anchor.png" },
+        { "id": "front", "label": "Friendly", "category": "talk", "file": "comics/studio/sprites/nora/front.png" },
+        { "id": "talking-partner", "label": "Talking 3/4", "category": "talk", "file": "comics/studio/sprites/nora/talking-partner.png" },
+        { "id": "profile", "label": "Thinking", "category": "talk", "file": "comics/studio/sprites/nora/profile.png" },
+        { "id": "camera-deadpan", "label": "Look at Camera", "category": "react", "file": "comics/studio/sprites/nora/camera-deadpan.png" },
+        { "id": "surprised", "label": "Surprised", "category": "react", "file": "comics/studio/sprites/nora/surprised.png" },
+        { "id": "laughing", "label": "Laughing", "category": "react", "file": "comics/studio/sprites/nora/laughing.png" },
+        { "id": "skeptical", "label": "Skeptical", "category": "react", "file": "comics/studio/sprites/nora/skeptical.png" },
+        { "id": "facepalm", "label": "Facepalm", "category": "react", "file": "comics/studio/sprites/nora/facepalm.png" },
+        { "id": "holding-open", "label": "Hold (1 Hand)", "category": "action", "file": "comics/studio/sprites/nora/holding-open.png" },
+        { "id": "holding-two-hands", "label": "Hold (2 Hands)", "category": "action", "file": "comics/studio/sprites/nora/holding-two-hands.png" },
+        { "id": "three-quarter", "label": "Holding Note", "category": "action", "file": "comics/studio/sprites/nora/three-quarter.png" }
       ]
     },
     {
@@ -95,11 +102,18 @@
       "accent": "#1F6E58",
       "defaultHeightPct": 62,
       "poses": [
-        { "id": "anchor", "label": "Deadpan", "file": "comics/studio/sprites/zora/anchor.png" },
-        { "id": "front", "label": "Arms Crossed", "file": "comics/studio/sprites/zora/front.png" },
-        { "id": "tea-smirk", "label": "Tea Smirk", "file": "comics/studio/sprites/zora/tea-smirk.png" },
-        { "id": "puzzled", "label": "Puzzled", "file": "comics/studio/sprites/zora/puzzled.png" },
-        { "id": "profile", "label": "Side Glance", "file": "comics/studio/sprites/zora/profile.png" }
+        { "id": "anchor", "label": "Relaxed", "category": "talk", "file": "comics/studio/sprites/zora/anchor.png" },
+        { "id": "front", "label": "Arms Crossed", "category": "talk", "file": "comics/studio/sprites/zora/front.png" },
+        { "id": "talking-partner", "label": "Talking 3/4", "category": "talk", "file": "comics/studio/sprites/zora/talking-partner.png" },
+        { "id": "profile", "label": "Side Glance", "category": "talk", "file": "comics/studio/sprites/zora/profile.png" },
+        { "id": "camera-deadpan", "label": "Look at Camera", "category": "react", "file": "comics/studio/sprites/zora/camera-deadpan.png" },
+        { "id": "puzzled", "label": "Puzzled", "category": "react", "file": "comics/studio/sprites/zora/puzzled.png" },
+        { "id": "eyeroll", "label": "Eye Roll", "category": "react", "file": "comics/studio/sprites/zora/eyeroll.png" },
+        { "id": "laughing", "label": "Amused Laugh", "category": "react", "file": "comics/studio/sprites/zora/laughing.png" },
+        { "id": "holding-open", "label": "Hold (1 Hand)", "category": "action", "file": "comics/studio/sprites/zora/holding-open.png" },
+        { "id": "holding-two-hands", "label": "Hold (2 Hands)", "category": "action", "file": "comics/studio/sprites/zora/holding-two-hands.png" },
+        { "id": "pointing", "label": "Pointing", "category": "action", "file": "comics/studio/sprites/zora/pointing.png" },
+        { "id": "tea-smirk", "label": "Tea Smirk", "category": "action", "file": "comics/studio/sprites/zora/tea-smirk.png" }
       ]
     },
     {
@@ -110,11 +124,18 @@
       "accent": "#1A8C80",
       "defaultHeightPct": 60,
       "poses": [
-        { "id": "anchor", "label": "Ready", "file": "comics/studio/sprites/bram/anchor.png" },
-        { "id": "front", "label": "Happy", "file": "comics/studio/sprites/bram/front.png" },
-        { "id": "baffled", "label": "Baffled ???", "file": "comics/studio/sprites/bram/baffled.png" },
-        { "id": "maglev-reach", "label": "One-Hand Reach", "file": "comics/studio/sprites/bram/maglev-reach.png" },
-        { "id": "profile", "label": "Side View", "file": "comics/studio/sprites/bram/profile.png" }
+        { "id": "anchor", "label": "Ready", "category": "talk", "file": "comics/studio/sprites/bram/anchor.png" },
+        { "id": "front", "label": "Happy", "category": "talk", "file": "comics/studio/sprites/bram/front.png" },
+        { "id": "talking-partner", "label": "Talking 3/4", "category": "talk", "file": "comics/studio/sprites/bram/talking-partner.png" },
+        { "id": "profile", "label": "Side View", "category": "talk", "file": "comics/studio/sprites/bram/profile.png" },
+        { "id": "camera-deadpan", "label": "Camera (-_-)", "category": "react", "file": "comics/studio/sprites/bram/camera-deadpan.png" },
+        { "id": "baffled", "label": "Baffled ???", "category": "react", "file": "comics/studio/sprites/bram/baffled.png" },
+        { "id": "error-glitch", "label": "Glitch !", "category": "react", "file": "comics/studio/sprites/bram/error-glitch.png" },
+        { "id": "holding-open", "label": "Hold (1 Hand)", "category": "action", "file": "comics/studio/sprites/bram/holding-open.png" },
+        { "id": "holding-two-hands", "label": "Hold (2 Hands)", "category": "action", "file": "comics/studio/sprites/bram/holding-two-hands.png" },
+        { "id": "pointing", "label": "Pointing", "category": "action", "file": "comics/studio/sprites/bram/pointing.png" },
+        { "id": "maglev-reach", "label": "1-Hand Reach", "category": "action", "file": "comics/studio/sprites/bram/maglev-reach.png" },
+        { "id": "one-hand-hip", "label": "1-Hand Hip", "category": "action", "file": "comics/studio/sprites/bram/one-hand-hip.png" }
       ]
     },
     {
@@ -125,11 +146,18 @@
       "accent": "#C9851E",
       "defaultHeightPct": 34,
       "poses": [
-        { "id": "anchor", "label": "Happy Sit", "file": "comics/studio/sprites/biscuit/anchor.png" },
-        { "id": "front", "label": "Big Grin", "file": "comics/studio/sprites/biscuit/front.png" },
-        { "id": "head-tilt", "label": "Head Tilt", "file": "comics/studio/sprites/biscuit/head-tilt.png" },
-        { "id": "pointing", "label": "Paw Up", "file": "comics/studio/sprites/biscuit/pointing.png" },
-        { "id": "profile", "label": "Side Sit", "file": "comics/studio/sprites/biscuit/profile.png" }
+        { "id": "anchor", "label": "Happy Sit", "category": "talk", "file": "comics/studio/sprites/biscuit/anchor.png" },
+        { "id": "front", "label": "Big Grin", "category": "talk", "file": "comics/studio/sprites/biscuit/front.png" },
+        { "id": "talking-partner", "label": "Talking 3/4", "category": "talk", "file": "comics/studio/sprites/biscuit/talking-partner.png" },
+        { "id": "profile", "label": "Side Sit", "category": "talk", "file": "comics/studio/sprites/biscuit/profile.png" },
+        { "id": "lying-relaxed", "label": "Lying Down", "category": "talk", "file": "comics/studio/sprites/biscuit/lying-relaxed.png" },
+        { "id": "camera-deadpan", "label": "Look at Camera", "category": "react", "file": "comics/studio/sprites/biscuit/camera-deadpan.png" },
+        { "id": "head-tilt", "label": "Head Tilt", "category": "react", "file": "comics/studio/sprites/biscuit/head-tilt.png" },
+        { "id": "shocked", "label": "Shocked", "category": "react", "file": "comics/studio/sprites/biscuit/shocked.png" },
+        { "id": "proud-smug", "label": "Smug Grin", "category": "react", "file": "comics/studio/sprites/biscuit/proud-smug.png" },
+        { "id": "napping", "label": "Curled Nap", "category": "action", "file": "comics/studio/sprites/biscuit/napping.png" },
+        { "id": "holding-mouth", "label": "Hold in Mouth", "category": "action", "file": "comics/studio/sprites/biscuit/holding-mouth.png" },
+        { "id": "pointing", "label": "Paw Up", "category": "action", "file": "comics/studio/sprites/biscuit/pointing.png" }
       ]
     }
   ],

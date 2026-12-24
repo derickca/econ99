@@ -14,8 +14,8 @@
       "scene": "museum-wall",
       "camera": { "zoom": 1.12, "panX": 46, "panY": 52, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "nora", "pose": "three-quarter", "x": 38, "y": 91, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
-        { "id": "l2", "kind": "prop", "asset": "newspaper", "x": 54, "y": 58, "scale": 1.0, "flipX": false, "rotation": 8, "shadow": false }
+        { "id": "l1", "kind": "character", "char": "nora", "pose": "holding-two-hands", "x": 38, "y": 91, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "prop", "asset": "newspaper", "x": 49, "y": 56, "scale": 0.95, "flipX": false, "rotation": 6, "shadow": false }
       ],
       "bubbles": [
         { "id": "b1", "speaker": "nora", "style": "caption", "text": "2026 Headline: AI THREATENS JOBS", "x": 50, "y": 9, "w": 58, "beat": 1 },
@@ -40,11 +40,11 @@
       "scene": "tea-lounge",
       "camera": { "zoom": 1.2, "panX": 50, "panY": 60, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "biscuit", "pose": "anchor", "x": 52, "y": 90, "scale": 1.12, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l1", "kind": "character", "char": "biscuit", "pose": "napping", "x": 52, "y": 90, "scale": 0.95, "flipX": false, "rotation": 0, "shadow": true },
         { "id": "l2", "kind": "prop", "asset": "tea-mug", "x": 26, "y": 72, "scale": 0.95, "flipX": false, "rotation": 0, "shadow": false }
       ],
       "bubbles": [
-        { "id": "b1", "speaker": "biscuit", "style": "speech", "text": "Let me know when robots come to take my job.", "x": 50, "y": 16, "w": 60, "tailX": 52, "tailY": 52, "beat": 1 }
+        { "id": "b1", "speaker": "biscuit", "style": "speech", "text": "Let me know when robots come to take my job.", "x": 50, "y": 16, "w": 60, "tailX": 52, "tailY": 58, "beat": 1 }
       ]
     },
     {
@@ -52,8 +52,8 @@
       "scene": "tea-lounge",
       "camera": { "zoom": 1.16, "panX": 50, "panY": 56, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "zora", "pose": "front", "x": 31, "y": 90, "scale": 1.02, "flipX": false, "rotation": 0, "shadow": true },
-        { "id": "l2", "kind": "character", "char": "biscuit", "pose": "pointing", "x": 69, "y": 90, "scale": 1.06, "flipX": true, "rotation": 0, "shadow": true }
+        { "id": "l1", "kind": "character", "char": "zora", "pose": "talking-partner", "x": 31, "y": 90, "scale": 1.02, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "character", "char": "biscuit", "pose": "proud-smug", "x": 69, "y": 90, "scale": 1.06, "flipX": true, "rotation": 0, "shadow": true }
       ],
       "bubbles": [
         { "id": "b1", "speaker": "zora", "style": "speech", "text": "But you don't have a job.", "x": 32, "y": 13, "w": 44, "tailX": 31, "tailY": 29, "beat": 1 },

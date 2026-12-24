@@ -115,32 +115,86 @@
         {
           "id": "anchor",
           "label": "Relaxed",
+          "category": "talk",
           "file": "comics/studio/sprites/nora/anchor.png",
           "url": "/assets/studio-char-nora-anchor.3e4e0038.png"
         },
         {
           "id": "front",
-          "label": "Friendly Front",
+          "label": "Friendly",
+          "category": "talk",
           "file": "comics/studio/sprites/nora/front.png",
           "url": "/assets/studio-char-nora-front.15d6f5e8.png"
         },
         {
-          "id": "three-quarter",
-          "label": "Holding Note",
-          "file": "comics/studio/sprites/nora/three-quarter.png",
-          "url": "/assets/studio-char-nora-three-quarter.e35461d1.png"
-        },
-        {
-          "id": "surprised",
-          "label": "Surprised",
-          "file": "comics/studio/sprites/nora/surprised.png",
-          "url": "/assets/studio-char-nora-surprised.c8dcd65c.png"
+          "id": "talking-partner",
+          "label": "Talking 3/4",
+          "category": "talk",
+          "file": "comics/studio/sprites/nora/talking-partner.png",
+          "url": "/assets/studio-char-nora-talking-partner.1723c5d2.png"
         },
         {
           "id": "profile",
           "label": "Thinking",
+          "category": "talk",
           "file": "comics/studio/sprites/nora/profile.png",
           "url": "/assets/studio-char-nora-profile.796c92ce.png"
+        },
+        {
+          "id": "camera-deadpan",
+          "label": "Look at Camera",
+          "category": "react",
+          "file": "comics/studio/sprites/nora/camera-deadpan.png",
+          "url": "/assets/studio-char-nora-camera-deadpan.0f4f8461.png"
+        },
+        {
+          "id": "surprised",
+          "label": "Surprised",
+          "category": "react",
+          "file": "comics/studio/sprites/nora/surprised.png",
+          "url": "/assets/studio-char-nora-surprised.c8dcd65c.png"
+        },
+        {
+          "id": "laughing",
+          "label": "Laughing",
+          "category": "react",
+          "file": "comics/studio/sprites/nora/laughing.png",
+          "url": "/assets/studio-char-nora-laughing.04572059.png"
+        },
+        {
+          "id": "skeptical",
+          "label": "Skeptical",
+          "category": "react",
+          "file": "comics/studio/sprites/nora/skeptical.png",
+          "url": "/assets/studio-char-nora-skeptical.e2795399.png"
+        },
+        {
+          "id": "facepalm",
+          "label": "Facepalm",
+          "category": "react",
+          "file": "comics/studio/sprites/nora/facepalm.png",
+          "url": "/assets/studio-char-nora-facepalm.5cda3898.png"
+        },
+        {
+          "id": "holding-open",
+          "label": "Hold (1 Hand)",
+          "category": "action",
+          "file": "comics/studio/sprites/nora/holding-open.png",
+          "url": "/assets/studio-char-nora-holding-open.a3e10dd8.png"
+        },
+        {
+          "id": "holding-two-hands",
+          "label": "Hold (2 Hands)",
+          "category": "action",
+          "file": "comics/studio/sprites/nora/holding-two-hands.png",
+          "url": "/assets/studio-char-nora-holding-two-hands.0d6200f4.png"
+        },
+        {
+          "id": "three-quarter",
+          "label": "Holding Note",
+          "category": "action",
+          "file": "comics/studio/sprites/nora/three-quarter.png",
+          "url": "/assets/studio-char-nora-three-quarter.e35461d1.png"
         }
       ]
     },
@@ -154,33 +208,87 @@
       "poses": [
         {
           "id": "anchor",
-          "label": "Deadpan",
+          "label": "Relaxed",
+          "category": "talk",
           "file": "comics/studio/sprites/zora/anchor.png",
           "url": "/assets/studio-char-zora-anchor.f3cbde48.png"
         },
         {
           "id": "front",
           "label": "Arms Crossed",
+          "category": "talk",
           "file": "comics/studio/sprites/zora/front.png",
           "url": "/assets/studio-char-zora-front.7348e173.png"
         },
         {
-          "id": "tea-smirk",
-          "label": "Tea Smirk",
-          "file": "comics/studio/sprites/zora/tea-smirk.png",
-          "url": "/assets/studio-char-zora-tea-smirk.ea47b71d.png"
-        },
-        {
-          "id": "puzzled",
-          "label": "Puzzled",
-          "file": "comics/studio/sprites/zora/puzzled.png",
-          "url": "/assets/studio-char-zora-puzzled.4401556b.png"
+          "id": "talking-partner",
+          "label": "Talking 3/4",
+          "category": "talk",
+          "file": "comics/studio/sprites/zora/talking-partner.png",
+          "url": "/assets/studio-char-zora-talking-partner.b6b6c725.png"
         },
         {
           "id": "profile",
           "label": "Side Glance",
+          "category": "talk",
           "file": "comics/studio/sprites/zora/profile.png",
           "url": "/assets/studio-char-zora-profile.d3e5a902.png"
+        },
+        {
+          "id": "camera-deadpan",
+          "label": "Look at Camera",
+          "category": "react",
+          "file": "comics/studio/sprites/zora/camera-deadpan.png",
+          "url": "/assets/studio-char-zora-camera-deadpan.e700aab9.png"
+        },
+        {
+          "id": "puzzled",
+          "label": "Puzzled",
+          "category": "react",
+          "file": "comics/studio/sprites/zora/puzzled.png",
+          "url": "/assets/studio-char-zora-puzzled.4401556b.png"
+        },
+        {
+          "id": "eyeroll",
+          "label": "Eye Roll",
+          "category": "react",
+          "file": "comics/studio/sprites/zora/eyeroll.png",
+          "url": "/assets/studio-char-zora-eyeroll.fdb26bdc.png"
+        },
+        {
+          "id": "laughing",
+          "label": "Amused Laugh",
+          "category": "react",
+          "file": "comics/studio/sprites/zora/laughing.png",
+          "url": "/assets/studio-char-zora-laughing.0fcb95a6.png"
+        },
+        {
+          "id": "holding-open",
+          "label": "Hold (1 Hand)",
+          "category": "action",
+          "file": "comics/studio/sprites/zora/holding-open.png",
+          "url": "/assets/studio-char-zora-holding-open.052d887c.png"
+        },
+        {
+          "id": "holding-two-hands",
+          "label": "Hold (2 Hands)",
+          "category": "action",
+          "file": "comics/studio/sprites/zora/holding-two-hands.png",
+          "url": "/assets/studio-char-zora-holding-two-hands.3dffd0d1.png"
+        },
+        {
+          "id": "pointing",
+          "label": "Pointing",
+          "category": "action",
+          "file": "comics/studio/sprites/zora/pointing.png",
+          "url": "/assets/studio-char-zora-pointing.cf286972.png"
+        },
+        {
+          "id": "tea-smirk",
+          "label": "Tea Smirk",
+          "category": "action",
+          "file": "comics/studio/sprites/zora/tea-smirk.png",
+          "url": "/assets/studio-char-zora-tea-smirk.ea47b71d.png"
         }
       ]
     },
@@ -195,32 +303,86 @@
         {
           "id": "anchor",
           "label": "Ready",
+          "category": "talk",
           "file": "comics/studio/sprites/bram/anchor.png",
           "url": "/assets/studio-char-bram-anchor.66e41a01.png"
         },
         {
           "id": "front",
           "label": "Happy",
+          "category": "talk",
           "file": "comics/studio/sprites/bram/front.png",
           "url": "/assets/studio-char-bram-front.c5404387.png"
         },
         {
-          "id": "baffled",
-          "label": "Baffled ???",
-          "file": "comics/studio/sprites/bram/baffled.png",
-          "url": "/assets/studio-char-bram-baffled.61fa3aa1.png"
-        },
-        {
-          "id": "maglev-reach",
-          "label": "One-Hand Reach",
-          "file": "comics/studio/sprites/bram/maglev-reach.png",
-          "url": "/assets/studio-char-bram-maglev-reach.c78a2c92.png"
+          "id": "talking-partner",
+          "label": "Talking 3/4",
+          "category": "talk",
+          "file": "comics/studio/sprites/bram/talking-partner.png",
+          "url": "/assets/studio-char-bram-talking-partner.38c42c97.png"
         },
         {
           "id": "profile",
           "label": "Side View",
+          "category": "talk",
           "file": "comics/studio/sprites/bram/profile.png",
           "url": "/assets/studio-char-bram-profile.d7dc9d24.png"
+        },
+        {
+          "id": "camera-deadpan",
+          "label": "Camera (-_-)",
+          "category": "react",
+          "file": "comics/studio/sprites/bram/camera-deadpan.png",
+          "url": "/assets/studio-char-bram-camera-deadpan.4f1984c8.png"
+        },
+        {
+          "id": "baffled",
+          "label": "Baffled ???",
+          "category": "react",
+          "file": "comics/studio/sprites/bram/baffled.png",
+          "url": "/assets/studio-char-bram-baffled.61fa3aa1.png"
+        },
+        {
+          "id": "error-glitch",
+          "label": "Glitch !",
+          "category": "react",
+          "file": "comics/studio/sprites/bram/error-glitch.png",
+          "url": "/assets/studio-char-bram-error-glitch.3f81ef56.png"
+        },
+        {
+          "id": "holding-open",
+          "label": "Hold (1 Hand)",
+          "category": "action",
+          "file": "comics/studio/sprites/bram/holding-open.png",
+          "url": "/assets/studio-char-bram-holding-open.1637bdee.png"
+        },
+        {
+          "id": "holding-two-hands",
+          "label": "Hold (2 Hands)",
+          "category": "action",
+          "file": "comics/studio/sprites/bram/holding-two-hands.png",
+          "url": "/assets/studio-char-bram-holding-two-hands.8c317532.png"
+        },
+        {
+          "id": "pointing",
+          "label": "Pointing",
+          "category": "action",
+          "file": "comics/studio/sprites/bram/pointing.png",
+          "url": "/assets/studio-char-bram-pointing.caafffa5.png"
+        },
+        {
+          "id": "maglev-reach",
+          "label": "1-Hand Reach",
+          "category": "action",
+          "file": "comics/studio/sprites/bram/maglev-reach.png",
+          "url": "/assets/studio-char-bram-maglev-reach.c78a2c92.png"
+        },
+        {
+          "id": "one-hand-hip",
+          "label": "1-Hand Hip",
+          "category": "action",
+          "file": "comics/studio/sprites/bram/one-hand-hip.png",
+          "url": "/assets/studio-char-bram-one-hand-hip.671633e3.png"
         }
       ]
     },
@@ -235,32 +397,86 @@
         {
           "id": "anchor",
           "label": "Happy Sit",
+          "category": "talk",
           "file": "comics/studio/sprites/biscuit/anchor.png",
           "url": "/assets/studio-char-biscuit-anchor.adfa84de.png"
         },
         {
           "id": "front",
           "label": "Big Grin",
+          "category": "talk",
           "file": "comics/studio/sprites/biscuit/front.png",
           "url": "/assets/studio-char-biscuit-front.9700f222.png"
         },
         {
-          "id": "head-tilt",
-          "label": "Head Tilt",
-          "file": "comics/studio/sprites/biscuit/head-tilt.png",
-          "url": "/assets/studio-char-biscuit-head-tilt.15b5b99c.png"
-        },
-        {
-          "id": "pointing",
-          "label": "Paw Up",
-          "file": "comics/studio/sprites/biscuit/pointing.png",
-          "url": "/assets/studio-char-biscuit-pointing.b1713bfa.png"
+          "id": "talking-partner",
+          "label": "Talking 3/4",
+          "category": "talk",
+          "file": "comics/studio/sprites/biscuit/talking-partner.png",
+          "url": "/assets/studio-char-biscuit-talking-partner.1ff8be80.png"
         },
         {
           "id": "profile",
           "label": "Side Sit",
+          "category": "talk",
           "file": "comics/studio/sprites/biscuit/profile.png",
           "url": "/assets/studio-char-biscuit-profile.ee8e2331.png"
+        },
+        {
+          "id": "lying-relaxed",
+          "label": "Lying Down",
+          "category": "talk",
+          "file": "comics/studio/sprites/biscuit/lying-relaxed.png",
+          "url": "/assets/studio-char-biscuit-lying-relaxed.455b5c10.png"
+        },
+        {
+          "id": "camera-deadpan",
+          "label": "Look at Camera",
+          "category": "react",
+          "file": "comics/studio/sprites/biscuit/camera-deadpan.png",
+          "url": "/assets/studio-char-biscuit-camera-deadpan.d12782b6.png"
+        },
+        {
+          "id": "head-tilt",
+          "label": "Head Tilt",
+          "category": "react",
+          "file": "comics/studio/sprites/biscuit/head-tilt.png",
+          "url": "/assets/studio-char-biscuit-head-tilt.15b5b99c.png"
+        },
+        {
+          "id": "shocked",
+          "label": "Shocked",
+          "category": "react",
+          "file": "comics/studio/sprites/biscuit/shocked.png",
+          "url": "/assets/studio-char-biscuit-shocked.22668bd3.png"
+        },
+        {
+          "id": "proud-smug",
+          "label": "Smug Grin",
+          "category": "react",
+          "file": "comics/studio/sprites/biscuit/proud-smug.png",
+          "url": "/assets/studio-char-biscuit-proud-smug.620cc311.png"
+        },
+        {
+          "id": "napping",
+          "label": "Curled Nap",
+          "category": "action",
+          "file": "comics/studio/sprites/biscuit/napping.png",
+          "url": "/assets/studio-char-biscuit-napping.eaef760d.png"
+        },
+        {
+          "id": "holding-mouth",
+          "label": "Hold in Mouth",
+          "category": "action",
+          "file": "comics/studio/sprites/biscuit/holding-mouth.png",
+          "url": "/assets/studio-char-biscuit-holding-mouth.3ca43c1a.png"
+        },
+        {
+          "id": "pointing",
+          "label": "Paw Up",
+          "category": "action",
+          "file": "comics/studio/sprites/biscuit/pointing.png",
+          "url": "/assets/studio-char-biscuit-pointing.b1713bfa.png"
         }
       ]
     }

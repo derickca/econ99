@@ -120,6 +120,9 @@
   const ui = {
     frameIdx: 0,
     tab: 'layers', // 'scene' | 'layers' | 'bubbles' | 'json'
+    drawerMode: 'characters', // 'characters' | 'props'
+    drawerChar: 'nora',
+    drawerCat: 'all', // 'all' | 'talk' | 'react' | 'action'
     selectedKind: null, // 'layer' | 'bubble' | null
     selectedId: null,
     previewMode: false,
@@ -343,6 +346,12 @@
         ui.selectedKind = 'layer';
         ui.selectedId = lid;
         ui.tab = 'layers';
+        if (l.kind === 'character' && l.char) {
+          ui.drawerMode = 'characters';
+          ui.drawerChar = l.char;
+        } else {
+          ui.drawerMode = 'props';
+        }
         highlightInPlace('layer', lid);
         stage.setPointerCapture(e.pointerId);
         layerEl.classList.add('is-dragging');
@@ -582,99 +591,277 @@
     const box = document.createElement('div');
     box.className = 'studio-pane-body';
     const locked = isReadOnly();
+    const layers = frame.layers || [];
+    const sel = ui.selectedKind === 'layer' ? layers.find(l => l.id === ui.selectedId) : null;
 
-    const chH = document.createElement('h3');
-    chH.textContent = 'Add Character';
-    box.appendChild(chH);
-    const chRow = document.createElement('div');
-    chRow.className = 'studio-btn-row';
-    for (const c of catalog.characters) {
-      const b = makeBtn(`+ ${c.name}`, 'btn ghost', () => {
-        const layer = {
-          id: uid('l'),
-          kind: 'character',
-          char: c.id,
-          pose: c.poses[0].id,
-          x: 50,
-          y: 90,
-          scale: 1.0,
-          flipX: false,
-          rotation: 0,
-          shadow: true,
-        };
-        frame.layers.push(layer);
-        ui.selectedKind = 'layer';
-        ui.selectedId = layer.id;
+    // 1. Visual Asset Drawer Mode Switch (Characters | Props & Furniture)
+    const modeBar = document.createElement('div');
+    modeBar.className = 'studio-drawer-switch';
+    modeBar.appendChild(makeBtn('Characters & Poses', 'studio-tab-btn' + (ui.drawerMode === 'characters' ? ' is-active' : ''), () => {
+      ui.drawerMode = 'characters';
+      render();
+    }));
+    modeBar.appendChild(makeBtn('Props & Furniture', 'studio-tab-btn' + (ui.drawerMode === 'props' ? ' is-active' : ''), () => {
+      ui.drawerMode = 'props';
+      render();
+    }));
+    box.appendChild(modeBar);
+
+    if (ui.drawerMode === 'characters') {
+      // 4 Character Avatar Tabs
+      const charTabs = document.createElement('div');
+      charTabs.className = 'studio-char-tabs';
+      for (const c of catalog.characters) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'studio-char-tab' + (ui.drawerChar === c.id ? ' is-active' : '');
+        const av = document.createElement('span');
+        av.className = 'studio-char-avatar';
+        const img = document.createElement('img');
+        img.src = (c.poses[0] && c.poses[0].url) || '';
+        img.alt = '';
+        av.appendChild(img);
+        const lbl = document.createElement('span');
+        lbl.textContent = c.name;
+        btn.appendChild(av);
+        btn.appendChild(lbl);
+        btn.addEventListener('click', () => {
+          ui.drawerChar = c.id;
+          render();
+        });
+        charTabs.appendChild(btn);
+      }
+      box.appendChild(charTabs);
+
+      const activeChar = engine.findCharacter(catalog, ui.drawerChar) || catalog.characters[0];
+
+      // Category Filter Chips (All | Talk | React | Action)
+      const cats = [
+        ['all', 'All'],
+        ['talk', 'Talk'],
+        ['react', 'React'],
+        ['action', 'Hold & Action'],
+      ];
+      const catRow = document.createElement('div');
+      catRow.className = 'studio-cat-chips';
+      for (const [cid, label] of cats) {
+        const cb = makeBtn(label, 'studio-cat-chip' + (ui.drawerCat === cid ? ' is-active' : ''), () => {
+          ui.drawerCat = cid;
+          render();
+        });
+        catRow.appendChild(cb);
+      }
+      box.appendChild(catRow);
+
+      // Context hint: swap selected character's pose OR add new character
+      const isSwapping = Boolean(sel && sel.kind === 'character' && sel.char === activeChar.id);
+      const hintRow = document.createElement('div');
+      hintRow.className = 'studio-drawer-hint';
+      const hintText = document.createElement('span');
+      hintText.textContent = isSwapping
+        ? `Tap any pose to update ${activeChar.name} on the frame:`
+        : `Tap any pose to add ${activeChar.name} to the frame:`;
+      hintRow.appendChild(hintText);
+      if (isSwapping) {
+        const addNew = makeBtn(`+ Add another ${activeChar.name}`, 'btn ghost', () => {
+          const layer = {
+            id: uid('l'),
+            kind: 'character',
+            char: activeChar.id,
+            pose: activeChar.poses[0].id,
+            x: 50,
+            y: 90,
+            scale: 1.0,
+            flipX: false,
+            rotation: 0,
+            shadow: true,
+          };
+          frame.layers.push(layer);
+          ui.selectedKind = 'layer';
+          ui.selectedId = layer.id;
+          render();
+        });
+        addNew.disabled = locked;
+        hintRow.appendChild(addNew);
+      }
+      box.appendChild(hintRow);
+
+      // 3-Column Visual Pose Thumbnail Grid
+      const poses = activeChar.poses.filter(p => ui.drawerCat === 'all' || (p.category || 'talk') === ui.drawerCat);
+      const grid = document.createElement('div');
+      grid.className = 'studio-sprite-grid';
+      for (const p of poses) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.disabled = locked;
+        const isCurPose = isSwapping && sel.pose === p.id;
+        card.className = 'studio-sprite-card' + (isCurPose ? ' is-active' : '');
+        const thumb = document.createElement('span');
+        thumb.className = 'studio-sprite-thumb';
+        const img = document.createElement('img');
+        img.src = p.url;
+        img.alt = `${activeChar.name} — ${p.label}`;
+        img.loading = 'lazy';
+        thumb.appendChild(img);
+        const cap = document.createElement('span');
+        cap.textContent = p.label;
+        card.appendChild(thumb);
+        card.appendChild(cap);
+        card.addEventListener('click', () => {
+          if (isSwapping) {
+            sel.pose = p.id;
+            render();
+          } else {
+            const layer = {
+              id: uid('l'),
+              kind: 'character',
+              char: activeChar.id,
+              pose: p.id,
+              x: 50,
+              y: 90,
+              scale: 1.0,
+              flipX: false,
+              rotation: 0,
+              shadow: true,
+            };
+            frame.layers.push(layer);
+            ui.selectedKind = 'layer';
+            ui.selectedId = layer.id;
+            render();
+          }
+        });
+        grid.appendChild(card);
+      }
+      box.appendChild(grid);
+    } else {
+      // Props & Movable Foreground Furniture Visual Thumbnail Grid
+      const fgH = document.createElement('h3');
+      fgH.textContent = 'Movable Foreground Furniture';
+      box.appendChild(fgH);
+      const fgGrid = document.createElement('div');
+      fgGrid.className = 'studio-sprite-grid';
+      for (const f of catalog.foregrounds) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.disabled = locked;
+        card.className = 'studio-sprite-card';
+        const thumb = document.createElement('span');
+        thumb.className = 'studio-sprite-thumb';
+        const img = document.createElement('img');
+        img.src = f.url;
+        img.alt = f.name;
+        img.loading = 'lazy';
+        thumb.appendChild(img);
+        const cap = document.createElement('span');
+        cap.textContent = f.name;
+        card.appendChild(thumb);
+        card.appendChild(cap);
+        card.addEventListener('click', () => {
+          const layer = {
+            id: uid('l'),
+            kind: 'foreground',
+            asset: f.id,
+            x: f.defaultX || 50,
+            y: f.defaultY || 92,
+            scale: f.defaultScale || 0.85,
+            flipX: false,
+            rotation: 0,
+            shadow: false,
+          };
+          frame.layers.push(layer);
+          ui.selectedKind = 'layer';
+          ui.selectedId = layer.id;
+          render();
+        });
+        fgGrid.appendChild(card);
+      }
+      box.appendChild(fgGrid);
+
+      const prH = document.createElement('h3');
+      prH.textContent = 'Props & Floating Hands';
+      box.appendChild(prH);
+      const prGrid = document.createElement('div');
+      prGrid.className = 'studio-sprite-grid';
+      for (const p of catalog.props) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.disabled = locked;
+        card.className = 'studio-sprite-card';
+        const thumb = document.createElement('span');
+        thumb.className = 'studio-sprite-thumb';
+        const img = document.createElement('img');
+        img.src = p.url;
+        img.alt = p.name;
+        img.loading = 'lazy';
+        thumb.appendChild(img);
+        const cap = document.createElement('span');
+        cap.textContent = p.name;
+        card.appendChild(thumb);
+        card.appendChild(cap);
+        card.addEventListener('click', () => {
+          const layer = {
+            id: uid('l'),
+            kind: 'prop',
+            asset: p.id,
+            x: 50,
+            y: 62,
+            scale: 1.0,
+            flipX: false,
+            rotation: 0,
+            shadow: false,
+          };
+          frame.layers.push(layer);
+          ui.selectedKind = 'layer';
+          ui.selectedId = layer.id;
+          render();
+        });
+        prGrid.appendChild(card);
+      }
+      box.appendChild(prGrid);
+    }
+
+    // 2. Selected Layer Fine Controls (Scale, Rotate, Flip, Shadow)
+    if (sel) {
+      const insp = document.createElement('div');
+      insp.className = 'studio-inspector-box';
+      const ih = document.createElement('h4');
+      ih.textContent = `Adjust: ${engine.resolveLayerMedia(sel, catalog).label}`;
+      insp.appendChild(ih);
+
+      insp.appendChild(makeRangeRow('Scale', 0.3, 2.0, 0.05, sel.scale == null ? 1 : sel.scale, '×', v => {
+        sel.scale = v;
+        renderStageOnly();
+      }));
+      insp.appendChild(makeRangeRow('Rotate', -45, 45, 1, sel.rotation || 0, '°', v => {
+        sel.rotation = v;
+        renderStageOnly();
+      }));
+
+      const toggles = document.createElement('div');
+      toggles.className = 'studio-btn-row';
+      const fl = makeBtn(sel.flipX ? 'Facing: Flipped' : 'Flip Horizontal', 'btn ghost', () => {
+        sel.flipX = !sel.flipX;
         render();
       });
-      b.disabled = locked;
-      chRow.appendChild(b);
-    }
-    box.appendChild(chRow);
-
-    const fgH = document.createElement('h3');
-    fgH.textContent = 'Add Foreground Furniture (for depth)';
-    box.appendChild(fgH);
-    const fgRow = document.createElement('div');
-    fgRow.className = 'studio-btn-row';
-    for (const f of catalog.foregrounds) {
-      const b = makeBtn(`+ ${f.name}`, 'btn ghost', () => {
-        const layer = {
-          id: uid('l'),
-          kind: 'foreground',
-          asset: f.id,
-          x: f.defaultX || 50,
-          y: f.defaultY || 92,
-          scale: f.defaultScale || 0.85,
-          flipX: false,
-          rotation: 0,
-          shadow: false,
-        };
-        frame.layers.push(layer);
-        ui.selectedKind = 'layer';
-        ui.selectedId = layer.id;
+      fl.disabled = locked;
+      const sh = makeBtn(sel.shadow ? 'Floor Shadow: On' : 'Floor Shadow: Off', 'btn ghost', () => {
+        sel.shadow = !sel.shadow;
         render();
       });
-      b.disabled = locked;
-      fgRow.appendChild(b);
+      sh.disabled = locked;
+      toggles.appendChild(fl);
+      toggles.appendChild(sh);
+      insp.appendChild(toggles);
+      box.appendChild(insp);
     }
-    box.appendChild(fgRow);
 
-    const prH = document.createElement('h3');
-    prH.textContent = 'Add Prop';
-    box.appendChild(prH);
-    const prRow = document.createElement('div');
-    prRow.className = 'studio-btn-row';
-    for (const p of catalog.props) {
-      const b = makeBtn(`+ ${p.name}`, 'btn ghost', () => {
-        const layer = {
-          id: uid('l'),
-          kind: 'prop',
-          asset: p.id,
-          x: 50,
-          y: 62,
-          scale: 1.0,
-          flipX: false,
-          rotation: 0,
-          shadow: false,
-        };
-        frame.layers.push(layer);
-        ui.selectedKind = 'layer';
-        ui.selectedId = layer.id;
-        render();
-      });
-      b.disabled = locked;
-      prRow.appendChild(b);
-    }
-    box.appendChild(prRow);
-
+    // 3. Layer Stack (with mini sprite thumbnails)
     const stH = document.createElement('h3');
     stH.textContent = 'Layer Stack (top renders in front)';
     box.appendChild(stH);
 
     const stack = document.createElement('div');
     stack.className = 'studio-layer-list';
-    const layers = frame.layers || [];
     if (!layers.length) {
       const p = document.createElement('p');
       p.textContent = 'No layers in this frame yet.';
@@ -686,9 +873,23 @@
       const row = document.createElement('div');
       row.className = 'studio-layer-row' + (ui.selectedKind === 'layer' && ui.selectedId === l.id ? ' is-active' : '');
 
+      if (media.url) {
+        const th = document.createElement('span');
+        th.className = 'studio-layer-thumb';
+        const img = document.createElement('img');
+        img.src = media.url;
+        img.alt = '';
+        th.appendChild(img);
+        row.appendChild(th);
+      }
+
       const pick = makeBtn(media.label, 'studio-layer-pick', () => {
         ui.selectedKind = 'layer';
         ui.selectedId = l.id;
+        if (l.kind === 'character' && l.char) {
+          ui.drawerMode = 'characters';
+          ui.drawerChar = l.char;
+        }
         render();
       });
       row.appendChild(pick);
@@ -725,58 +926,6 @@
       stack.appendChild(row);
     }
     box.appendChild(stack);
-
-    const sel = ui.selectedKind === 'layer' ? layers.find(l => l.id === ui.selectedId) : null;
-    if (sel) {
-      const insp = document.createElement('div');
-      insp.className = 'studio-inspector-box';
-      const ih = document.createElement('h4');
-      ih.textContent = `Edit Layer: ${engine.resolveLayerMedia(sel, catalog).label}`;
-      insp.appendChild(ih);
-
-      if (sel.kind === 'character') {
-        const ch = engine.findCharacter(catalog, sel.char);
-        if (ch) {
-          const poseWrap = document.createElement('div');
-          poseWrap.className = 'studio-btn-row';
-          for (const p of ch.poses) {
-            const pb = makeBtn(p.label, 'btn ' + (sel.pose === p.id ? 'primary' : 'ghost'), () => {
-              sel.pose = p.id;
-              render();
-            });
-            pb.disabled = locked;
-            poseWrap.appendChild(pb);
-          }
-          insp.appendChild(poseWrap);
-        }
-      }
-
-      insp.appendChild(makeRangeRow('Scale', 0.3, 2.0, 0.05, sel.scale == null ? 1 : sel.scale, '×', v => {
-        sel.scale = v;
-        renderStageOnly();
-      }));
-      insp.appendChild(makeRangeRow('Rotate', -45, 45, 1, sel.rotation || 0, '°', v => {
-        sel.rotation = v;
-        renderStageOnly();
-      }));
-
-      const toggles = document.createElement('div');
-      toggles.className = 'studio-btn-row';
-      const fl = makeBtn(sel.flipX ? 'Facing: Flipped' : 'Flip Horizontal', 'btn ghost', () => {
-        sel.flipX = !sel.flipX;
-        render();
-      });
-      fl.disabled = locked;
-      const sh = makeBtn(sel.shadow ? 'Floor Shadow: On' : 'Floor Shadow: Off', 'btn ghost', () => {
-        sel.shadow = !sel.shadow;
-        render();
-      });
-      sh.disabled = locked;
-      toggles.appendChild(fl);
-      toggles.appendChild(sh);
-      insp.appendChild(toggles);
-      box.appendChild(insp);
-    }
 
     return box;
   }
