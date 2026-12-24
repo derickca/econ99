@@ -71,9 +71,11 @@ test('/comics/ page builds with fingerprinted engine, player script, and hashed 
   const boot = JSON.parse(bootMatch[1]);
   assert.ok(boot.comics.length >= 2);
   for (const s of boot.catalog.scenes) {
-    assert.match(s.url, /^\/assets\/studio-set-.*\.[0-9a-f]{8}\.(jpg|png)$/);
+    assert.match(s.url, /^\/studio-art\/studio-set-.*\.[0-9a-f]{8}\.(jpg|png)$/);
     assert.ok(fs.existsSync(path.join(site, s.url)), `missing built ${s.url}`);
   }
+  const totalPoses = boot.catalog.characters.reduce((n, c) => n + c.poses.length, 0);
+  assert.ok(totalPoses >= 48, `expected >= 48 character poses, got ${totalPoses}`);
 });
 
 test('/studio/ page builds with fingerprinted comic-engine and comic-studio scripts', () => {

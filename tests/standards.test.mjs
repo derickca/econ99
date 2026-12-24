@@ -115,6 +115,8 @@ test('_headers: pages revalidate, fingerprinted assets are immutable per file wi
   for (const p of ['/', '/explore/*', '/cases/*', '/case/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*']) {
     assert.ok(h.includes(`${p}\n  Cache-Control: max-age=0, must-revalidate, public`), `missing page rule for ${p}`);
   }
+  const ruleCount = h.split(/\r?\n/).filter(l => l.trim() && !/^\s/.test(l) && !l.trim().startsWith('#')).length;
+  assert.ok(ruleCount <= 100, `Cloudflare _headers limit is 100 rules, got ${ruleCount}`);
 });
 
 test('first paint: theme script precedes stylesheet, self-hosted fonts only, no font-display swap (EV-PAGE-53..56)', () => {

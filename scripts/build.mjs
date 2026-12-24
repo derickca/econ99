@@ -119,13 +119,18 @@ const comicEngineSrc = writeHashed('comic-engine', 'js', fs.readFileSync(path.jo
 const comicsPlayerSrc = writeHashed('comics-player', 'js', fs.readFileSync(path.join(repo, 'site-src/comics-player.js'), 'utf8'));
 const comicStudioSrc = writeHashed('comic-studio', 'js', fs.readFileSync(path.join(repo, 'site-src/comic-studio.js'), 'utf8'));
 
-// No Charge Open Source Comics Studio catalog & fingerprinted art assets
+// No Charge Open Source Comics Studio catalog & fingerprinted art assets (dedicated /studio-art/ dir for Cloudflare 100-rule _headers limit)
+fs.mkdirSync(path.join(out, 'studio-art'), { recursive: true });
 const rawStudioCatalog = JSON.parse(fs.readFileSync(path.join(repo, 'comics/studio/catalog.json'), 'utf8'));
 function hashStudioAsset(prefix, relFile) {
   const abs = path.join(repo, relFile);
   const ext = path.extname(relFile).replace(/^\./, '').toLowerCase() || 'png';
   const base = path.basename(relFile, path.extname(relFile));
-  return writeHashed(`studio-${prefix}-${base}`, ext, fs.readFileSync(abs));
+  const buf = fs.readFileSync(abs);
+  const hash = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
+  const file = `studio-${prefix}-${base}.${hash}.${ext}`;
+  fs.writeFileSync(path.join(out, 'studio-art', file), buf);
+  return '/studio-art/' + file;
 }
 const studioCatalog = {
   ...rawStudioCatalog,
@@ -1361,6 +1366,7 @@ fs.writeFileSync(
   path.join(out, '_headers'),
   pageRoutes.map(p => `${p}\n  ${pageRule}`).join('\n') + '\n' +
   assetFiles.map(f => `/assets/${f}\n  Cache-Control: public, max-age=31536000, immutable`).join('\n') + '\n' +
+  `/studio-art/*\n  Cache-Control: public, max-age=31536000, immutable\n` +
   iconRoutes.map(p => `${p}\n  ${pageRule}`).join('\n') + '\n' +
   `/og/*\n  Cache-Control: public, max-age=86400\n`
 );
