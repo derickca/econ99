@@ -65,6 +65,32 @@ const extractBearer = req => {
   return m ? m[1] : null;
 };
 
+// Idempotent per-isolate schema bootstrap matching migrations/0001..0009.
+// Runs at most once per isolate when a request actually uses DB (quiet-day writes: 0).
+const initializedDbs = new WeakSet();
+const SCHEMA_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS held_acts (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, act TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, claimed_at INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS held_acts_expires ON held_acts (expires_at)`,
+  `CREATE TABLE IF NOT EXISTS pending_arrivals (id TEXT PRIMARY KEY, identity TEXT NOT NULL, return_to TEXT NOT NULL, method TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, claimed_at INTEGER, grant_json TEXT)`,
+  `CREATE INDEX IF NOT EXISTS pending_arrivals_expires ON pending_arrivals (expires_at)`,
+  `CREATE TABLE IF NOT EXISTS account_links (local_id TEXT PRIMARY KEY, sub TEXT NOT NULL UNIQUE, linked_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS app_kit_sessions (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, sub TEXT, sid TEXT, method TEXT NOT NULL CHECK (method IN ('popup', 'page', 'silent', 'email_link', 'passkey')), shared INTEGER NOT NULL CHECK (shared IN (0, 1)), created_at INTEGER NOT NULL, last_seen_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, fresh_at INTEGER, acting_token TEXT, ops TEXT)`,
+  `CREATE INDEX IF NOT EXISTS app_kit_sessions_sid ON app_kit_sessions (sid)`,
+  `CREATE INDEX IF NOT EXISTS app_kit_sessions_account ON app_kit_sessions (account_id)`,
+  `CREATE INDEX IF NOT EXISTS app_kit_sessions_sub ON app_kit_sessions (sub)`,
+  `CREATE TABLE IF NOT EXISTS app_kit_deletions (sub TEXT PRIMARY KEY, deleted_at TEXT, applied_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS studio_accounts (id TEXT PRIMARY KEY, sub TEXT UNIQUE NOT NULL, name TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS studio_comics (id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, author_sub TEXT NOT NULL, author_name TEXT NOT NULL DEFAULT '', author_type TEXT NOT NULL DEFAULT 'human', status TEXT NOT NULL DEFAULT 'draft', title TEXT NOT NULL, subtitle TEXT NOT NULL DEFAULT '', parent_id TEXT, script_json TEXT NOT NULL, article_note TEXT NOT NULL DEFAULT '', article_link TEXT NOT NULL DEFAULT '/explore/', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, published_at TEXT)`,
+  `CREATE INDEX IF NOT EXISTS idx_studio_comics_author ON studio_comics (author_sub, updated_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_studio_comics_status ON studio_comics (status, published_at DESC, updated_at DESC)`,
+];
+
+async function ensureSchema(db) {
+  if (!db || initializedDbs.has(db)) return;
+  await db.batch(SCHEMA_STATEMENTS.map(sql => db.prepare(sql)));
+  initializedDbs.add(db);
+}
+
 // Keep one MemberSpark kit + agents instance per secret/issuer combo per Worker isolate
 // (memberspark.js keeps its replay jti cache on the kit instance).
 let cachedRuntime = null;
@@ -277,6 +303,7 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
     if (!env.DB || !env.MEMBERSPARK_CLIENT_SECRET || !env.APP_SECRET) {
       return json({ error: 'auth_not_configured' }, 503);
     }
+    await ensureSchema(env.DB);
     const rt = runtimeFor(env, overrides);
     const answer = await handleMemberSpark(request, env, ctx, authHooksFor(env), authOptionsFor(env, rt));
     if (answer) return answer;
@@ -298,6 +325,7 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
     );
     let account = undefined;
     if (env.DB && env.APP_SECRET && env.MEMBERSPARK_CLIENT_SECRET) {
+      await ensureSchema(env.DB);
       const rt = runtimeFor(env, overrides);
       const { actor } = await resolveActor(request, env, rt, 'read');
       if (actor) account = { accountId: actor.sub, name: actor.name };
@@ -334,6 +362,7 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
     if (!configured) {
       return json({ apiReady: false, user: null });
     }
+    await ensureSchema(env.DB);
     const { actor, errorResponse } = await resolveActor(request, env, rt, 'read');
     if (errorResponse) return errorResponse;
     let official = false;
@@ -353,6 +382,7 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
   }
 
   if (!env.DB) return json({ error: 'database_unavailable' }, 503);
+  await ensureSchema(env.DB);
 
   // List comics: GET /api/studio/comics?scope=official|mine|submitted|all-drafts
   if (pathname === '/api/studio/comics' && request.method === 'GET') {

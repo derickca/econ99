@@ -232,3 +232,13 @@ test('/feedback posts to Certifiable Media Feedback service with sender key', as
   assert.equal(seenBody.service, 'econ99');
   assert.equal(seenBody.fields.note, 'Love the GDP comic!');
 });
+
+test('blank unmigrated D1 database self-bootstraps idempotently via ensureSchema', async () => {
+  const blankDb = d1();
+  const env = { DB: blankDb, MEMBERSPARK_CLIENT_SECRET: 'sec', APP_SECRET: '0123456789abcdef0123456789abcdef' };
+  const res = await handleStudioAndAuth(new Request('https://econ99.certifiable.media/api/studio/comics?scope=official'), env);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.deepEqual(body.comics, []);
+});
+
