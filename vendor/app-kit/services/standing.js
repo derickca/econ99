@@ -1,10 +1,10 @@
-// app-kit services: stats, problems and release. The centre no longer
-// takes pushed summaries (MemberSpark #1511); it asks each product's
-// operator door the standing questions adoption, errors and test_standing
-// (MemberSpark docs/spec/operator-doors.md; app-kit #13). These calls build
-// and check the product's answer, in the contract's own field names, with
-// judged_at. The door itself (credential, assertion, audit write) is the
-// product's own build.
+// app-kit services: stats, problems, release and the audit standing. The
+// centre no longer takes pushed summaries (MemberSpark #1511); it asks each
+// product's operator door the standing questions adoption, errors,
+// test_standing and audit (MemberSpark docs/spec/operator-doors.md; app-kit
+// #13, #265). These calls build and check the product's answer, in the
+// contract's own field names, with judged_at. The door itself (credential,
+// assertion, audit write) is the product's own build.
 
 const LOGS = ["server", "client", "workers", "pipeline"];
 const GROUP_KINDS = ["daily", "hourly", "interval", "event"];
@@ -78,6 +78,75 @@ export function errors(answer, now) {
     time(s, "last_seen", { required: true });
     if (s.log !== undefined && !LOGS.includes(s.log)) fail(`log must be one of ${LOGS.join(", ")}.`);
   }
+  return { ...answer, judged_at: answer.judged_at ?? new Date(now()).toISOString() };
+}
+
+const AUDIT = ["families", "chains", "closed_days", "newest_closed_day", "chain_result", "heartbeat_at", "newest_at", "window_start", "window_end", "judged_at"];
+const FAMILY = ["family", "high_risk", "audit_count", "witness_count", "witness", "by_account_key"];
+const BY_ACCOUNT_KEY = ["society", "account_key", "action", "count"];
+const CHAIN = ["society", "result", "count"];
+const CLOSED_DAY = ["day", "chain_result", "digest"];
+const CHAIN_RESULTS = ["checked", "broken", "unsealed"];
+
+function name(obj, field, where) {
+  if (typeof obj[field] !== "string" || !obj[field]) fail(`${field} is required on every ${where}.`);
+}
+
+function chainResult(obj, field) {
+  if (obj[field] === undefined) return;
+  if (!CHAIN_RESULTS.includes(obj[field])) fail(`${field} must be one of ${CHAIN_RESULTS.join(", ")}.`);
+}
+
+export function audit(answer, now) {
+  only(answer, AUDIT, "audit");
+  const fams = answer.families;
+  if (!Array.isArray(fams)) fail("families is required: the list of the families the answer covers.");
+  for (const f of fams) {
+    only(f, FAMILY, "audit family");
+    name(f, "family", "family line");
+    if (f.high_risk !== undefined && typeof f.high_risk !== "boolean") fail("high_risk must be true or false.");
+    count(f, "audit_count");
+    count(f, "witness_count");
+    if (f.witness !== undefined && typeof f.witness !== "string") fail("witness must be the words naming what was counted.");
+    if (f.witness_count !== undefined && f.witness === undefined) fail("witness_count stands with witness, the words naming what was counted.");
+    if (f.witness !== undefined && f.witness_count === undefined && f.witness !== "not independently checkable") {
+      fail("a witness with no witness_count carries the words 'not independently checkable'.");
+    }
+    if (f.by_account_key !== undefined) {
+      if (f.high_risk !== true) fail("by_account_key rides a high-risk family only.");
+      if (!Array.isArray(f.by_account_key)) fail("by_account_key must be a list.");
+      for (const line of f.by_account_key) {
+        only(line, BY_ACCOUNT_KEY, "by_account_key");
+        for (const n of ["society", "account_key", "action"]) name(line, n, "by_account_key line");
+        count(line, "count", { required: true });
+      }
+    }
+  }
+  const chains = answer.chains ?? [];
+  if (!Array.isArray(chains)) fail("chains must be a list.");
+  for (const c of chains) {
+    only(c, CHAIN, "chain");
+    name(c, "society", "chain line");
+    if (c.result === undefined) fail("result is required on every chain line.");
+    chainResult(c, "result");
+    count(c, "count", { required: true });
+  }
+  const days = answer.closed_days ?? [];
+  if (!Array.isArray(days)) fail("closed_days must be a list.");
+  for (const d of days) {
+    only(d, CLOSED_DAY, "closed day");
+    if (typeof d.day !== "string" || !d.day || Number.isNaN(Date.parse(d.day))) fail("day is required on every closed day.");
+    if (d.chain_result === undefined) fail("chain_result is required on every closed day.");
+    chainResult(d, "chain_result");
+    if (d.digest !== undefined && typeof d.digest !== "string") fail("digest must be a string.");
+  }
+  if (answer.newest_closed_day !== undefined && !isTime(answer.newest_closed_day)) fail("newest_closed_day must be a day.");
+  chainResult(answer, "chain_result");
+  time(answer, "heartbeat_at");
+  time(answer, "newest_at");
+  time(answer, "window_start");
+  time(answer, "window_end");
+  time(answer, "judged_at");
   return { ...answer, judged_at: answer.judged_at ?? new Date(now()).toISOString() };
 }
 

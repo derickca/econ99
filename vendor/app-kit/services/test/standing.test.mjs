@@ -1,6 +1,7 @@
-// services: stats.report, problems.report and release.record build the
-// product's answers to the centre's door questions adoption, errors and
-// test_standing (MemberSpark docs/spec/operator-doors.md; app-kit #13).
+// services: stats.report, problems.report, release.record and audit.answer
+// build the product's answers to the centre's door questions adoption,
+// errors, test_standing and audit (MemberSpark docs/spec/operator-doors.md;
+// app-kit #13, #265).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { init } from "../index.js";
@@ -131,4 +132,57 @@ test("stats.keyHash: a door holding only the credential's SHA-256 hex matches th
   assert.throws(() => init({ product: "p", stats: { keyHash: "abc" } }), /stats\.keyHash/);
   assert.throws(() => init({ product: "p", stats: { key: value, keyHash: hex } }), /stats\.key or stats\.keyHash/);
   assert.throws(() => init({ product: "p", stats: {} }), /stats\.key or stats\.keyHash/);
+});
+
+const FAM = { family: "sign-ins", audit_count: 12, witness_count: 12, witness: "sign-in rows in the audit table" };
+const AUDIT_WINDOW = { window_start: "2026-11-28T00:00:00.000Z", window_end: "2026-11-29T00:00:00.000Z" };
+const AUDIT = {
+  families: [FAM],
+  chains: [{ society: "society-books", result: "checked", count: 4 }],
+  closed_days: [{ day: "2026-11-28", chain_result: "checked", digest: "d1gest" }],
+  newest_closed_day: "2026-11-28", chain_result: "checked",
+  heartbeat_at: ISO, newest_at: ISO, ...AUDIT_WINDOW,
+};
+
+test("audit.answer builds the audit answer with judged_at", () => {
+  assert.deepEqual(s.audit.answer(AUDIT), { ...AUDIT, judged_at: ISO });
+  assert.deepEqual(s.audit.answer({ families: [] }), { families: [], judged_at: ISO });
+});
+
+test("audit: the contract's fields only — the errors answer's log_state and window_total are refused (#265)", () => {
+  assert.throws(() => s.audit.answer({ ...AUDIT, log_state: "present" }), /log_state/);
+  assert.throws(() => s.audit.answer({ ...AUDIT, window_total: 3 }), /window_total/);
+  assert.throws(() => s.audit.answer({ families: [{ ...FAM, log_state: "present" }] }), /log_state/);
+  assert.throws(() => s.audit.answer({ families: [{ ...FAM, window_total: 3 }] }), /window_total/);
+});
+
+test("audit: families carry the name, the counts and the witness in the contract's pairing", () => {
+  assert.throws(() => s.audit.answer({}), /families/);
+  assert.throws(() => s.audit.answer({ families: "sign-ins" }), /families/);
+  assert.throws(() => s.audit.answer({ families: [{ audit_count: 1 }] }), /family/);
+  assert.throws(() => s.audit.answer({ families: [{ family: "sign-ins", audit_count: -1 }] }), /audit_count/);
+  assert.throws(() => s.audit.answer({ families: [{ family: "sign-ins", high_risk: "yes" }] }), /high_risk/);
+  assert.throws(() => s.audit.answer({ families: [{ family: "sign-ins", witness_count: 3 }] }), /witness/);
+  assert.throws(() => s.audit.answer({ families: [{ family: "sign-ins", witness: "the sign-in rows" }] }), /not independently checkable/);
+  assert.deepEqual(s.audit.answer({ families: [{ family: "sign-ins", audit_count: 3, witness: "not independently checkable" }] }).families,
+    [{ family: "sign-ins", audit_count: 3, witness: "not independently checkable" }]);
+});
+
+test("audit: by_account_key rides a high-risk family only, its lines whole", () => {
+  const line = { society: "society-books", account_key: "k-1", action: "book.issued", count: 2 };
+  const fam = { family: "loans", high_risk: true, audit_count: 2, witness: "not independently checkable", by_account_key: [line] };
+  assert.deepEqual(s.audit.answer({ families: [fam] }).families, [fam]);
+  assert.throws(() => s.audit.answer({ families: [{ ...fam, high_risk: undefined }] }), /by_account_key/);
+  assert.throws(() => s.audit.answer({ families: [{ ...fam, by_account_key: [{ society: "s", account_key: "k", count: 1 }] }] }), /action/);
+  assert.throws(() => s.audit.answer({ families: [{ ...fam, by_account_key: [{ ...line, count: -1 }] }] }), /count/);
+});
+
+test("audit: chain lines and closed days carry the three chain words", () => {
+  assert.throws(() => s.audit.answer({ families: [], chains: [{ society: "s", result: "sealed", count: 1 }] }), /result/);
+  assert.throws(() => s.audit.answer({ families: [], chains: [{ society: "s", result: "checked" }] }), /count/);
+  assert.throws(() => s.audit.answer({ families: [], closed_days: [{ day: "2026-11-28", chain_result: "sealed" }] }), /chain_result/);
+  assert.throws(() => s.audit.answer({ families: [], closed_days: [{ chain_result: "checked" }] }), /day/);
+  assert.throws(() => s.audit.answer({ families: [], chain_result: "sealed" }), /chain_result/);
+  assert.throws(() => s.audit.answer({ families: [], newest_closed_day: "last Tuesday" }), /newest_closed_day/);
+  assert.throws(() => s.audit.answer({ families: [], heartbeat_at: "just now" }), /heartbeat_at/);
 });

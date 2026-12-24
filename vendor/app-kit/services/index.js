@@ -14,7 +14,7 @@ import { mailClient } from "./mail.js";
 import { feedbackClient, UNDECLARABLE } from "./feedback.js";
 import { searchClient, memorySent } from "./search.js";
 import { logClient } from "./log.js";
-import { adoption, errors, releaseRun, releaseGroup, testStanding } from "./standing.js";
+import { adoption, errors, audit, releaseRun, releaseGroup, testStanding } from "./standing.js";
 
 export { memorySent };
 
@@ -61,6 +61,7 @@ export function init(config, seams = {}) {
   const out = {
     product,
     problems: { report: (answer) => errors(answer, now) },
+    audit: { answer: (answer) => audit(answer, now) },
     release: {
       record: (run) => releaseRun(run),
       standing: (runs) => releaseGroup(runs, now),

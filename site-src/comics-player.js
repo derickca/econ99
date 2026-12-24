@@ -331,5 +331,77 @@
     }
   });
 
+  // Merge newly published Official strips from D1 live without requiring a rebuild
+  async function loadOfficialFromApi() {
+    try {
+      const res = await fetch('/api/studio/comics?scope=official', { headers: { accept: 'application/json' } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.comics) || !data.comics.length) return;
+      let added = false;
+      for (const c of data.comics) {
+        if (!c || !c.id || !Array.isArray(c.frames) || !c.frames.length) continue;
+        const existingIdx = comics.findIndex(x => x.id === c.id);
+        if (existingIdx >= 0) {
+          comics[existingIdx] = c;
+          added = true;
+        } else {
+          comics.unshift(c);
+          added = true;
+        }
+      }
+      if (added) {
+        if (requested) {
+          const foundIdx = comics.findIndex(c => c.id === requested);
+          if (foundIdx >= 0) state.comicIdx = foundIdx;
+        }
+        render();
+      }
+    } catch (err) {
+      console.info('Official comics API not active locally:', err && err.message ? err.message : err);
+    }
+  }
+
+  // Wire Certifiable Media Reader Feedback form (/feedback)
+  const fbForm = document.getElementById('comic-feedback-form');
+  const fbOpened = document.getElementById('feedback-opened-at');
+  const fbStatus = document.getElementById('comic-feedback-status');
+  if (fbOpened) fbOpened.value = String(Date.now());
+  if (params.get('feedback') === 'sent' && fbStatus) {
+    fbStatus.textContent = 'Thanks for sending your note!';
+  }
+  if (fbForm) {
+    fbForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = fbForm.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      if (fbStatus) fbStatus.textContent = 'Sending…';
+      try {
+        const comic = currentComic();
+        const actionUrl = `/feedback?page=${encodeURIComponent('/comics/?strip=' + (comic ? comic.id : ''))}`;
+        const fd = new FormData(fbForm);
+        const res = await fetch(actionUrl, {
+          method: 'POST',
+          headers: { accept: 'application/json' },
+          body: fd,
+        });
+        const data = await res.json().catch(() => ({ ok: false }));
+        if (res.ok && data.ok) {
+          fbForm.reset();
+          if (fbOpened) fbOpened.value = String(Date.now());
+          if (fbStatus) fbStatus.textContent = 'Thanks — your note has been sent!';
+        } else {
+          if (fbStatus) fbStatus.textContent = 'Could not send right now. Please try again shortly.';
+        }
+      } catch (err) {
+        console.error('Feedback submit failed:', err);
+        if (fbStatus) fbStatus.textContent = 'Network error sending feedback. Please try again.';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+
   render();
+  loadOfficialFromApi();
 })();

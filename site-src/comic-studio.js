@@ -148,7 +148,9 @@
     else setStatus('Could not save to browser storage — copy JSON to keep a backup.');
   }
 
-  // Optional live server sync hook (activates automatically once Slice 4 MemberSpark + D1 API is live)
+  let cloudDrafts = [];
+
+  // Optional live server sync hook (activates automatically with Slice 4 MemberSpark + D1 API)
   async function probeRemoteApi() {
     try {
       const res = await fetch('/api/studio/me', { headers: { accept: 'application/json' } });
@@ -157,6 +159,7 @@
       if (info && info.apiReady) {
         ui.remoteEnabled = true;
         ui.authUser = info.user || null;
+        if (ui.authUser) await loadCloudDrafts();
         render();
       }
     } catch (err) {
@@ -164,25 +167,85 @@
     }
   }
 
-  async function saveRemoteDraft() {
+  async function loadCloudDrafts() {
     if (!ui.remoteEnabled || !ui.authUser) return;
+    try {
+      const scope = ui.authUser.isOfficialPublisher ? 'all-drafts' : 'mine';
+      const res = await fetch(`/api/studio/comics?scope=${scope}`, { headers: { accept: 'application/json' } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.comics)) {
+        cloudDrafts = data.comics;
+        if (draftId) {
+          const found = cloudDrafts.find(c => c.id === draftId);
+          if (found) activeComic = deepClone(found);
+        }
+      }
+    } catch (err) {
+      console.warn('Could not load cloud drafts:', err);
+    }
+  }
+
+  async function saveRemoteDraft() {
+    if (!ui.remoteEnabled || !ui.authUser) return false;
     setStatus('Saving to cloud studio…');
     try {
       const res = await fetch('/api/studio/comics', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify(activeComic),
       });
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const body = await res.text();
-        setStatus(`Cloud save failed (${res.status}): ${body.slice(0, 120)}`);
-        return;
+        setStatus(`Cloud save failed (${res.status}): ${data.reason || data.error || 'error'}`);
+        return false;
       }
-      const saved = await res.json();
-      if (saved && saved.id) activeComic.id = saved.id;
-      setStatus(`Saved "${activeComic.title}" to your cloud studio.`);
+      if (data.comic) {
+        activeComic = deepClone(data.comic);
+        const idx = cloudDrafts.findIndex(c => c.id === activeComic.id);
+        if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
+        else cloudDrafts.unshift(deepClone(activeComic));
+      }
+      setStatus(`Saved "${activeComic.title}" to your cloud studio (${cloudDrafts.length} cloud drafts).`);
+      render();
+      return true;
     } catch (err) {
       setStatus(`Cloud save error: ${err.message || err}`);
+      return false;
+    }
+  }
+
+  async function publishComic(target) {
+    if (!ui.remoteEnabled || !ui.authUser) return;
+    const saved = await saveRemoteDraft();
+    if (!saved) return;
+    setStatus(`Updating status to "${target}"…`);
+    try {
+      const res = await fetch(`/api/studio/comics/${encodeURIComponent(activeComic.id)}/publish`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ target }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus(`Publish failed (${res.status}): ${data.reason || data.error || 'error'}`);
+        return;
+      }
+      if (data.comic) {
+        activeComic = deepClone(data.comic);
+        const idx = cloudDrafts.findIndex(c => c.id === activeComic.id);
+        if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
+      }
+      if (target === 'official') {
+        setStatus(`Published "${activeComic.title}" live to /comics/!`);
+      } else if (target === 'submitted') {
+        setStatus(`Submitted "${activeComic.title}" for official review.`);
+      } else {
+        setStatus(`Moved "${activeComic.title}" to "${target}".`);
+      }
+      render();
+    } catch (err) {
+      setStatus(`Publish error: ${err.message || err}`);
     }
   }
 
@@ -716,7 +779,7 @@
     box.className = 'studio-pane-body';
 
     const p = document.createElement('p');
-    p.textContent = 'Copy this JSON to collaborate with an AI agent, or paste an AI-generated comic JSON here to edit it visually.';
+    p.innerHTML = 'Copy this JSON to collaborate with an AI agent, or paste an AI-generated comic JSON here. Agents with a MemberSpark key can read <a href="/api/studio/directions">/api/studio/directions</a> and <a href="/api/studio/catalog">/api/studio/catalog</a>.';
     box.appendChild(p);
 
     const ta = document.createElement('textarea');
@@ -781,8 +844,22 @@
     const sel = document.createElement('select');
     sel.className = 'studio-input';
     sel.setAttribute('aria-label', 'Switch draft or sample comic');
+
+    if (cloudDrafts.length) {
+      const optGroupCloud = document.createElement('optgroup');
+      optGroupCloud.label = `Cloud Studio (${cloudDrafts.length})`;
+      for (const c of cloudDrafts) {
+        const o = document.createElement('option');
+        o.value = 'cloud:' + c.id;
+        o.textContent = `[${c.status || 'draft'}] ${c.title || c.id}`;
+        if (c.id === activeComic.id) o.selected = true;
+        optGroupCloud.appendChild(o);
+      }
+      sel.appendChild(optGroupCloud);
+    }
+
     const optGroupDrafts = document.createElement('optgroup');
-    optGroupDrafts.label = `My Drafts (${drafts.length})`;
+    optGroupDrafts.label = `Browser Drafts (${drafts.length})`;
     for (const d of drafts) {
       const o = document.createElement('option');
       o.value = 'draft:' + d.id;
@@ -805,7 +882,11 @@
 
     sel.addEventListener('change', () => {
       const val = sel.value;
-      if (val.startsWith('draft:')) {
+      if (val.startsWith('cloud:')) {
+        const id = val.slice(6);
+        const found = cloudDrafts.find(c => c.id === id);
+        if (found) activeComic = deepClone(found);
+      } else if (val.startsWith('draft:')) {
         const id = val.slice(6);
         const found = drafts.find(d => d.id === id);
         if (found) activeComic = deepClone(found);
@@ -844,7 +925,7 @@
     rightGrp.appendChild(makeBtn('Save Draft', 'btn primary', () => {
       persistCurrentDraft();
       if (ui.remoteEnabled && ui.authUser) saveRemoteDraft();
-      render();
+      else render();
     }));
 
     const pngBtn = makeBtn('Download PNG', 'btn ghost', async () => {
@@ -872,15 +953,41 @@
 
     if (ui.remoteEnabled) {
       if (ui.authUser) {
+        if (ui.authUser.isOfficialPublisher) {
+          const pill = document.createElement('span');
+          pill.className = 'studio-official-pill';
+          pill.textContent = 'Official Publisher';
+          rightGrp.appendChild(pill);
+
+          if (activeComic.status !== 'official') {
+            rightGrp.appendChild(makeBtn('Publish to Official', 'btn primary', () => publishComic('official')));
+          } else {
+            rightGrp.appendChild(makeBtn('Unpublish to Draft', 'btn ghost', () => publishComic('draft')));
+          }
+        } else {
+          rightGrp.appendChild(makeBtn('Submit for Official', 'btn ghost', () => publishComic('submitted')));
+        }
+
         const badge = document.createElement('span');
         badge.className = 'studio-auth-badge';
-        badge.textContent = `Signed in: ${ui.authUser.name || ui.authUser.sub}`;
+        badge.textContent = ui.authUser.name || ui.authUser.sub;
         rightGrp.appendChild(badge);
+
+        const outForm = document.createElement('form');
+        outForm.method = 'post';
+        outForm.action = '/auth/memberspark/sign-out';
+        outForm.className = 'studio-signout-form';
+        const outBtn = document.createElement('button');
+        outBtn.type = 'submit';
+        outBtn.className = 'btn ghost';
+        outBtn.textContent = 'Sign out';
+        outForm.appendChild(outBtn);
+        rightGrp.appendChild(outForm);
       } else {
         const signInLink = document.createElement('a');
         signInLink.className = 'btn ghost';
         signInLink.href = '/auth/memberspark/sign-in?returnTo=/studio/';
-        signInLink.textContent = 'Sign in to sync drafts';
+        signInLink.textContent = 'Sign in with MemberSpark';
         rightGrp.appendChild(signInLink);
       }
     }

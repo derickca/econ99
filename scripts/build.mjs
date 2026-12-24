@@ -1243,6 +1243,27 @@ function buildComics() {
 <div id="comic-player-root" class="comic-shell">
   <p>Loading comic player…</p>
 </div>
+<section id="feedback" class="comic-companion">
+  <h2>Got thoughts or a comic idea?</h2>
+  <p>Send a note about a strip, suggest an early-2000s economic quirk to roast, or tell us what landed.</p>
+  <form id="comic-feedback-form" class="comic-feedback-form" method="post" action="/feedback?page=/comics/">
+    <input type="hidden" name="type" value="suggestion">
+    <input type="hidden" name="openedAt" id="feedback-opened-at" value="0">
+    <label class="studio-field">Your note
+      <textarea class="studio-input" name="note" rows="3" maxlength="4000" required placeholder="What made you laugh, or what should No Charge tackle next?"></textarea>
+    </label>
+    <label class="studio-field">Email (optional, if you want a reply)
+      <input class="studio-input" type="email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+    </label>
+    <label aria-hidden="true" class="hp-field">Leave this empty
+      <input type="text" name="website" tabindex="-1" autocomplete="off">
+    </label>
+    <div class="studio-btn-row">
+      <button type="submit" class="btn primary">Send feedback</button>
+      <span id="comic-feedback-status" class="studio-status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+</section>
 <script id="comics-bootstrap" type="application/json">${safeJson}</script>
 `;
   writePage('/comics/', layout({
@@ -1277,6 +1298,9 @@ function buildStudio() {
     scripts: [comicEngineSrc, comicStudioSrc],
   }));
 }
+
+// Keep fingerprinted Studio catalog for Worker GET /api/studio/catalog (never published in site/)
+fs.writeFileSync(path.join(repo, 'worker/studio-catalog.json'), JSON.stringify(studioCatalog, null, 2) + '\n');
 
 buildStart();
 buildExplore();

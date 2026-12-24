@@ -539,4 +539,8 @@ table.data th{background:var(--surface-sunk);font-weight:600}
 
 .studio-inspector-box{padding:0.9rem;border-radius:12px;border:1px solid var(--line);background:var(--surface-sunk);display:flex;flex-direction:column;gap:0.75rem}
 .studio-auth-badge{display:inline-flex;align-items:center;min-height:44px;padding:0.4rem 0.85rem;border-radius:999px;background:var(--primary-soft);color:var(--on-primary-soft);font-weight:600}
+.studio-official-pill{display:inline-flex;align-items:center;min-height:44px;padding:0.4rem 0.85rem;border-radius:999px;background:var(--st-active-bg);color:var(--st-active);font-weight:700}
+.studio-signout-form{display:inline-flex;margin:0}
+.comic-feedback-form{display:flex;flex-direction:column;gap:0.85rem;margin-top:0.75rem}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 

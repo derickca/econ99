@@ -193,9 +193,9 @@ Returns a subclass of a Durable Object class with every prototype method guarded
 
 Run in the app's deploy, before it ships: `node vendor/app-kit/services/log-check.mjs --product <name> --logging logging.json --wrangler wrangler.toml [--source worker/index.js ...]`. It proves `logging.json` is well-formed (signatures a list of unique names, each action mapped to `personal`, `organization` or `platform`), the wrangler config (`.toml`, or `.json`/`.jsonc`) binds `audit-<product>` as a queue producer, and a daily cron line stands (fixed minute and hour, every day, like `17 9 * * *`) for `log.planted()`; with `--source`, that one named file calls `.planted(`. Exit 0 clean, 1 with each failure on stderr, 2 for a bad command line. It reads files and changes nothing.
 
-## stats, problems and release: the centre's door questions
+## stats, problems, release and audit: the centre's door questions
 
-The centre does not take pushed summaries any more (MemberSpark #1511). It asks each product's operator door the standing questions `adoption`, `errors` and `test_standing` (MemberSpark `docs/spec/operator-doors.md`). These calls build and check the product's answer, in the contract's own field names. Each one adds `judged_at` (now, unless given). An unknown field or a wrong kind throws, so a mistake fails in the app's own tests and never at the centre. The door itself (checking the call's credential and assertion, and writing to the audit log before answering) is the product's own build.
+The centre does not take pushed summaries any more (MemberSpark #1511). It asks each product's operator door the standing questions `adoption`, `errors`, `test_standing` and `audit` (MemberSpark `docs/spec/operator-doors.md`). These calls build and check the product's answer, in the contract's own field names. Each one adds `judged_at` (now, unless given). An unknown field or a wrong kind throws, so a mistake fails in the app's own tests and never at the centre. The door itself (checking the call's credential and assertion, and writing to the audit log before answering) is the product's own build.
 
 ### `stats.report({ accounts_standing, new_day?, new_week?, new_month?, active_day?, active_week?, active_month?, active_figure?, judged_at? })`
 
@@ -208,6 +208,11 @@ True when the request's `Authorization: Bearer` value is the door credential: th
 ### `problems.report({ log_state, window_start, window_end, window_total, previous_window_total?, newest_at?, signatures?, judged_at? })`
 
 The `errors` answer. Times are ISO strings. `log_state` is `present` or `none`; with `none` the totals are 0 and there are no signatures. Each signature is `{ signature, count, previous_count, first_seen, last_seen }`, all required, with `log` (one of `server`, `client`, `workers`, `pipeline`) where the product names it.
+
+
+### `audit.answer({ families, chains?, closed_days?, newest_closed_day?, chain_result?, heartbeat_at?, newest_at?, window_start?, window_end?, judged_at? })`
+
+The `audit` answer (#265). `families` is required: the list of the families the answer covers, each `{ family }` with `high_risk` (true) where the family is high-risk, `audit_count`, and its witness — `witness_count` with `witness`, the words naming what was counted, or `witness` alone carrying the words "not independently checkable". A high-risk family's entry may carry `by_account_key`, the one named exception: a list of `{ society, account_key, action, count }`, all required, the key opaque and per society. `chains` is a list of `{ society, result, count }`, all required, where the product keeps its chain per society; `closed_days` a list of `{ day, chain_result }`, both required, with `digest` where the product keeps one. A `result` or `chain_result` is one of `checked`, `broken` or `unsealed`. The errors answer's `log_state` and `window_total` are not audit fields and are refused here, as any unnamed field is.
 
 ### `release.record({ run, result?, at?, checks? })`
 
