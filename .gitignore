@@ -5,3 +5,4 @@ node_modules/
 *.log
 comics/**/strip.svg
 comics/**/strip.png
+comics/studio/raw/

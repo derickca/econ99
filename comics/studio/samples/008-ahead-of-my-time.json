@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "008-ahead-of-my-time",
+  "title": "Ahead of My Time",
+  "subtitle": "Why automation only feels scary when survival requires a job",
+  "author": "No Charge Studio",
+  "status": "official",
+  "createdAt": "2026-12-24",
+  "articleLink": "/explore/",
+  "articleNote": "When automation boosts productivity, societies choose where the gains go: layoffs for workers and windfalls for owners, or shorter workweeks, public services, and shared social dividends.",
+  "frames": [
+    {
+      "id": "f1",
+      "scene": "museum-wall",
+      "camera": { "zoom": 1.12, "panX": 46, "panY": 52, "flipX": false },
+      "layers": [
+        { "id": "l1", "kind": "character", "char": "nora", "pose": "three-quarter", "x": 38, "y": 91, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "prop", "asset": "newspaper", "x": 54, "y": 58, "scale": 1.0, "flipX": false, "rotation": 8, "shadow": false }
+      ],
+      "bubbles": [
+        { "id": "b1", "speaker": "nora", "style": "caption", "text": "2026 Headline: AI THREATENS JOBS", "x": 50, "y": 9, "w": 58, "beat": 1 },
+        { "id": "b2", "speaker": "nora", "style": "speech", "text": "They were scared machines would do the work.", "x": 52, "y": 23, "w": 56, "tailX": 39, "tailY": 34, "beat": 2 }
+      ]
+    },
+    {
+      "id": "f2",
+      "scene": "repair-bench",
+      "camera": { "zoom": 1.25, "panX": 50, "panY": 52, "flipX": false },
+      "layers": [
+        { "id": "l1", "kind": "character", "char": "bram", "pose": "baffled", "x": 50, "y": 89, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "foreground", "asset": "repair-bench-fg", "x": 50, "y": 96, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": false },
+        { "id": "l3", "kind": "prop", "asset": "yellow-drill", "x": 34, "y": 73, "scale": 0.9, "flipX": false, "rotation": 0, "shadow": false }
+      ],
+      "bubbles": [
+        { "id": "b1", "speaker": "bram", "style": "speech", "text": "Because they tied \"having a job\" to \"affording to live.\"", "x": 50, "y": 14, "w": 64, "tailX": 50, "tailY": 31, "beat": 1 }
+      ]
+    },
+    {
+      "id": "f3",
+      "scene": "tea-lounge",
+      "camera": { "zoom": 1.35, "panX": 58, "panY": 62, "flipX": false },
+      "layers": [
+        { "id": "l1", "kind": "character", "char": "biscuit", "pose": "anchor", "x": 52, "y": 92, "scale": 1.12, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "prop", "asset": "tea-mug", "x": 26, "y": 72, "scale": 0.95, "flipX": false, "rotation": 0, "shadow": false }
+      ],
+      "bubbles": [
+        { "id": "b1", "speaker": "biscuit", "style": "speech", "text": "Let me know when robots come to take my job.", "x": 50, "y": 16, "w": 60, "tailX": 52, "tailY": 52, "beat": 1 }
+      ]
+    },
+    {
+      "id": "f4",
+      "scene": "tea-lounge",
+      "camera": { "zoom": 1.22, "panX": 56, "panY": 56, "flipX": false },
+      "layers": [
+        { "id": "l1", "kind": "character", "char": "zora", "pose": "front", "x": 31, "y": 91, "scale": 1.02, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "character", "char": "biscuit", "pose": "pointing", "x": 69, "y": 92, "scale": 1.06, "flipX": true, "rotation": 0, "shadow": true }
+      ],
+      "bubbles": [
+        { "id": "b1", "speaker": "zora", "style": "speech", "text": "But you don't have a job.", "x": 32, "y": 13, "w": 44, "tailX": 31, "tailY": 29, "beat": 1 },
+        { "id": "b2", "speaker": "biscuit", "style": "speech", "text": "Ahead of my time.", "x": 70, "y": 26, "w": 38, "tailX": 69, "tailY": 52, "beat": 2 }
+      ]
+    }
+  ]
+}

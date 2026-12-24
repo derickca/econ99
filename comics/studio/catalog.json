@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "series": "No Charge",
+  "setting": "Co-op 2000s Museum & Repair Shop (Est. 2075)",
+  "canvas": {
+    "width": 640,
+    "height": 640
+  },
+  "scenes": [
+    {
+      "id": "repair-bench",
+      "name": "Repair Bay (C1 · East)",
+      "room": "The Repair Bay",
+      "file": "comics/studio/sets/repair-bench.jpg",
+      "defaultCamera": { "zoom": 1.0, "panX": 50, "panY": 50, "flipX": false },
+      "floorY": 88,
+      "suggestedForeground": "repair-bench-fg"
+    },
+    {
+      "id": "tea-lounge",
+      "name": "Tea Corner (C3 · South)",
+      "room": "The Tea Corner",
+      "file": "comics/studio/sets/tea-lounge.jpg",
+      "defaultCamera": { "zoom": 1.0, "panX": 55, "panY": 52, "flipX": false },
+      "floorY": 90,
+      "suggestedForeground": "tea-table-fg"
+    },
+    {
+      "id": "museum-wall",
+      "name": "2000s Museum (C2 · West)",
+      "room": "The 2000s Museum Gallery",
+      "file": "comics/studio/sets/museum-wall.jpg",
+      "defaultCamera": { "zoom": 1.0, "panX": 50, "panY": 50, "flipX": false },
+      "floorY": 90,
+      "suggestedForeground": null
+    },
+    {
+      "id": "shop-front",
+      "name": "Storefront (C4 · North)",
+      "room": "Commons Lane Exterior",
+      "file": "comics/studio/sets/shop-front.jpg",
+      "defaultCamera": { "zoom": 1.0, "panX": 50, "panY": 52, "flipX": false },
+      "floorY": 92,
+      "suggestedForeground": null
+    },
+    {
+      "id": "minimal-cream",
+      "name": "Minimal Wall (Close-Up)",
+      "room": "Clean Cream Wall",
+      "file": "comics/studio/sets/minimal-cream.jpg",
+      "defaultCamera": { "zoom": 1.0, "panX": 50, "panY": 50, "flipX": false },
+      "floorY": 92,
+      "suggestedForeground": null
+    }
+  ],
+  "foregrounds": [
+    {
+      "id": "repair-bench-fg",
+      "name": "Repair Bench Counter",
+      "file": "comics/studio/foregrounds/repair-bench-fg.png",
+      "defaultX": 50,
+      "defaultY": 82,
+      "defaultScale": 0.92
+    },
+    {
+      "id": "tea-table-fg",
+      "name": "Round Tea Table",
+      "file": "comics/studio/foregrounds/tea-table-fg.png",
+      "defaultX": 50,
+      "defaultY": 84,
+      "defaultScale": 0.56
+    }
+  ],
+  "characters": [
+    {
+      "id": "nora",
+      "name": "Nora",
+      "role": "Human · 2000s Relic Hunter",
+      "bubbleColor": "#FFFDF9",
+      "accent": "#C85A32",
+      "defaultHeightPct": 58,
+      "poses": [
+        { "id": "anchor", "label": "Relaxed", "file": "comics/studio/sprites/nora/anchor.png" },
+        { "id": "front", "label": "Friendly Front", "file": "comics/studio/sprites/nora/front.png" },
+        { "id": "three-quarter", "label": "Holding Note", "file": "comics/studio/sprites/nora/three-quarter.png" },
+        { "id": "surprised", "label": "Surprised", "file": "comics/studio/sprites/nora/surprised.png" },
+        { "id": "profile", "label": "Thinking", "file": "comics/studio/sprites/nora/profile.png" }
+      ]
+    },
+    {
+      "id": "zora",
+      "name": "Zora",
+      "role": "Alien · Dry Roaster",
+      "bubbleColor": "#F7FBF8",
+      "accent": "#1F6E58",
+      "defaultHeightPct": 62,
+      "poses": [
+        { "id": "anchor", "label": "Deadpan", "file": "comics/studio/sprites/zora/anchor.png" },
+        { "id": "front", "label": "Arms Crossed", "file": "comics/studio/sprites/zora/front.png" },
+        { "id": "tea-smirk", "label": "Tea Smirk", "file": "comics/studio/sprites/zora/tea-smirk.png" },
+        { "id": "puzzled", "label": "Puzzled", "file": "comics/studio/sprites/zora/puzzled.png" },
+        { "id": "profile", "label": "Side Glance", "file": "comics/studio/sprites/zora/profile.png" }
+      ]
+    },
+    {
+      "id": "bram",
+      "name": "Bram",
+      "role": "Maglev Android · Repair Tech",
+      "bubbleColor": "#F5FAFA",
+      "accent": "#1A8C80",
+      "defaultHeightPct": 60,
+      "poses": [
+        { "id": "anchor", "label": "Ready", "file": "comics/studio/sprites/bram/anchor.png" },
+        { "id": "front", "label": "Happy", "file": "comics/studio/sprites/bram/front.png" },
+        { "id": "baffled", "label": "Baffled ???", "file": "comics/studio/sprites/bram/baffled.png" },
+        { "id": "maglev-reach", "label": "Maglev Reach", "file": "comics/studio/sprites/bram/maglev-reach.png" },
+        { "id": "profile", "label": "Side View", "file": "comics/studio/sprites/bram/profile.png" }
+      ]
+    },
+    {
+      "id": "biscuit",
+      "name": "Biscuit",
+      "role": "Talking Dog · Blunt Innocent",
+      "bubbleColor": "#FFFBF2",
+      "accent": "#C9851E",
+      "defaultHeightPct": 34,
+      "poses": [
+        { "id": "anchor", "label": "Happy Sit", "file": "comics/studio/sprites/biscuit/anchor.png" },
+        { "id": "front", "label": "Big Grin", "file": "comics/studio/sprites/biscuit/front.png" },
+        { "id": "head-tilt", "label": "Head Tilt", "file": "comics/studio/sprites/biscuit/head-tilt.png" },
+        { "id": "pointing", "label": "Paw Up", "file": "comics/studio/sprites/biscuit/pointing.png" },
+        { "id": "profile", "label": "Side Sit", "file": "comics/studio/sprites/biscuit/profile.png" }
+      ]
+    }
+  ],
+  "props": [
+    { "id": "newspaper", "name": "2000s Newspaper", "file": "comics/studio/props/newspaper.png", "defaultHeightPct": 16 },
+    { "id": "dollar-bill", "name": "$100 Bill", "file": "comics/studio/props/dollar-bill.png", "defaultHeightPct": 12 },
+    { "id": "yellow-drill", "name": "Yellow Drill", "file": "comics/studio/props/yellow-drill.png", "defaultHeightPct": 18 },
+    { "id": "tea-mug", "name": "Hovering Tea Mug", "file": "comics/studio/props/tea-mug.png", "defaultHeightPct": 14 },
+    { "id": "tennis-ball", "name": "Tennis Ball", "file": "comics/studio/props/tennis-ball.png", "defaultHeightPct": 9 },
+    { "id": "receipt-scroll", "name": "Giant Receipt", "file": "comics/studio/props/receipt-scroll.png", "defaultHeightPct": 22 }
+  ]
+}
