@@ -110,6 +110,7 @@ const quizSrc = writeHashed('quiz', 'js', fs.readFileSync(path.join(repo, 'site-
 const citationsSrc = writeHashed('citations', 'js', fs.readFileSync(path.join(repo, 'site-src/citations.js'), 'utf8'));
 const comicEngineSrc = writeHashed('comic-engine', 'js', fs.readFileSync(path.join(repo, 'site-src/comic-engine.js'), 'utf8'));
 const comicsPlayerSrc = writeHashed('comics-player', 'js', fs.readFileSync(path.join(repo, 'site-src/comics-player.js'), 'utf8'));
+const comicStudioSrc = writeHashed('comic-studio', 'js', fs.readFileSync(path.join(repo, 'site-src/comic-studio.js'), 'utf8'));
 
 // No Charge Open Source Comics Studio catalog & fingerprinted art assets
 const rawStudioCatalog = JSON.parse(fs.readFileSync(path.join(repo, 'comics/studio/catalog.json'), 'utf8'));
@@ -285,6 +286,7 @@ ${body}
   <div class="closing-inner">
     <p>${esc(data.siteName)} · As of ${esc(data.asOf)}</p>
     <nav aria-label="Footer">
+      <a href="/studio/">Comic Studio</a>
       <a href="/about/">About</a>
       <a href="/citations/">Citations</a>
     </nav>
@@ -1236,7 +1238,7 @@ function buildComics() {
   const body = `
 <section class="page-head">
   <h1>No Charge Comics</h1>
-  <p class="lede">Short strips from the year 2075 poking fun at early-2000s economic habits. Step through one frame at a time or switch to the full strip.</p>
+  <p class="lede">Short strips from the year 2075 poking fun at early-2000s economic habits. Step through one frame at a time, switch to the full strip, or <a href="/studio/">open the Comic Studio</a> to make your own.</p>
 </section>
 <div id="comic-player-root" class="comic-shell">
   <p>Loading comic player…</p>
@@ -1253,10 +1255,34 @@ function buildComics() {
   }));
 }
 
+function buildStudio() {
+  const safeJson = JSON.stringify({ catalog: studioCatalog, comics: sampleComics })
+    .replace(/</g, '\\u003c');
+  const body = `
+<section class="page-head">
+  <h1>No Charge Comic Studio</h1>
+  <p class="lede">Open-source layer-by-layer comic editor. Pick a locked room set, zoom or flip the camera, arrange characters and props, and drag speech bubbles directly on the frame.</p>
+</section>
+<div id="comic-studio-root" class="studio-shell">
+  <p>Loading Comic Studio…</p>
+</div>
+<script id="studio-bootstrap" type="application/json">${safeJson}</script>
+`;
+  writePage('/studio/', layout({
+    title: 'Comic Studio · Econ99',
+    desc: 'Layer-by-layer open-source HTML comic builder for No Charge strips on Econ99.',
+    url: '/studio/',
+    body,
+    current: '/comics/',
+    scripts: [comicEngineSrc, comicStudioSrc],
+  }));
+}
+
 buildStart();
 buildExplore();
 buildCases();
 buildComics();
+buildStudio();
 buildQuiz();
 buildFamilies();
 buildModels();
@@ -1269,7 +1295,7 @@ fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 
 // Static _headers (EV-PAGE-46..48, no /assets/* splat rule!)
 const pageRule = 'Cache-Control: max-age=0, must-revalidate, public';
-const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/comics/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/404.html'];
+const pageRoutes = ['/', '/explore/*', '/cases/*', '/case/*', '/comics/*', '/studio/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/404.html'];
 const assetFiles = fs.readdirSync(path.join(out, 'assets')).sort();
 const iconRoutes = ['/icons/*', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest'];
 fs.writeFileSync(

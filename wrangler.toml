@@ -9,7 +9,7 @@ routes = [{ pattern = "econ99.certifiable.media", custom_domain = true }]
 directory = "./site"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/c/c.js", "/c/count", "/", "/models/*", "/family/*", "/model/*", "/cases/*", "/case/*", "/debates/*", "/map/*", "/sources/*", "/comics/*", "/about/*"]
+run_worker_first = ["/c/c.js", "/c/count", "/", "/models/*", "/family/*", "/model/*", "/cases/*", "/case/*", "/debates/*", "/map/*", "/sources/*", "/comics/*", "/studio/*", "/about/*"]
 
 [[services]]
 binding = "COUNTER"

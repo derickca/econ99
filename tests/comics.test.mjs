@@ -75,3 +75,12 @@ test('/comics/ page builds with fingerprinted engine, player script, and hashed 
     assert.ok(fs.existsSync(path.join(site, s.url)), `missing built ${s.url}`);
   }
 });
+
+test('/studio/ page builds with fingerprinted comic-engine and comic-studio scripts', () => {
+  const html = fs.readFileSync(path.join(site, 'studio/index.html'), 'utf8');
+  assert.match(html, /id="comic-studio-root"/);
+  assert.match(html, /<script src="\/assets\/comic-engine\.[0-9a-f]{8}\.js"><\/script>/);
+  assert.match(html, /<script src="\/assets\/comic-studio\.[0-9a-f]{8}\.js"><\/script>/);
+  assert.match(html, /id="studio-bootstrap"/);
+});
+
