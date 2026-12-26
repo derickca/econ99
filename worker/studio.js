@@ -534,6 +534,9 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
       if (existing.author_sub !== actor.sub && !callerIsOfficial) {
         return json({ error: 'forbidden', reason: 'You can only edit your own drafts. Fork/remix to create a copy.' }, 403);
       }
+      if (existing.status === 'official' && hasBlockedLanguage(comic)) {
+        return json({ error: 'blocked_content', reason: 'Comic text contains a blocked hate phrase or slur.' }, 422);
+      }
       await env.DB
         .prepare('UPDATE studio_comics SET title = ?, subtitle = ?, script_json = ?, article_note = ?, article_link = ?, updated_at = ? WHERE id = ?')
         .bind(comic.title, comic.subtitle, serialized, comic.articleNote, comic.articleLink, now, existing.id)
@@ -553,16 +556,23 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
 
     const slug = `${slugify(comic.title)}-${crypto.randomUUID().slice(0, 6)}`;
     const id = requestedId;
+    // Built-in official strips stay live ('official') on their very first D1 edit by an Official Publisher
+    // so saving updates /comics/ right away instead of demoting the strip to a draft.
+    const initialStatus = (callerIsOfficial && RESERVED_OFFICIAL_IDS.has(id)) ? 'official' : 'draft';
+    if (initialStatus === 'official' && hasBlockedLanguage(comic)) {
+      return json({ error: 'blocked_content', reason: 'Comic text contains a blocked hate phrase or slur.' }, 422);
+    }
+    const publishedAt = initialStatus === 'official' ? now : null;
     await env.DB
       .prepare(
         `INSERT INTO studio_comics
-         (id, slug, author_sub, author_name, author_type, status, title, subtitle, parent_id, script_json, article_note, article_link, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?)`
+         (id, slug, author_sub, author_name, author_type, status, title, subtitle, parent_id, script_json, article_note, article_link, created_at, updated_at, published_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
-        id, slug, actor.sub, actor.name, actor.type,
+        id, slug, actor.sub, actor.name, actor.type, initialStatus,
         comic.title, comic.subtitle, comic.parentId, serialized,
-        comic.articleNote, comic.articleLink, now, now
+        comic.articleNote, comic.articleLink, now, now, publishedAt
       )
       .run();
     const created = await env.DB.prepare('SELECT * FROM studio_comics WHERE id = ?').bind(id).first();

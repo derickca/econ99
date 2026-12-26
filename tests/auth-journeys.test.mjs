@@ -180,20 +180,36 @@ test('browser ops standing: ops=["econ99"] and ops="all" unlock official editing
   assert.equal(meNamed.user.isOfficialPublisher, true);
   assert.match(meNamed.accountPageHtml, /Official No Charge Publisher/);
 
+  // First edit of a built-in official strip saves straight to status='official' (live immediately)
   const saveOfficial = await bNamed.call('/api/studio/comics', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ ...sampleComic, id: '007-national-prosperity' }),
   });
   assert.equal(saveOfficial.status, 201);
+  const savedOfficialBody = await saveOfficial.json();
+  assert.equal(savedOfficialBody.comic.status, 'official');
+  assert.ok(savedOfficialBody.comic.publishedAt, 'first official save must stamp publishedAt');
 
-  const pubOfficial = await bNamed.call('/api/studio/comics/007-national-prosperity/publish', {
+  const liveList = await (await bNamed.call('/api/studio/comics?scope=official')).json();
+  assert.ok(liveList.comics.some(c => c.id === '007-national-prosperity'), 'first official save must immediately appear in scope=official');
+
+  // New non-official drafts still start as 'draft' until explicitly published
+  const saveDraft = await bNamed.call('/api/studio/comics', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ ...sampleComic, id: 'brand-new-strip-draft' }),
+  });
+  assert.equal(saveDraft.status, 201);
+  assert.equal((await saveDraft.json()).comic.status, 'draft');
+
+  const pubDraft = await bNamed.call('/api/studio/comics/brand-new-strip-draft/publish', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ target: 'official' }),
   });
-  assert.equal(pubOfficial.status, 200);
-  assert.equal((await pubOfficial.json()).comic.status, 'official');
+  assert.equal(pubDraft.status, 200);
+  assert.equal((await pubDraft.json()).comic.status, 'official');
 
   // All-apps ops publisher
   const bAll = makeBrowser('sub-ops-all');

@@ -177,6 +177,7 @@
 
   let drafts = loadLocalDrafts();
   let cloudDrafts = [];
+  let publicOfficialComics = [];
 
   const params = new URLSearchParams(window.location.search);
   const remixId = params.get('remix');
@@ -195,6 +196,7 @@
     else if (officialSamples.length) activeComic = deepClone(officialSamples[0]);
     else activeComic = blankComic();
   }
+  let initialComicSnapshot = JSON.stringify(activeComic);
 
   const ui = {
     frameIdx: 0,
@@ -222,6 +224,49 @@
     return isOfficialComic(activeComic) && !(ui.authUser && ui.authUser.isOfficialPublisher);
   }
 
+  // Deduplicated comic groups: live D1 official strips override static built-in copies by id.
+  function mergedOfficialList() {
+    const byId = new Map();
+    const order = [];
+    for (const s of officialSamples) {
+      byId.set(s.id, s);
+      order.push(s.id);
+    }
+    for (const c of publicOfficialComics) {
+      if (!byId.has(c.id)) order.push(c.id);
+      byId.set(c.id, c);
+    }
+    for (const c of cloudDrafts) {
+      if (c.status === 'official') {
+        if (!byId.has(c.id)) order.push(c.id);
+        byId.set(c.id, c);
+      }
+    }
+    return order.map(id => byId.get(id)).filter(Boolean);
+  }
+
+  function cloudDraftOnlyList() {
+    return cloudDrafts.filter(c => c.status !== 'official');
+  }
+
+  function localOnlyDrafts() {
+    const taken = new Set([
+      ...cloudDrafts.map(c => c.id),
+      ...mergedOfficialList().map(c => c.id),
+    ]);
+    return drafts.filter(d => !taken.has(d.id));
+  }
+
+  function syncActiveFromLatestCloud() {
+    if (!activeComic || JSON.stringify(activeComic) !== initialComicSnapshot) return;
+    const live = cloudDrafts.find(c => c.id === activeComic.id)
+      || publicOfficialComics.find(c => c.id === activeComic.id);
+    if (live) {
+      activeComic = deepClone(live);
+      initialComicSnapshot = JSON.stringify(activeComic);
+    }
+  }
+
   function currentFrame() {
     if (!activeComic.frames || !activeComic.frames.length) {
       activeComic.frames = [blankFrame(null)];
@@ -245,6 +290,7 @@
     const title = activeComic.title || 'Untitled Comic';
     if (opt.value.startsWith('current:')) opt.textContent = `${title} (Unsaved)`;
     else if (opt.value.startsWith('draft:')) opt.textContent = title;
+    else if (opt.value.startsWith('official:')) opt.textContent = `${title} (Official)`;
     else if (opt.value.startsWith('cloud:')) opt.textContent = `[${activeComic.status || 'draft'}] ${title}`;
   }
 
@@ -259,9 +305,34 @@
     if (idx >= 0) drafts[idx] = copy;
     else drafts.unshift(copy);
     const ok = saveLocalDrafts(drafts);
-    if (ok) setStatus(`Saved "${activeComic.title}" locally.`);
-    else setStatus('Could not save to browser storage — download JSON for backup.');
+    if (ok) {
+      initialComicSnapshot = JSON.stringify(activeComic);
+      setStatus(`Saved "${activeComic.title}" locally.`);
+    } else {
+      setStatus('Could not save to browser storage — download JSON for backup.');
+    }
     return ok;
+  }
+
+  function pruneLocalDraft(id) {
+    const before = drafts.length;
+    drafts = drafts.filter(d => d.id !== id);
+    if (drafts.length !== before) saveLocalDrafts(drafts);
+  }
+
+  async function loadPublicOfficial() {
+    try {
+      const res = await fetch('/api/studio/comics?scope=official', { headers: { accept: 'application/json' } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.comics)) {
+        publicOfficialComics = data.comics;
+        syncActiveFromLatestCloud();
+        render();
+      }
+    } catch {
+      // Static/offline mode — built-in officialSamples stay active
+    }
   }
 
   async function applyAuthPayload(info) {
@@ -286,7 +357,12 @@
         cloudDrafts = data.comics;
         if (draftId) {
           const found = cloudDrafts.find(c => c.id === draftId);
-          if (found) activeComic = deepClone(found);
+          if (found) {
+            activeComic = deepClone(found);
+            initialComicSnapshot = JSON.stringify(activeComic);
+          }
+        } else {
+          syncActiveFromLatestCloud();
         }
       }
     } catch (err) {
@@ -300,7 +376,7 @@
       setStatus('Official strips are locked — click "Remix into my draft" first.');
       return false;
     }
-    setStatus('Saving to cloud studio…');
+    setStatus(isOfficialComic(activeComic) ? 'Saving live official strip…' : 'Saving to cloud studio…');
     try {
       const res = await fetch('/api/studio/comics', {
         method: 'POST',
@@ -314,11 +390,20 @@
       }
       if (data.comic) {
         activeComic = deepClone(data.comic);
+        initialComicSnapshot = JSON.stringify(activeComic);
         const idx = cloudDrafts.findIndex(c => c.id === activeComic.id);
         if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
         else cloudDrafts.unshift(deepClone(activeComic));
+        if (activeComic.status === 'official') {
+          const pIdx = publicOfficialComics.findIndex(c => c.id === activeComic.id);
+          if (pIdx >= 0) publicOfficialComics[pIdx] = deepClone(activeComic);
+          else publicOfficialComics.unshift(deepClone(activeComic));
+        }
+        pruneLocalDraft(activeComic.id);
       }
-      setStatus(`Saved "${activeComic.title}" to cloud studio.`);
+      setStatus(activeComic.status === 'official'
+        ? `Saved & updated "${activeComic.title}" live on /comics/.`
+        : `Saved "${activeComic.title}" to cloud studio.`);
       render();
       return true;
     } catch (err) {
@@ -345,8 +430,16 @@
       }
       if (data.comic) {
         activeComic = deepClone(data.comic);
+        initialComicSnapshot = JSON.stringify(activeComic);
         const idx = cloudDrafts.findIndex(c => c.id === activeComic.id);
         if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
+        if (activeComic.status === 'official') {
+          const pIdx = publicOfficialComics.findIndex(c => c.id === activeComic.id);
+          if (pIdx >= 0) publicOfficialComics[pIdx] = deepClone(activeComic);
+          else publicOfficialComics.unshift(deepClone(activeComic));
+        } else {
+          publicOfficialComics = publicOfficialComics.filter(c => c.id !== activeComic.id);
+        }
       }
       setStatus(target === 'official'
         ? `Published "${activeComic.title}" to Official No Charge Comics!`
@@ -1318,10 +1411,14 @@
     sel.className = 'studio-input studio-draft-select';
     sel.setAttribute('aria-label', 'Switch draft or official comic');
 
-    if (cloudDrafts.length) {
+    const officialList = mergedOfficialList();
+    const cloudOnlyList = cloudDraftOnlyList();
+    const localDraftList = localOnlyDrafts();
+
+    if (cloudOnlyList.length) {
       const optGroupCloud = document.createElement('optgroup');
-      optGroupCloud.label = `Cloud Studio (${cloudDrafts.length})`;
-      for (const c of cloudDrafts) {
+      optGroupCloud.label = `Cloud Drafts (${cloudOnlyList.length})`;
+      for (const c of cloudOnlyList) {
         const o = document.createElement('option');
         o.value = 'cloud:' + c.id;
         o.textContent = `[${c.status || 'draft'}] ${c.title || c.id}`;
@@ -1331,10 +1428,10 @@
       sel.appendChild(optGroupCloud);
     }
 
-    if (drafts.length) {
+    if (localDraftList.length) {
       const optGroupDrafts = document.createElement('optgroup');
-      optGroupDrafts.label = `Browser Drafts (${drafts.length})`;
-      for (const d of drafts) {
+      optGroupDrafts.label = `Browser Drafts (${localDraftList.length})`;
+      for (const d of localDraftList) {
         const o = document.createElement('option');
         o.value = 'draft:' + d.id;
         o.textContent = d.title || d.id;
@@ -1345,9 +1442,9 @@
     }
 
     const knownIds = new Set([
-      ...cloudDrafts.map(c => c.id),
-      ...drafts.map(d => d.id),
-      ...officialSamples.map(s => s.id),
+      ...cloudOnlyList.map(c => c.id),
+      ...localDraftList.map(d => d.id),
+      ...officialList.map(s => s.id),
     ]);
     if (!knownIds.has(activeComic.id)) {
       const o = document.createElement('option');
@@ -1357,16 +1454,18 @@
       sel.appendChild(o);
     }
 
-    const optGroupSamples = document.createElement('optgroup');
-    optGroupSamples.label = 'Official Strips';
-    for (const s of officialSamples) {
-      const o = document.createElement('option');
-      o.value = 'sample:' + s.id;
-      o.textContent = `${s.title} (Official)`;
-      if (s.id === activeComic.id) o.selected = true;
-      optGroupSamples.appendChild(o);
+    if (officialList.length) {
+      const optGroupOfficial = document.createElement('optgroup');
+      optGroupOfficial.label = 'Official Strips';
+      for (const s of officialList) {
+        const o = document.createElement('option');
+        o.value = 'official:' + s.id;
+        o.textContent = `${s.title} (Official)`;
+        if (s.id === activeComic.id) o.selected = true;
+        optGroupOfficial.appendChild(o);
+      }
+      sel.appendChild(optGroupOfficial);
     }
-    sel.appendChild(optGroupSamples);
 
     sel.addEventListener('change', () => {
       const val = sel.value;
@@ -1376,10 +1475,11 @@
       } else if (val.startsWith('draft:')) {
         const found = drafts.find(d => d.id === val.slice(6));
         if (found) activeComic = deepClone(found);
-      } else if (val.startsWith('sample:')) {
-        const found = officialSamples.find(s => s.id === val.slice(7));
+      } else if (val.startsWith('official:')) {
+        const found = mergedOfficialList().find(s => s.id === val.slice(9));
         if (found) activeComic = deepClone(found);
       }
+      initialComicSnapshot = JSON.stringify(activeComic);
       ui.frameIdx = 0;
       ui.selectedKind = null;
       ui.selectedId = null;
@@ -1389,6 +1489,7 @@
 
     leftGrp.appendChild(makeBtn('+ New', 'btn ghost', () => {
       activeComic = blankComic();
+      initialComicSnapshot = JSON.stringify(activeComic);
       ui.frameIdx = 0;
       ui.selectedKind = null;
       ui.selectedId = null;
@@ -1418,10 +1519,16 @@
     }));
 
     if (!locked) {
-      rightGrp.appendChild(makeBtn('Save', 'btn primary', () => {
-        persistCurrentDraft();
-        if (ui.remoteEnabled && ui.authUser) saveRemoteDraft();
-        else render();
+      const editingLiveOfficial = Boolean(
+        ui.remoteEnabled && ui.authUser && ui.authUser.isOfficialPublisher && isOfficialComic(activeComic)
+      );
+      rightGrp.appendChild(makeBtn(editingLiveOfficial ? 'Save Live' : 'Save', 'btn primary', () => {
+        if (ui.remoteEnabled && ui.authUser) {
+          saveRemoteDraft();
+        } else {
+          persistCurrentDraft();
+          render();
+        }
       }));
     }
 
@@ -1652,5 +1759,6 @@
 
   window.addEventListener('econ99:auth', e => applyAuthPayload(e.detail));
   render();
+  loadPublicOfficial();
   if (window.__econ99Me) applyAuthPayload(window.__econ99Me);
 })();
