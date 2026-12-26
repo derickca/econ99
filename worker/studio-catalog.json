@@ -89,7 +89,7 @@
       "name": "Repair Bench Counter",
       "file": "comics/studio/foregrounds/repair-bench-fg.png",
       "defaultX": 50,
-      "defaultY": 82,
+      "defaultY": 96,
       "defaultScale": 0.92,
       "url": "/studio-art/studio-fg-repair-bench-fg.fd526814.png"
     },
@@ -98,7 +98,7 @@
       "name": "Round Tea Table",
       "file": "comics/studio/foregrounds/tea-table-fg.png",
       "defaultX": 50,
-      "defaultY": 84,
+      "defaultY": 95,
       "defaultScale": 0.56,
       "url": "/studio-art/studio-fg-tea-table-fg.3684aad0.png"
     }

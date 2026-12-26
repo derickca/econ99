@@ -1,9 +1,11 @@
-// Layer-by-Layer Visual HTML Comic Studio Editor for Econ99 (/studio/).
-// - Silky 60fps in-place pointer drag-and-drop for characters, foregrounds, props, bubbles & tail pointers
-// - Floating quick-action bar directly under the canvas (Flip, Front/Back, Scale, Delete)
-// - Strict Official Comic lock: only accounts with econ99 ops standing can edit official strips;
+// Layer-by-Layer Visual HTML Comic Studio Workstation for Econ99 (/studio/).
+// - Zero-scroll desktop split workstation: compact command bar, glued frame switcher,
+//   single-row quickbar, and fixed-height scrollable inspector with pinned tabs
+// - Silky 60fps in-place pointer drag-and-drop with alpha-aware click-through so
+//   transparent PNG margins (like above the Repair Bench) never block layers behind
+// - Smart non-overlapping spawns for characters, props, and speech bubbles
+// - Strict Official Comic lock: only econ99 ops publishers can edit official strips;
 //   everyone else gets a 1-click "Remix into my draft" fork
-// - Syncs auth cleanly with the global MemberSpark header Account control
 (function () {
   'use strict';
 
@@ -17,6 +19,12 @@
   const officialSamples = Array.isArray(boot.comics) ? boot.comics : [];
   const STORAGE_KEY = 'econ99_studio_drafts_v1';
   const reservedOfficialIds = new Set(officialSamples.map(c => c.id));
+
+  // Tiny reusable 1x1 offscreen canvas for pixel-accurate alpha hit testing on drag
+  const hitCanvas = document.createElement('canvas');
+  hitCanvas.width = 1;
+  hitCanvas.height = 1;
+  const hitCtx = hitCanvas.getContext('2d', { willReadFrequently: true });
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -56,18 +64,18 @@
     }
   }
 
-  function blankFrame() {
+  function blankFrame(baseFrame) {
+    const sceneId = (baseFrame && baseFrame.scene) || 'tea-lounge';
+    const sc = engine.findScene(catalog, sceneId);
+    const cam = (baseFrame && baseFrame.camera)
+      ? deepClone(baseFrame.camera)
+      : Object.assign({}, (sc && sc.defaultCamera) || { zoom: 1.0, panX: 50, panY: 52, flipX: false });
     return {
       id: uid('f'),
-      scene: 'repair-bench',
-      camera: { zoom: 1.1, panX: 50, panY: 52, flipX: false },
-      layers: [
-        { id: uid('l'), kind: 'character', char: 'nora', pose: 'front', x: 34, y: 90, scale: 1.0, flipX: false, rotation: 0, shadow: true },
-        { id: uid('l'), kind: 'character', char: 'zora', pose: 'tea-smirk', x: 68, y: 90, scale: 1.0, flipX: true, rotation: 0, shadow: true },
-      ],
-      bubbles: [
-        { id: uid('b'), speaker: 'nora', style: 'speech', text: 'Wait until you see what I found from 2026.', x: 46, y: 15, w: 56, tailX: 35, tailY: 32, beat: 1 },
-      ],
+      scene: sceneId,
+      camera: cam,
+      layers: [],
+      bubbles: [],
     };
   }
 
@@ -75,14 +83,14 @@
     return {
       version: 1,
       id: 'draft-' + Date.now().toString(36),
-      title: 'Untitled No Charge Strip',
-      subtitle: 'Work in progress',
+      title: 'Untitled Comic',
+      subtitle: '',
       author: 'Community Creator',
       status: 'draft',
       createdAt: new Date().toISOString().slice(0, 10),
       articleLink: '/explore/',
       articleNote: '',
-      frames: [blankFrame()],
+      frames: [blankFrame(null)],
     };
   }
 
@@ -94,6 +102,77 @@
     copy.status = 'draft';
     delete copy.publishedAt;
     return copy;
+  }
+
+  // Non-overlapping smart spawn positions
+  function nextCharacterX(frame) {
+    const taken = (frame.layers || []).filter(l => l.kind === 'character').map(l => l.x);
+    const slots = [32, 68, 50, 20, 80];
+    for (const sx of slots) {
+      if (!taken.some(tx => Math.abs(tx - sx) < 12)) return sx;
+    }
+    return 50;
+  }
+
+  function nextPropPos(frame) {
+    const taken = (frame.layers || []).filter(l => l.kind === 'prop');
+    const slots = [[50, 60], [34, 56], [66, 56], [42, 68], [58, 68]];
+    for (const [sx, sy] of slots) {
+      if (!taken.some(t => Math.abs(t.x - sx) < 10 && Math.abs(t.y - sy) < 10)) return { x: sx, y: sy };
+    }
+    return { x: 50, y: 60 };
+  }
+
+  function nextBubbleSlot(frame) {
+    const taken = frame.bubbles || [];
+    const slots = [
+      { x: 32, y: 14, tailX: 33, tailY: 32 },
+      { x: 68, y: 24, tailX: 67, tailY: 38 },
+      { x: 50, y: 14, tailX: 50, tailY: 32 },
+      { x: 32, y: 34, tailX: 33, tailY: 48 },
+      { x: 68, y: 36, tailX: 67, tailY: 50 },
+    ];
+    for (const s of slots) {
+      if (!taken.some(b => Math.abs(b.x - s.x) < 18 && Math.abs(b.y - s.y) < 10)) return s;
+    }
+    const n = taken.length;
+    return { x: 30 + ((n * 17) % 44), y: 14 + ((n * 9) % 28), tailX: 50, tailY: 46 };
+  }
+
+  // Pixel-accurate alpha hit test: lets clicks through transparent PNG margins hit layers behind
+  function isOpaquePixelOnLayer(layerEl, clientX, clientY) {
+    const img = layerEl.querySelector('img.comic-sprite-img');
+    if (!img) return false;
+    const rect = img.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return false;
+    if (!hitCtx || !img.complete || !img.naturalWidth || !img.naturalHeight) return true;
+    let u = (clientX - rect.left) / rect.width;
+    const v = (clientY - rect.top) / rect.height;
+    const tr = (layerEl.style.transform || '') + ' ' + (img.style.transform || '');
+    if (tr.includes('scaleX(-1)')) u = 1 - u;
+    const sx = Math.max(0, Math.min(img.naturalWidth - 1, Math.floor(u * img.naturalWidth)));
+    const sy = Math.max(0, Math.min(img.naturalHeight - 1, Math.floor(v * img.naturalHeight)));
+    try {
+      hitCtx.clearRect(0, 0, 1, 1);
+      hitCtx.drawImage(img, sx, sy, 1, 1, 0, 0, 1, 1);
+      return hitCtx.getImageData(0, 0, 1, 1).data[3] > 20;
+    } catch {
+      return true;
+    }
+  }
+
+  function pickOpaqueLayerAt(stage, clientX, clientY) {
+    const all = Array.from(stage.querySelectorAll('.comic-layer[data-layer-id]'));
+    let fallback = null;
+    for (let i = all.length - 1; i >= 0; i--) {
+      const layerEl = all[i];
+      const rect = layerEl.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) continue;
+      if (!fallback) fallback = layerEl;
+      if (isOpaquePixelOnLayer(layerEl, clientX, clientY)) return layerEl;
+    }
+    return fallback;
   }
 
   let drafts = loadLocalDrafts();
@@ -119,10 +198,12 @@
 
   const ui = {
     frameIdx: 0,
-    tab: 'layers', // 'scene' | 'layers' | 'bubbles' | 'json'
-    drawerMode: 'characters', // 'characters' | 'props'
+    tab: 'layers', // 'layers' (Cast & Props) | 'bubbles' | 'scene' | 'json'
+    drawerMode: 'characters', // 'characters' | 'props' | 'stack'
     drawerChar: 'nora',
     drawerCat: 'all', // 'all' | 'talk' | 'react' | 'action'
+    showDetails: false,
+    focusBubbleText: false,
     selectedKind: null, // 'layer' | 'bubble' | null
     selectedId: null,
     previewMode: false,
@@ -143,7 +224,7 @@
 
   function currentFrame() {
     if (!activeComic.frames || !activeComic.frames.length) {
-      activeComic.frames = [blankFrame()];
+      activeComic.frames = [blankFrame(null)];
     }
     if (ui.frameIdx >= activeComic.frames.length) ui.frameIdx = activeComic.frames.length - 1;
     if (ui.frameIdx < 0) ui.frameIdx = 0;
@@ -156,9 +237,20 @@
     if (el) el.textContent = msg;
   }
 
+  function syncDraftSelectTitle() {
+    const sel = document.getElementById('studio-draft-select');
+    if (!sel) return;
+    const opt = sel.options[sel.selectedIndex];
+    if (!opt) return;
+    const title = activeComic.title || 'Untitled Comic';
+    if (opt.value.startsWith('current:')) opt.textContent = `${title} (Unsaved)`;
+    else if (opt.value.startsWith('draft:')) opt.textContent = title;
+    else if (opt.value.startsWith('cloud:')) opt.textContent = `[${activeComic.status || 'draft'}] ${title}`;
+  }
+
   function persistCurrentDraft() {
     if (isReadOnly()) {
-      setStatus('Official strips are read-only — click "Remix into my draft" to save your own copy.');
+      setStatus('Official strips are read-only — click "Remix into my draft" first.');
       return false;
     }
     activeComic.updatedAt = new Date().toISOString();
@@ -167,8 +259,8 @@
     if (idx >= 0) drafts[idx] = copy;
     else drafts.unshift(copy);
     const ok = saveLocalDrafts(drafts);
-    if (ok) setStatus(`Saved "${activeComic.title}" locally (${drafts.length} saved).`);
-    else setStatus('Could not save to browser storage — copy JSON to keep a backup.');
+    if (ok) setStatus(`Saved "${activeComic.title}" locally.`);
+    else setStatus('Could not save to browser storage — download JSON for backup.');
     return ok;
   }
 
@@ -205,7 +297,7 @@
   async function saveRemoteDraft() {
     if (!ui.remoteEnabled || !ui.authUser) return false;
     if (isReadOnly()) {
-      setStatus('Official strips are locked. Click "Remix into my draft" to create your own editable version.');
+      setStatus('Official strips are locked — click "Remix into my draft" first.');
       return false;
     }
     setStatus('Saving to cloud studio…');
@@ -226,7 +318,7 @@
         if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
         else cloudDrafts.unshift(deepClone(activeComic));
       }
-      setStatus(`Saved "${activeComic.title}" to cloud studio (${cloudDrafts.length} cloud drafts).`);
+      setStatus(`Saved "${activeComic.title}" to cloud studio.`);
       render();
       return true;
     } catch (err) {
@@ -256,36 +348,38 @@
         const idx = cloudDrafts.findIndex(c => c.id === activeComic.id);
         if (idx >= 0) cloudDrafts[idx] = deepClone(activeComic);
       }
-      if (target === 'official') setStatus(`Published "${activeComic.title}" live to /comics/!`);
-      else if (target === 'submitted') setStatus(`Submitted "${activeComic.title}" for official review.`);
-      else setStatus(`Moved "${activeComic.title}" to "${target}".`);
+      setStatus(target === 'official'
+        ? `Published "${activeComic.title}" to Official No Charge Comics!`
+        : `Updated "${activeComic.title}" status to ${target}.`);
       render();
     } catch (err) {
       setStatus(`Publish error: ${err.message || err}`);
     }
   }
 
-  // Re-render the stage cleanly when switching frames/scenes/poses, and attach smooth 60fps drag handlers
+  // ---- Stage Render & Silky 60fps In-Place Drag-and-Drop ----
   function renderStageOnly() {
-    const stageHost = document.getElementById('studio-stage-host');
-    if (!stageHost) return;
+    const host = document.getElementById('studio-stage-host');
+    if (!host) return;
     const frame = currentFrame();
     const locked = isReadOnly();
-    engine.renderFrame(stageHost, frame, catalog, {
-      maxBeat: 99,
-      interactive: !locked,
+    const stage = engine.renderFrame(host, frame, catalog, {
+      editor: !locked,
       selectedKind: locked ? null : ui.selectedKind,
       selectedId: locked ? null : ui.selectedId,
+      maxBeat: 99,
       frameNumber: `${ui.frameIdx + 1}/${activeComic.frames.length}`,
     });
-    if (!locked) attachCanvasDrag(stageHost);
+    if (!locked && (!frame.layers || !frame.layers.length) && (!frame.bubbles || !frame.bubbles.length)) {
+      const empty = document.createElement('div');
+      empty.className = 'studio-empty-hint';
+      empty.textContent = 'Empty frame — tap a character in Cast & Props to start!';
+      stage.appendChild(empty);
+    }
+    if (!locked) wireStageDragging(stage);
   }
 
-  // Smooth 60fps in-place pointer drag — NEVER destroys the DOM during pointermove!
-  function attachCanvasDrag(stageHost) {
-    const stage = stageHost.querySelector('.comic-stage');
-    if (!stage) return;
-
+  function wireStageDragging(stage) {
     let drag = null;
 
     function pctFromEvent(e) {
@@ -336,7 +430,8 @@
         return;
       }
 
-      const layerEl = e.target.closest('[data-layer-id]');
+      // Alpha-aware click-through: picks the topmost opaque pixel so transparent margins never block characters behind
+      const layerEl = pickOpaqueLayerAt(stage, e.clientX, e.clientY);
       if (layerEl) {
         const lid = layerEl.getAttribute('data-layer-id');
         const l = (frame.layers || []).find(item => item.id === lid);
@@ -350,7 +445,7 @@
           ui.drawerMode = 'characters';
           ui.drawerChar = l.char;
         } else {
-          ui.drawerMode = 'props';
+          ui.drawerMode = 'stack';
         }
         highlightInPlace('layer', lid);
         stage.setPointerCapture(e.pointerId);
@@ -389,7 +484,6 @@
       if (!drag) return;
       if (drag.el) drag.el.classList.remove('is-dragging');
       drag = null;
-      // Sync inspector & quick bar cleanly once drag ends
       render();
     };
     stage.addEventListener('pointerup', endDrag);
@@ -431,87 +525,122 @@
     return wrap;
   }
 
-  // Quick-action bar directly below the stage for fast 1-click editing of the selected item
+  // Single-row Quick-Action Bar directly below the stage
   function buildQuickBar(frame) {
     const bar = document.createElement('div');
     bar.className = 'studio-quickbar';
-    if (isReadOnly()) return bar;
+    if (isReadOnly()) {
+      const note = document.createElement('span');
+      note.className = 'studio-quick-label';
+      note.textContent = 'Read-only official strip — click Remix above to edit.';
+      bar.appendChild(note);
+      return bar;
+    }
 
     if (ui.selectedKind === 'layer') {
       const layers = frame.layers || [];
       const idx = layers.findIndex(l => l.id === ui.selectedId);
-      if (idx < 0) return bar;
-      const sel = layers[idx];
-      const name = document.createElement('span');
-      name.className = 'studio-quick-label';
-      name.textContent = engine.resolveLayerMedia(sel, catalog).label;
-      bar.appendChild(name);
+      if (idx >= 0) {
+        const sel = layers[idx];
+        const name = document.createElement('span');
+        name.className = 'studio-quick-label';
+        name.textContent = engine.resolveLayerMedia(sel, catalog).label;
+        bar.appendChild(name);
 
-      bar.appendChild(makeBtn('Flip', 'btn ghost', () => { sel.flipX = !sel.flipX; render(); }));
-      const fwd = makeBtn('Forward ↑', 'btn ghost', () => {
-        if (idx < layers.length - 1) {
-          [layers[idx], layers[idx + 1]] = [layers[idx + 1], layers[idx]];
+        bar.appendChild(makeBtn('Flip', 'studio-qbtn', () => { sel.flipX = !sel.flipX; render(); }));
+
+        const fwd = makeBtn('↑', 'studio-qbtn', () => {
+          if (idx < layers.length - 1) {
+            [layers[idx], layers[idx + 1]] = [layers[idx + 1], layers[idx]];
+            render();
+          }
+        });
+        fwd.title = 'Bring forward';
+        fwd.setAttribute('aria-label', 'Bring layer forward');
+        fwd.disabled = idx === layers.length - 1;
+        bar.appendChild(fwd);
+
+        const back = makeBtn('↓', 'studio-qbtn', () => {
+          if (idx > 0) {
+            [layers[idx], layers[idx - 1]] = [layers[idx - 1], layers[idx]];
+            render();
+          }
+        });
+        back.title = 'Send backward';
+        back.setAttribute('aria-label', 'Send layer backward');
+        back.disabled = idx === 0;
+        bar.appendChild(back);
+
+        const smaller = makeBtn('−', 'studio-qbtn', () => {
+          sel.scale = engine.clamp(Math.round(((sel.scale == null ? 1 : sel.scale) - 0.1) * 100) / 100, 0.3, 2.0);
           render();
-        }
-      });
-      fwd.disabled = idx === layers.length - 1;
-      bar.appendChild(fwd);
+        });
+        smaller.title = 'Smaller';
+        smaller.setAttribute('aria-label', 'Shrink layer');
+        bar.appendChild(smaller);
 
-      const back = makeBtn('Back ↓', 'btn ghost', () => {
-        if (idx > 0) {
-          [layers[idx], layers[idx - 1]] = [layers[idx - 1], layers[idx]];
+        const bigger = makeBtn('+', 'studio-qbtn', () => {
+          sel.scale = engine.clamp(Math.round(((sel.scale == null ? 1 : sel.scale) + 0.1) * 100) / 100, 0.3, 2.0);
           render();
-        }
-      });
-      back.disabled = idx === 0;
-      bar.appendChild(back);
+        });
+        bigger.title = 'Larger';
+        bigger.setAttribute('aria-label', 'Enlarge layer');
+        bar.appendChild(bigger);
 
-      bar.appendChild(makeBtn('− Size', 'btn ghost', () => {
-        sel.scale = engine.clamp(Math.round(((sel.scale == null ? 1 : sel.scale) - 0.1) * 100) / 100, 0.3, 2.0);
-        render();
-      }));
-      bar.appendChild(makeBtn('+ Size', 'btn ghost', () => {
-        sel.scale = engine.clamp(Math.round(((sel.scale == null ? 1 : sel.scale) + 0.1) * 100) / 100, 0.3, 2.0);
-        render();
-      }));
-      bar.appendChild(makeBtn('Delete', 'btn ghost', () => {
-        layers.splice(idx, 1);
-        ui.selectedKind = null;
-        ui.selectedId = null;
-        render();
-      }));
-      return bar;
+        const del = makeBtn('×', 'studio-qbtn is-danger', () => {
+          layers.splice(idx, 1);
+          ui.selectedKind = null;
+          ui.selectedId = null;
+          render();
+        });
+        del.title = 'Delete layer';
+        del.setAttribute('aria-label', 'Delete layer');
+        bar.appendChild(del);
+        return bar;
+      }
     }
 
     if (ui.selectedKind === 'bubble') {
       const bubbles = frame.bubbles || [];
       const idx = bubbles.findIndex(b => b.id === ui.selectedId);
-      if (idx < 0) return bar;
-      const sel = bubbles[idx];
-      const name = document.createElement('span');
-      name.className = 'studio-quick-label';
-      name.textContent = 'Selected Bubble (drag bubble or orange tail dot)';
-      bar.appendChild(name);
-      bar.appendChild(makeBtn('− Narrower', 'btn ghost', () => {
-        sel.w = engine.clamp((sel.w == null ? 46 : sel.w) - 6, 24, 84);
-        render();
-      }));
-      bar.appendChild(makeBtn('+ Wider', 'btn ghost', () => {
-        sel.w = engine.clamp((sel.w == null ? 46 : sel.w) + 6, 24, 84);
-        render();
-      }));
-      bar.appendChild(makeBtn('Delete', 'btn ghost', () => {
-        bubbles.splice(idx, 1);
-        ui.selectedKind = null;
-        ui.selectedId = null;
-        render();
-      }));
-      return bar;
+      if (idx >= 0) {
+        const sel = bubbles[idx];
+        const name = document.createElement('span');
+        name.className = 'studio-quick-label';
+        name.textContent = 'Bubble · drag box or tail';
+        bar.appendChild(name);
+
+        const nar = makeBtn('−', 'studio-qbtn', () => {
+          sel.w = engine.clamp((sel.w == null ? 46 : sel.w) - 6, 24, 84);
+          render();
+        });
+        nar.title = 'Narrower bubble';
+        nar.setAttribute('aria-label', 'Narrower bubble');
+        const wid = makeBtn('+', 'studio-qbtn', () => {
+          sel.w = engine.clamp((sel.w == null ? 46 : sel.w) + 6, 24, 84);
+          render();
+        });
+        wid.title = 'Wider bubble';
+        wid.setAttribute('aria-label', 'Wider bubble');
+        const del = makeBtn('×', 'studio-qbtn is-danger', () => {
+          bubbles.splice(idx, 1);
+          ui.selectedKind = null;
+          ui.selectedId = null;
+          render();
+        });
+        del.title = 'Delete bubble';
+        del.setAttribute('aria-label', 'Delete bubble');
+        bar.appendChild(nar);
+        bar.appendChild(wid);
+        bar.appendChild(del);
+        return bar;
+      }
     }
 
     const tip = document.createElement('span');
+    tip.id = 'studio-status-msg';
     tip.className = 'studio-quick-label';
-    tip.textContent = 'Click & drag any character, prop, or speech bubble on the frame to move it.';
+    tip.textContent = ui.statusMsg || 'Drag any character, prop, or speech bubble directly on the frame.';
     bar.appendChild(tip);
     return bar;
   }
@@ -522,7 +651,7 @@
     const locked = isReadOnly();
 
     const h = document.createElement('h3');
-    h.textContent = '1. Pick a locked room set';
+    h.textContent = 'Room Set';
     box.appendChild(h);
 
     const grid = document.createElement('div');
@@ -536,10 +665,11 @@
       img.src = s.url;
       img.alt = s.name;
       const cap = document.createElement('span');
-      cap.textContent = s.name;
+      cap.textContent = s.name.replace(/\s*\([^)]*\)/, '');
       card.appendChild(img);
       card.appendChild(cap);
       card.addEventListener('click', () => {
+        if (frame.scene === s.id) return; // Don't wipe custom Zoom/Pan if already on this room!
         frame.scene = s.id;
         frame.camera = Object.assign({}, s.defaultCamera || { zoom: 1, panX: 50, panY: 50, flipX: false });
         render();
@@ -549,7 +679,7 @@
     box.appendChild(grid);
 
     const camH = document.createElement('h3');
-    camH.textContent = '2. Camera zoom, pan & orientation';
+    camH.textContent = 'Camera';
     box.appendChild(camH);
 
     const cam = engine.getCamera(frame, engine.findScene(catalog, frame.scene));
@@ -559,18 +689,22 @@
       frame.camera.zoom = v;
       renderStageOnly();
     }));
-    box.appendChild(makeRangeRow('Pan Left / Right', 0, 100, 1, cam.panX, '%', v => {
+
+    const panRow = document.createElement('div');
+    panRow.className = 'studio-two-col';
+    panRow.appendChild(makeRangeRow('Pan X', 0, 100, 1, cam.panX, '%', v => {
       frame.camera.panX = v;
       renderStageOnly();
     }));
-    box.appendChild(makeRangeRow('Pan Up / Down', 0, 100, 1, cam.panY, '%', v => {
+    panRow.appendChild(makeRangeRow('Pan Y', 0, 100, 1, cam.panY, '%', v => {
       frame.camera.panY = v;
       renderStageOnly();
     }));
+    box.appendChild(panRow);
 
     const camBtns = document.createElement('div');
     camBtns.className = 'studio-btn-row';
-    const flipBtn = makeBtn(cam.flipX ? 'Background Flipped: On' : 'Flip Background', 'btn ghost', () => {
+    const flipBtn = makeBtn(cam.flipX ? 'Room Flipped' : 'Flip Room', 'btn ghost', () => {
       frame.camera.flipX = !frame.camera.flipX;
       render();
     });
@@ -594,21 +728,24 @@
     const layers = frame.layers || [];
     const sel = ui.selectedKind === 'layer' ? layers.find(l => l.id === ui.selectedId) : null;
 
-    // 1. Visual Asset Drawer Mode Switch (Characters | Props & Furniture)
+    // 3-Way Sub-Switch: Cast | Props | Layers (N) — keeps every view compact & zero-scroll!
     const modeBar = document.createElement('div');
     modeBar.className = 'studio-drawer-switch';
-    modeBar.appendChild(makeBtn('Characters & Poses', 'studio-tab-btn' + (ui.drawerMode === 'characters' ? ' is-active' : ''), () => {
+    modeBar.appendChild(makeBtn('Cast', 'studio-tab-btn' + (ui.drawerMode === 'characters' ? ' is-active' : ''), () => {
       ui.drawerMode = 'characters';
       render();
     }));
-    modeBar.appendChild(makeBtn('Props & Furniture', 'studio-tab-btn' + (ui.drawerMode === 'props' ? ' is-active' : ''), () => {
+    modeBar.appendChild(makeBtn('Props', 'studio-tab-btn' + (ui.drawerMode === 'props' ? ' is-active' : ''), () => {
       ui.drawerMode = 'props';
+      render();
+    }));
+    modeBar.appendChild(makeBtn(`Layers (${layers.length})`, 'studio-tab-btn' + (ui.drawerMode === 'stack' ? ' is-active' : ''), () => {
+      ui.drawerMode = 'stack';
       render();
     }));
     box.appendChild(modeBar);
 
     if (ui.drawerMode === 'characters') {
-      // 4 Character Avatar Tabs
       const charTabs = document.createElement('div');
       charTabs.className = 'studio-char-tabs';
       for (const c of catalog.characters) {
@@ -635,41 +772,32 @@
 
       const activeChar = engine.findCharacter(catalog, ui.drawerChar) || catalog.characters[0];
 
-      // Category Filter Chips (All | Talk | React | Action)
-      const cats = [
-        ['all', 'All'],
-        ['talk', 'Talk'],
-        ['react', 'React'],
-        ['action', 'Hold & Action'],
-      ];
       const catRow = document.createElement('div');
       catRow.className = 'studio-cat-chips';
-      for (const [cid, label] of cats) {
-        const cb = makeBtn(label, 'studio-cat-chip' + (ui.drawerCat === cid ? ' is-active' : ''), () => {
+      for (const [cid, label] of [['all', 'All'], ['talk', 'Talk'], ['react', 'React'], ['action', 'Hold']]) {
+        catRow.appendChild(makeBtn(label, 'studio-cat-chip' + (ui.drawerCat === cid ? ' is-active' : ''), () => {
           ui.drawerCat = cid;
           render();
-        });
-        catRow.appendChild(cb);
+        }));
       }
       box.appendChild(catRow);
 
-      // Context hint: swap selected character's pose OR add new character
       const isSwapping = Boolean(sel && sel.kind === 'character' && sel.char === activeChar.id);
       const hintRow = document.createElement('div');
       hintRow.className = 'studio-drawer-hint';
       const hintText = document.createElement('span');
       hintText.textContent = isSwapping
-        ? `Tap any pose to update ${activeChar.name} on the frame:`
-        : `Tap any pose to add ${activeChar.name} to the frame:`;
+        ? `Tap a pose to update ${activeChar.name}:`
+        : `Tap a pose to add ${activeChar.name}:`;
       hintRow.appendChild(hintText);
       if (isSwapping) {
-        const addNew = makeBtn(`+ Add another ${activeChar.name}`, 'btn ghost', () => {
+        const addNew = makeBtn(`+ Second ${activeChar.name}`, 'studio-qbtn', () => {
           const layer = {
             id: uid('l'),
             kind: 'character',
             char: activeChar.id,
             pose: activeChar.poses[0].id,
-            x: 50,
+            x: nextCharacterX(frame),
             y: 90,
             scale: 1.0,
             flipX: false,
@@ -686,7 +814,6 @@
       }
       box.appendChild(hintRow);
 
-      // 3-Column Visual Pose Thumbnail Grid
       const poses = activeChar.poses.filter(p => ui.drawerCat === 'all' || (p.category || 'talk') === ui.drawerCat);
       const grid = document.createElement('div');
       grid.className = 'studio-sprite-grid';
@@ -701,7 +828,6 @@
         const img = document.createElement('img');
         img.src = p.url;
         img.alt = `${activeChar.name} — ${p.label}`;
-        img.loading = 'lazy';
         thumb.appendChild(img);
         const cap = document.createElement('span');
         cap.textContent = p.label;
@@ -712,15 +838,16 @@
             sel.pose = p.id;
             render();
           } else {
+            const xPos = nextCharacterX(frame);
             const layer = {
               id: uid('l'),
               kind: 'character',
               char: activeChar.id,
               pose: p.id,
-              x: 50,
+              x: xPos,
               y: 90,
               scale: 1.0,
-              flipX: false,
+              flipX: xPos > 55, // Auto-face inward toward the center!
               rotation: 0,
               shadow: true,
             };
@@ -733,10 +860,12 @@
         grid.appendChild(card);
       }
       box.appendChild(grid);
-    } else {
-      // Props & Movable Foreground Furniture Visual Thumbnail Grid
+      return box;
+    }
+
+    if (ui.drawerMode === 'props') {
       const fgH = document.createElement('h3');
-      fgH.textContent = 'Movable Foreground Furniture';
+      fgH.textContent = 'Movable Furniture';
       box.appendChild(fgH);
       const fgGrid = document.createElement('div');
       fgGrid.className = 'studio-sprite-grid';
@@ -750,7 +879,6 @@
         const img = document.createElement('img');
         img.src = f.url;
         img.alt = f.name;
-        img.loading = 'lazy';
         thumb.appendChild(img);
         const cap = document.createElement('span');
         cap.textContent = f.name;
@@ -762,8 +890,8 @@
             kind: 'foreground',
             asset: f.id,
             x: f.defaultX || 50,
-            y: f.defaultY || 92,
-            scale: f.defaultScale || 0.85,
+            y: f.defaultY || 94,
+            scale: f.defaultScale || 0.9,
             flipX: false,
             rotation: 0,
             shadow: false,
@@ -792,19 +920,19 @@
         const img = document.createElement('img');
         img.src = p.url;
         img.alt = p.name;
-        img.loading = 'lazy';
         thumb.appendChild(img);
         const cap = document.createElement('span');
         cap.textContent = p.name;
         card.appendChild(thumb);
         card.appendChild(cap);
         card.addEventListener('click', () => {
+          const pos = nextPropPos(frame);
           const layer = {
             id: uid('l'),
             kind: 'prop',
             asset: p.id,
-            x: 50,
-            y: 62,
+            x: pos.x,
+            y: pos.y,
             scale: 1.0,
             flipX: false,
             rotation: 0,
@@ -818,9 +946,10 @@
         prGrid.appendChild(card);
       }
       box.appendChild(prGrid);
+      return box;
     }
 
-    // 2. Selected Layer Fine Controls (Scale, Rotate, Flip, Shadow)
+    // Sub-mode: 'stack' — Ordered Layer Stack + Selected Layer Fine Controls
     if (sel) {
       const insp = document.createElement('div');
       insp.className = 'studio-inspector-box';
@@ -828,43 +957,52 @@
       ih.textContent = `Adjust: ${engine.resolveLayerMedia(sel, catalog).label}`;
       insp.appendChild(ih);
 
-      insp.appendChild(makeRangeRow('Scale', 0.3, 2.0, 0.05, sel.scale == null ? 1 : sel.scale, '×', v => {
+      const sliders = document.createElement('div');
+      sliders.className = 'studio-two-col';
+      sliders.appendChild(makeRangeRow('Scale', 0.3, 2.0, 0.05, sel.scale == null ? 1 : sel.scale, '×', v => {
         sel.scale = v;
         renderStageOnly();
       }));
-      insp.appendChild(makeRangeRow('Rotate', -45, 45, 1, sel.rotation || 0, '°', v => {
+      sliders.appendChild(makeRangeRow('Rotate', -45, 45, 1, sel.rotation || 0, '°', v => {
         sel.rotation = v;
         renderStageOnly();
       }));
+      insp.appendChild(sliders);
 
       const toggles = document.createElement('div');
       toggles.className = 'studio-btn-row';
-      const fl = makeBtn(sel.flipX ? 'Facing: Flipped' : 'Flip Horizontal', 'btn ghost', () => {
+      const fl = makeBtn(sel.flipX ? 'Flipped' : 'Flip', 'btn ghost', () => {
         sel.flipX = !sel.flipX;
         render();
       });
       fl.disabled = locked;
-      const sh = makeBtn(sel.shadow ? 'Floor Shadow: On' : 'Floor Shadow: Off', 'btn ghost', () => {
+      const sh = makeBtn(sel.shadow ? 'Shadow: On' : 'Shadow: Off', 'btn ghost', () => {
         sel.shadow = !sel.shadow;
         render();
       });
       sh.disabled = locked;
       toggles.appendChild(fl);
       toggles.appendChild(sh);
+      if (sel.kind === 'character') {
+        toggles.appendChild(makeBtn('Change Pose', 'btn ghost', () => {
+          ui.drawerMode = 'characters';
+          ui.drawerChar = sel.char;
+          render();
+        }));
+      }
       insp.appendChild(toggles);
       box.appendChild(insp);
     }
 
-    // 3. Layer Stack (with mini sprite thumbnails)
     const stH = document.createElement('h3');
-    stH.textContent = 'Layer Stack (top renders in front)';
+    stH.textContent = 'Order (top renders in front)';
     box.appendChild(stH);
 
     const stack = document.createElement('div');
     stack.className = 'studio-layer-list';
     if (!layers.length) {
       const p = document.createElement('p');
-      p.textContent = 'No layers in this frame yet.';
+      p.textContent = 'No layers yet — switch to Cast or Props to add some.';
       stack.appendChild(p);
     }
     for (let i = layers.length - 1; i >= 0; i--) {
@@ -886,10 +1024,6 @@
       const pick = makeBtn(media.label, 'studio-layer-pick', () => {
         ui.selectedKind = 'layer';
         ui.selectedId = l.id;
-        if (l.kind === 'character' && l.char) {
-          ui.drawerMode = 'characters';
-          ui.drawerChar = l.char;
-        }
         render();
       });
       row.appendChild(pick);
@@ -926,7 +1060,6 @@
       stack.appendChild(row);
     }
     box.appendChild(stack);
-
     return box;
   }
 
@@ -938,18 +1071,42 @@
     const addRow = document.createElement('div');
     addRow.className = 'studio-btn-row';
     const addSp = makeBtn('+ Speech Bubble', 'btn primary', () => {
-      const b = { id: uid('b'), speaker: 'nora', style: 'speech', text: 'New dialogue line.', x: 50, y: 18, w: 48, tailX: 42, tailY: 36, beat: (frame.bubbles.length || 0) + 1 };
+      const slot = nextBubbleSlot(frame);
+      const b = {
+        id: uid('b'),
+        speaker: 'nora',
+        style: 'speech',
+        text: 'Type dialogue here...',
+        x: slot.x,
+        y: slot.y,
+        w: 44,
+        tailX: slot.tailX,
+        tailY: slot.tailY,
+        beat: (frame.bubbles.length || 0) + 1,
+      };
       frame.bubbles.push(b);
       ui.selectedKind = 'bubble';
       ui.selectedId = b.id;
+      ui.focusBubbleText = true;
       render();
     });
     addSp.disabled = locked;
-    const addCap = makeBtn('+ Caption Box', 'btn ghost', () => {
-      const b = { id: uid('b'), speaker: 'narrator', style: 'caption', text: 'Meanwhile, back in 2026...', x: 50, y: 10, w: 56, beat: 1 };
+
+    const addCap = makeBtn('+ Caption', 'btn ghost', () => {
+      const b = {
+        id: uid('b'),
+        speaker: 'narrator',
+        style: 'caption',
+        text: 'Meanwhile, back in 2026...',
+        x: 50,
+        y: 9,
+        w: 56,
+        beat: 1,
+      };
       frame.bubbles.push(b);
       ui.selectedKind = 'bubble';
       ui.selectedId = b.id;
+      ui.focusBubbleText = true;
       render();
     });
     addCap.disabled = locked;
@@ -959,14 +1116,20 @@
 
     const list = document.createElement('div');
     list.className = 'studio-layer-list';
+    if (!(frame.bubbles || []).length) {
+      const p = document.createElement('p');
+      p.textContent = 'No speech bubbles in this frame yet.';
+      list.appendChild(p);
+    }
     (frame.bubbles || []).forEach((b, idx) => {
       const row = document.createElement('div');
       row.className = 'studio-layer-row' + (ui.selectedKind === 'bubble' && ui.selectedId === b.id ? ' is-active' : '');
-      const pick = makeBtn(`B${b.beat || 1}: ${b.text.slice(0, 28)}`, 'studio-layer-pick', () => {
+      const pick = makeBtn(`B${b.beat || 1}: ${(b.text || '').slice(0, 30)}`, 'studio-layer-pick', () => {
         ui.selectedKind = 'bubble';
         ui.selectedId = b.id;
         render();
       });
+      pick.setAttribute('data-bubble-row', b.id);
       const del = makeBtn('×', 'studio-mini-btn', () => {
         frame.bubbles.splice(idx, 1);
         if (ui.selectedId === b.id) { ui.selectedKind = null; ui.selectedId = null; }
@@ -983,20 +1146,20 @@
     if (sel) {
       const insp = document.createElement('div');
       insp.className = 'studio-inspector-box';
-      const ih = document.createElement('h4');
-      ih.textContent = 'Edit Speech Bubble';
-      insp.appendChild(ih);
 
       const taLabel = document.createElement('label');
       taLabel.className = 'studio-field';
-      taLabel.textContent = 'Bubble text';
+      taLabel.textContent = 'Dialogue text';
       const ta = document.createElement('textarea');
+      ta.id = 'studio-bubble-textarea';
       ta.rows = 2;
       ta.className = 'studio-input';
       ta.disabled = locked;
       ta.value = sel.text || '';
       ta.addEventListener('input', () => {
         sel.text = ta.value;
+        const rowBtn = list.querySelector(`[data-bubble-row="${CSS.escape(sel.id)}"]`);
+        if (rowBtn) rowBtn.textContent = `B${sel.beat || 1}: ${(sel.text || '').slice(0, 30)}`;
         const stage = document.querySelector('#studio-stage-host .comic-stage');
         const txt = stage && stage.querySelector(`.comic-bubble[data-bubble-id="${CSS.escape(sel.id)}"] .comic-bubble-text`);
         if (txt) {
@@ -1055,13 +1218,16 @@
       selRow.appendChild(stLab);
       insp.appendChild(selRow);
 
-      insp.appendChild(makeRangeRow('Bubble Width', 24, 84, 2, sel.w == null ? 46 : sel.w, '%', v => {
+      const sliders = document.createElement('div');
+      sliders.className = 'studio-two-col';
+      sliders.appendChild(makeRangeRow('Width', 24, 84, 2, sel.w == null ? 46 : sel.w, '%', v => {
         sel.w = v;
         renderStageOnly();
       }));
-      insp.appendChild(makeRangeRow('Reveal Beat (for Frame Player)', 1, 4, 1, sel.beat == null ? 1 : sel.beat, '', v => {
+      sliders.appendChild(makeRangeRow('Reveal Beat', 1, 4, 1, sel.beat == null ? 1 : sel.beat, '', v => {
         sel.beat = v;
       }));
+      insp.appendChild(sliders);
 
       box.appendChild(insp);
     }
@@ -1075,11 +1241,11 @@
     const locked = isReadOnly();
 
     const p = document.createElement('p');
-    p.innerHTML = 'Copy this JSON to collaborate with an AI agent, or paste an AI-generated comic JSON here. Agents with a MemberSpark key can read <a href="/api/studio/directions">/api/studio/directions</a> and <a href="/api/studio/catalog">/api/studio/catalog</a>.';
+    p.textContent = 'Open-source comic JSON for AI agents or backups. Paste JSON to load it onto the canvas.';
     box.appendChild(p);
 
     const ta = document.createElement('textarea');
-    ta.rows = 14;
+    ta.rows = 12;
     ta.className = 'studio-input studio-mono';
     ta.readOnly = locked;
     ta.value = JSON.stringify(activeComic, null, 2);
@@ -1087,7 +1253,7 @@
 
     const btns = document.createElement('div');
     btns.className = 'studio-btn-row';
-    const applyBtn = makeBtn('Apply JSON to Canvas', 'btn primary', () => {
+    const applyBtn = makeBtn('Apply JSON', 'btn primary', () => {
       try {
         const parsed = JSON.parse(ta.value);
         if (!parsed || !Array.isArray(parsed.frames) || !parsed.frames.length) {
@@ -1112,7 +1278,7 @@
         await navigator.clipboard.writeText(JSON.stringify(activeComic, null, 2));
         setStatus('Copied comic JSON to clipboard.');
       } catch (err) {
-        setStatus(`Clipboard blocked — select and copy from the box above (${err.message}).`);
+        setStatus(`Clipboard blocked — copy from the box above (${err.message}).`);
       }
     }));
     btns.appendChild(makeBtn('Download .json', 'btn ghost', () => {
@@ -1135,33 +1301,20 @@
     const locked = isReadOnly();
     root.innerHTML = '';
 
-    // 1. Official Comic Read-Only Lock Banner (for non-official accounts viewing official strips)
-    if (locked) {
-      const banner = document.createElement('div');
-      banner.className = 'studio-lock-banner';
-      const txt = document.createElement('p');
-      txt.innerHTML = '<strong>Official No Charge strip (read-only).</strong> Only official publishers can edit published strips directly — remix it to make your own editable draft.';
-      const remixBtn = makeBtn('Remix into my draft', 'btn primary', () => {
-        activeComic = forkAsRemix(activeComic);
-        ui.frameIdx = 0;
-        ui.selectedKind = null;
-        ui.selectedId = null;
-        setStatus(`Created your editable remix "${activeComic.title}".`);
-        render();
-      });
-      banner.appendChild(txt);
-      banner.appendChild(remixBtn);
-      root.appendChild(banner);
-    }
-
-    // 2. Top Toolbar: Draft Picker + Actions (auth lives cleanly in the global MemberSpark header!)
+    // 1. Slim 1-Row Command Bar (Title + Strip Picker + Actions — keeps canvas immediately above the fold!)
     const topBar = document.createElement('div');
     topBar.className = 'studio-topbar';
 
     const leftGrp = document.createElement('div');
-    leftGrp.className = 'studio-btn-row';
+    leftGrp.className = 'studio-top-left';
+
+    const h1 = document.createElement('h1');
+    h1.className = 'studio-h1';
+    h1.textContent = 'Comic Studio';
+    leftGrp.appendChild(h1);
 
     const sel = document.createElement('select');
+    sel.id = 'studio-draft-select';
     sel.className = 'studio-input studio-draft-select';
     sel.setAttribute('aria-label', 'Switch draft or official comic');
 
@@ -1199,13 +1352,13 @@
     if (!knownIds.has(activeComic.id)) {
       const o = document.createElement('option');
       o.value = 'current:' + activeComic.id;
-      o.textContent = `${activeComic.title || 'Untitled'} (Unsaved)`;
+      o.textContent = `${activeComic.title || 'Untitled Comic'} (Unsaved)`;
       o.selected = true;
       sel.appendChild(o);
     }
 
     const optGroupSamples = document.createElement('optgroup');
-    optGroupSamples.label = 'Official No Charge Strips';
+    optGroupSamples.label = 'Official Strips';
     for (const s of officialSamples) {
       const o = document.createElement('option');
       o.value = 'sample:' + s.id;
@@ -1234,37 +1387,47 @@
     });
     leftGrp.appendChild(sel);
 
-    leftGrp.appendChild(makeBtn('+ New Strip', 'btn ghost', () => {
+    leftGrp.appendChild(makeBtn('+ New', 'btn ghost', () => {
       activeComic = blankComic();
       ui.frameIdx = 0;
       ui.selectedKind = null;
       ui.selectedId = null;
-      setStatus('Started a new blank comic strip.');
+      ui.showDetails = true;
+      ui.tab = 'layers';
+      ui.drawerMode = 'characters';
+      setStatus('New empty strip ready — add a character or bubble!');
       render();
     }));
+
+    const detBtn = makeBtn(ui.showDetails ? 'Title ▴' : 'Title ▾', 'btn ghost', () => {
+      ui.showDetails = !ui.showDetails;
+      render();
+    });
+    detBtn.setAttribute('aria-expanded', ui.showDetails ? 'true' : 'false');
+    leftGrp.appendChild(detBtn);
 
     topBar.appendChild(leftGrp);
 
     const rightGrp = document.createElement('div');
     rightGrp.className = 'studio-btn-row';
 
-    rightGrp.appendChild(makeBtn(ui.previewMode ? 'Back to Editor' : 'Preview Player', 'btn ghost', () => {
+    rightGrp.appendChild(makeBtn(ui.previewMode ? 'Edit' : 'Preview', 'btn ghost', () => {
       ui.previewMode = !ui.previewMode;
       ui.previewFrameIdx = 0;
       render();
     }));
 
     if (!locked) {
-      rightGrp.appendChild(makeBtn('Save Draft', 'btn primary', () => {
+      rightGrp.appendChild(makeBtn('Save', 'btn primary', () => {
         persistCurrentDraft();
         if (ui.remoteEnabled && ui.authUser) saveRemoteDraft();
         else render();
       }));
     }
 
-    const pngBtn = makeBtn('Download PNG', 'btn ghost', async () => {
+    const pngBtn = makeBtn('PNG', 'btn ghost', async () => {
       pngBtn.disabled = true;
-      pngBtn.textContent = 'Rendering…';
+      pngBtn.textContent = '…';
       try {
         const blob = await engine.exportStripPng(activeComic, catalog, { layout: 'row' });
         const url = URL.createObjectURL(blob);
@@ -1280,7 +1443,7 @@
         setStatus(`PNG export failed: ${err.message}`);
       } finally {
         pngBtn.disabled = false;
-        pngBtn.textContent = 'Download PNG';
+        pngBtn.textContent = 'PNG';
       }
     });
     rightGrp.appendChild(pngBtn);
@@ -1289,35 +1452,78 @@
       if (ui.authUser.isOfficialPublisher) {
         const pill = document.createElement('span');
         pill.className = 'studio-official-pill';
-        pill.textContent = 'Official Publisher';
+        pill.textContent = 'Official';
         rightGrp.appendChild(pill);
         if (activeComic.status !== 'official') {
-          rightGrp.appendChild(makeBtn('Publish to Official', 'btn primary', () => publishComic('official')));
+          rightGrp.appendChild(makeBtn('Publish', 'btn primary', () => publishComic('official')));
         } else {
-          rightGrp.appendChild(makeBtn('Unpublish to Draft', 'btn ghost', () => publishComic('draft')));
+          rightGrp.appendChild(makeBtn('Unpublish', 'btn ghost', () => publishComic('draft')));
         }
       } else {
-        rightGrp.appendChild(makeBtn('Submit for Official', 'btn ghost', () => publishComic('submitted')));
+        rightGrp.appendChild(makeBtn('Submit', 'btn ghost', () => publishComic('submitted')));
       }
     }
 
     topBar.appendChild(rightGrp);
     root.appendChild(topBar);
 
-    const statusLine = document.createElement('p');
-    statusLine.id = 'studio-status-msg';
-    statusLine.className = 'studio-status';
-    statusLine.textContent = ui.statusMsg || (locked
-      ? 'Viewing an official strip in read-only mode.'
-      : 'Click and drag characters, props, bubbles, or the orange tail pointer directly on the frame.');
-    root.appendChild(statusLine);
+    // 2. Slim 1-Row Official Read-Only Lock Banner (only when viewing an official strip as non-publisher)
+    if (locked) {
+      const banner = document.createElement('div');
+      banner.className = 'studio-lock-banner';
+      const txt = document.createElement('p');
+      txt.innerHTML = '<strong>Official strip (read-only).</strong> Remix it to create your own editable draft.';
+      const remixBtn = makeBtn('Remix into my draft', 'btn primary', () => {
+        activeComic = forkAsRemix(activeComic);
+        ui.frameIdx = 0;
+        ui.selectedKind = null;
+        ui.selectedId = null;
+        setStatus(`Editing remix "${activeComic.title}".`);
+        render();
+      });
+      banner.appendChild(txt);
+      banner.appendChild(remixBtn);
+      root.appendChild(banner);
+    }
 
+    // 3. Optional Collapsible Title & Subtitle Drawer (hidden by default so canvas sits high above the fold!)
+    if (ui.showDetails) {
+      const meta = document.createElement('div');
+      meta.className = 'studio-meta-drawer';
+
+      const tInput = document.createElement('input');
+      tInput.type = 'text';
+      tInput.className = 'studio-input';
+      tInput.placeholder = 'Comic title';
+      tInput.setAttribute('aria-label', 'Comic title');
+      tInput.readOnly = locked;
+      tInput.value = activeComic.title || '';
+      tInput.addEventListener('input', () => {
+        activeComic.title = tInput.value;
+        syncDraftSelectTitle();
+      });
+
+      const sInput = document.createElement('input');
+      sInput.type = 'text';
+      sInput.className = 'studio-input';
+      sInput.placeholder = 'Short subtitle or premise';
+      sInput.setAttribute('aria-label', 'Comic subtitle');
+      sInput.readOnly = locked;
+      sInput.value = activeComic.subtitle || '';
+      sInput.addEventListener('input', () => { activeComic.subtitle = sInput.value; });
+
+      meta.appendChild(tInput);
+      meta.appendChild(sInput);
+      root.appendChild(meta);
+    }
+
+    // Compact Preview Player (fits 100% inside 1280x800 without scrolling)
     if (ui.previewMode) {
       const deck = document.createElement('div');
       deck.className = 'comic-player-deck';
       const f = activeComic.frames[ui.previewFrameIdx] || activeComic.frames[0];
       const vp = document.createElement('div');
-      vp.className = 'comic-player-viewport';
+      vp.className = 'studio-preview-viewport';
       engine.renderFrame(vp, f, catalog, {
         maxBeat: 99,
         frameNumber: `${ui.previewFrameIdx + 1}/${activeComic.frames.length}`,
@@ -1326,103 +1532,94 @@
 
       const nav = document.createElement('div');
       nav.className = 'comic-player-nav';
-      const prev = makeBtn('← Previous', 'btn ghost', () => {
+      const prev = makeBtn('← Prev', 'btn ghost', () => {
         if (ui.previewFrameIdx > 0) { ui.previewFrameIdx--; render(); }
       });
       prev.disabled = ui.previewFrameIdx === 0;
-      const next = makeBtn('Next Frame →', 'btn primary', () => {
+      const counter = document.createElement('span');
+      counter.className = 'studio-status-toast';
+      counter.textContent = `Frame ${ui.previewFrameIdx + 1} of ${activeComic.frames.length}`;
+      const next = makeBtn('Next →', 'btn primary', () => {
         if (ui.previewFrameIdx < activeComic.frames.length - 1) { ui.previewFrameIdx++; render(); }
         else { ui.previewFrameIdx = 0; render(); }
       });
       nav.appendChild(prev);
+      nav.appendChild(counter);
       nav.appendChild(next);
       deck.appendChild(nav);
       root.appendChild(deck);
       return;
     }
 
-    // 3. Comic Metadata Row
-    const meta = document.createElement('div');
-    meta.className = 'studio-meta-row';
-    const tInput = document.createElement('input');
-    tInput.type = 'text';
-    tInput.className = 'studio-input';
-    tInput.placeholder = 'Comic title';
-    tInput.setAttribute('aria-label', 'Comic title');
-    tInput.readOnly = locked;
-    tInput.value = activeComic.title || '';
-    tInput.addEventListener('input', () => { activeComic.title = tInput.value; });
+    // 4. Viewport-Fitting Split Workstation
+    const work = document.createElement('div');
+    work.className = 'studio-workspace';
 
-    const sInput = document.createElement('input');
-    sInput.type = 'text';
-    sInput.className = 'studio-input';
-    sInput.placeholder = 'Short subtitle or premise';
-    sInput.setAttribute('aria-label', 'Comic subtitle');
-    sInput.readOnly = locked;
-    sInput.value = activeComic.subtitle || '';
-    sInput.addEventListener('input', () => { activeComic.subtitle = sInput.value; });
+    // Left Column: Glued Frame Bar + Square Stage + Single-Row Quick Bar
+    const stageCol = document.createElement('div');
+    stageCol.className = 'studio-stage-col';
 
-    meta.appendChild(tInput);
-    meta.appendChild(sInput);
-    root.appendChild(meta);
-
-    // 4. Frame Switcher Strip
     const frameBar = document.createElement('div');
     frameBar.className = 'studio-frame-bar';
     activeComic.frames.forEach((f, idx) => {
-      const btn = makeBtn(`Frame ${idx + 1}`, 'comic-picker-pill' + (idx === ui.frameIdx ? ' is-active' : ''), () => {
+      const pill = makeBtn(String(idx + 1), 'studio-frame-pill' + (idx === ui.frameIdx ? ' is-active' : ''), () => {
         ui.frameIdx = idx;
         ui.selectedKind = null;
         ui.selectedId = null;
         render();
       });
-      frameBar.appendChild(btn);
+      pill.setAttribute('aria-label', `Frame ${idx + 1}`);
+      frameBar.appendChild(pill);
     });
     if (!locked) {
-      frameBar.appendChild(makeBtn('+ Frame', 'btn ghost', () => {
-        activeComic.frames.push(blankFrame());
+      const fActs = document.createElement('div');
+      fActs.className = 'studio-frame-actions';
+      fActs.appendChild(makeBtn('+ Frame', 'studio-qbtn', () => {
+        activeComic.frames.push(blankFrame(frame));
         ui.frameIdx = activeComic.frames.length - 1;
         ui.selectedKind = null;
         ui.selectedId = null;
+        setStatus(`Added empty Frame ${activeComic.frames.length}.`);
         render();
       }));
-      frameBar.appendChild(makeBtn('Duplicate Frame', 'btn ghost', () => {
+      fActs.appendChild(makeBtn('Dup', 'studio-qbtn', () => {
         const clone = deepClone(frame);
         clone.id = uid('f');
         activeComic.frames.splice(ui.frameIdx + 1, 0, clone);
         ui.frameIdx += 1;
+        setStatus(`Duplicated into Frame ${ui.frameIdx + 1}.`);
         render();
       }));
       if (activeComic.frames.length > 1) {
-        frameBar.appendChild(makeBtn('Delete Frame', 'btn ghost', () => {
+        const delF = makeBtn('×', 'studio-qbtn is-danger', () => {
           activeComic.frames.splice(ui.frameIdx, 1);
           ui.frameIdx = Math.max(0, ui.frameIdx - 1);
           ui.selectedKind = null;
           ui.selectedId = null;
           render();
-        }));
+        });
+        delF.title = 'Delete current frame';
+        delF.setAttribute('aria-label', 'Delete frame');
+        fActs.appendChild(delF);
       }
+      frameBar.appendChild(fActs);
     }
-    root.appendChild(frameBar);
+    stageCol.appendChild(frameBar);
 
-    // 5. Main Split Workspace
-    const work = document.createElement('div');
-    work.className = 'studio-workspace';
-
-    const stageCol = document.createElement('div');
-    stageCol.className = 'studio-stage-col';
     const stageHost = document.createElement('div');
     stageHost.id = 'studio-stage-host';
+    stageHost.className = 'studio-stage-box';
     stageCol.appendChild(stageHost);
     stageCol.appendChild(buildQuickBar(frame));
     work.appendChild(stageCol);
 
+    // Right Column: Fixed-Height Independent-Scroll Inspector with Pinned Tabs
     const panel = document.createElement('div');
     panel.className = 'studio-inspector-col';
 
     const tabs = document.createElement('div');
     tabs.className = 'studio-tabs';
-    for (const [tid, label] of [['scene', 'Scene & Camera'], ['layers', 'Layers'], ['bubbles', 'Bubbles'], ['json', 'JSON / AI']]) {
+    for (const [tid, label] of [['layers', 'Cast & Props'], ['bubbles', 'Bubbles'], ['scene', 'Scene'], ['json', 'JSON']]) {
       tabs.appendChild(makeBtn(label, 'studio-tab-btn' + (ui.tab === tid ? ' is-active' : ''), () => {
         ui.tab = tid;
         render();
@@ -1430,15 +1627,27 @@
     }
     panel.appendChild(tabs);
 
-    if (ui.tab === 'scene') panel.appendChild(buildSceneTab(frame));
-    else if (ui.tab === 'layers') panel.appendChild(buildLayersTab(frame));
-    else if (ui.tab === 'bubbles') panel.appendChild(buildBubblesTab(frame));
-    else panel.appendChild(buildJsonTab());
+    const scrollBody = document.createElement('div');
+    scrollBody.className = 'studio-pane-scroll';
+    if (ui.tab === 'scene') scrollBody.appendChild(buildSceneTab(frame));
+    else if (ui.tab === 'layers') scrollBody.appendChild(buildLayersTab(frame));
+    else if (ui.tab === 'bubbles') scrollBody.appendChild(buildBubblesTab(frame));
+    else scrollBody.appendChild(buildJsonTab());
+    panel.appendChild(scrollBody);
 
     work.appendChild(panel);
     root.appendChild(work);
 
     renderStageOnly();
+
+    if (ui.focusBubbleText) {
+      ui.focusBubbleText = false;
+      const ta = document.getElementById('studio-bubble-textarea');
+      if (ta) {
+        ta.focus();
+        ta.select();
+      }
+    }
   }
 
   window.addEventListener('econ99:auth', e => applyAuthPayload(e.detail));

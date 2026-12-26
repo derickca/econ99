@@ -244,7 +244,7 @@ function shapeLegendHtml({ includeBaseline = false } = {}) {
   </div>`;
 }
 
-function layout({ title, desc, url, body, current, noindex = false, script = null, scripts = null }) {
+function layout({ title, desc, url, body, current, noindex = false, script = null, scripts = null, wrapClass = '' }) {
   const safeTitle = shortTitle(title, 30);
   const safeDesc = shortDesc(desc, 155);
   const tabsHtml = TABS.map(([href, label]) =>
@@ -294,7 +294,7 @@ ${url ? `<meta property="og:type" content="website">
     </div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap${wrapClass ? ' ' + esc(wrapClass) : ''}">
 ${body}
 </main>
 <footer class="closing">
@@ -1296,11 +1296,8 @@ function buildStudio() {
   const safeJson = JSON.stringify({ catalog: studioCatalog, comics: sampleComics })
     .replace(/</g, '\\u003c');
   const body = `
-<section class="page-head">
-  <h1>No Charge Comic Studio</h1>
-  <p class="lede">Open-source layer-by-layer comic editor. Pick a locked room set, zoom or flip the camera, arrange characters and props, and drag speech bubbles directly on the frame.</p>
-</section>
 <div id="comic-studio-root" class="studio-shell">
+  <h1 class="studio-h1">Comic Studio</h1>
   <p>Loading Comic Studio…</p>
 </div>
 <script id="studio-bootstrap" type="application/json">${safeJson}</script>
@@ -1311,6 +1308,7 @@ function buildStudio() {
     url: '/studio/',
     body,
     current: '/comics/',
+    wrapClass: 'studio-wrap',
     scripts: [comicEngineSrc, comicStudioSrc],
   }));
 }
