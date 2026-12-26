@@ -298,4 +298,15 @@ test('MemberSpark headerAccountHtml obeys EV-SIGN-9 (no Sign out in header; Sign
   assert.match(outHtml, /Sign out/);
 });
 
-
+test('GET /auth/memberspark/signed-out serves a 200 HTML page (never JSON 404)', async () => {
+  const res = await handleStudioAndAuth(
+    new Request('https://econ99.certifiable.media/auth/memberspark/signed-out'),
+    {}, null, {}
+  );
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type') || '', /text\/html/i);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  const html = await res.text();
+  assert.match(html, /Signed out/i);
+  assert.match(html, /\/auth\/memberspark\/sign-in/);
+});

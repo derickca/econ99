@@ -7,10 +7,11 @@
   const slot = document.getElementById('header-account-slot');
   if (!slot) return;
 
-  // Preserve current page as returnTo on signed-out sign-in link
+  // Preserve current page as returnTo on signed-out sign-in link (never loop back to /auth/memberspark/*)
   const outLink = slot.querySelector('[data-ak-account-signin]');
   if (outLink) {
-    const ret = window.location.pathname + window.location.search;
+    const isAuthPath = window.location.pathname.startsWith('/auth/memberspark');
+    const ret = isAuthPath ? '/studio/' : (window.location.pathname + window.location.search);
     if (ret && ret.startsWith('/') && !ret.startsWith('//')) {
       outLink.href = `/auth/memberspark/sign-in?returnTo=${encodeURIComponent(ret)}`;
     }

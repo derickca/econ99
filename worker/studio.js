@@ -5,6 +5,7 @@
 // - Cloudflare D1 drafts/submissions/official comics API (/api/studio/*)
 // - Certifiable Media Reader Feedback route (/feedback) via vendored app-kit services/feedback
 import studioCatalog from './studio-catalog.json' with { type: 'json' };
+import { SIGNED_OUT_HTML } from './signed-out-page.js';
 import { createMemberSparkKit, opsCovers } from '../vendor/app-kit/signin-memberspark/memberspark.js';
 import { handle as handleMemberSpark, currentSession } from '../vendor/app-kit/signin-memberspark/handle.js';
 import { createAgents } from '../vendor/app-kit/agents/agents.js';
@@ -330,6 +331,16 @@ export async function handleStudioAndAuth(request, env, ctx, overrides = {}) {
 
   // 1. MemberSpark sign-in roads (/auth/memberspark/*)
   if (pathname.startsWith('/auth/memberspark')) {
+    // The product owns the post-logout landing page (app-kit handleMemberSpark returns null here).
+    if (pathname === '/auth/memberspark/signed-out' || pathname === '/auth/memberspark/signed-out/') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return json({ error: 'method_not_allowed' }, 405);
+      }
+      return new Response(
+        request.method === 'HEAD' ? null : SIGNED_OUT_HTML,
+        { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }
+      );
+    }
     if (!env.DB || !env.MEMBERSPARK_CLIENT_SECRET || !env.APP_SECRET) {
       return json({ error: 'auth_not_configured' }, 503);
     }
