@@ -14,13 +14,13 @@
       "scene": "tea-lounge",
       "camera": { "zoom": 1.15, "panX": 50, "panY": 54, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "nora", "pose": "front", "x": 31, "y": 91, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
-        { "id": "l2", "kind": "character", "char": "bram", "pose": "front", "x": 69, "y": 91, "scale": 1.0, "flipX": true, "rotation": 0, "shadow": true },
-        { "id": "l3", "kind": "prop", "asset": "newspaper", "x": 45, "y": 60, "scale": 0.9, "flipX": false, "rotation": -10, "shadow": false }
+        { "id": "l1", "kind": "character", "char": "nora", "pose": "holding-two-hands", "x": 28, "y": 91, "scale": 1.0, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "character", "char": "bram", "pose": "talking-partner", "x": 72, "y": 91, "scale": 1.0, "flipX": true, "rotation": 0, "shadow": true },
+        { "id": "l3", "kind": "prop", "asset": "newspaper", "x": 38, "y": 56, "scale": 0.85, "flipX": false, "rotation": 6, "shadow": false }
       ],
       "bubbles": [
-        { "id": "b1", "speaker": "nora", "style": "speech", "text": "They measured \"economic output.\"", "x": 29, "y": 13, "w": 46, "tailX": 33, "tailY": 31, "beat": 1 },
-        { "id": "b2", "speaker": "bram", "style": "speech", "text": "And raising kids counted as $0.", "x": 71, "y": 23, "w": 46, "tailX": 68, "tailY": 32, "beat": 2 }
+        { "id": "b1", "speaker": "nora", "style": "speech", "text": "They measured \"economic output.\"", "x": 27, "y": 11, "w": 44, "tailX": 29, "tailY": 28, "beat": 1 },
+        { "id": "b2", "speaker": "bram", "style": "speech", "text": "And raising kids counted as $0.", "x": 72, "y": 23, "w": 46, "tailX": 71, "tailY": 31, "beat": 2 }
       ]
     },
     {
@@ -28,12 +28,12 @@
       "scene": "tea-lounge",
       "camera": { "zoom": 1.38, "panX": 50, "panY": 48, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "nora", "pose": "surprised", "x": 30, "y": 95, "scale": 1.06, "flipX": false, "rotation": 0, "shadow": true },
-        { "id": "l2", "kind": "character", "char": "bram", "pose": "baffled", "x": 70, "y": 95, "scale": 1.06, "flipX": false, "rotation": 0, "shadow": true }
+        { "id": "l1", "kind": "character", "char": "nora", "pose": "surprised", "x": 29, "y": 93, "scale": 1.04, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "character", "char": "bram", "pose": "baffled", "x": 71, "y": 93, "scale": 1.04, "flipX": false, "rotation": 0, "shadow": true }
       ],
       "bubbles": [
-        { "id": "b1", "speaker": "nora", "style": "speech", "text": "Unless they paid each other to watch their kids.", "x": 32, "y": 14, "w": 52, "tailX": 32, "tailY": 32, "beat": 1 },
-        { "id": "b2", "speaker": "bram", "style": "speech", "text": "Boom. National prosperity!", "x": 72, "y": 25, "w": 42, "tailX": 69, "tailY": 35, "beat": 2 }
+        { "id": "b1", "speaker": "nora", "style": "speech", "text": "Unless they paid each other to watch their kids.", "x": 30, "y": 12, "w": 52, "tailX": 29, "tailY": 29, "beat": 1 },
+        { "id": "b2", "speaker": "bram", "style": "speech", "text": "Boom. National prosperity!", "x": 73, "y": 21, "w": 42, "tailX": 71, "tailY": 28, "beat": 2 }
       ]
     },
     {
@@ -41,15 +41,15 @@
       "scene": "repair-bench",
       "camera": { "zoom": 1.12, "panX": 50, "panY": 52, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "nora", "pose": "surprised", "x": 24, "y": 89, "scale": 0.98, "flipX": false, "rotation": 0, "shadow": false },
+        { "id": "l1", "kind": "character", "char": "nora", "pose": "holding-open", "x": 25, "y": 89, "scale": 0.98, "flipX": false, "rotation": 0, "shadow": false },
         { "id": "l2", "kind": "character", "char": "bram", "pose": "maglev-reach", "x": 76, "y": 89, "scale": 0.98, "flipX": true, "rotation": 0, "shadow": false },
         { "id": "l3", "kind": "foreground", "asset": "repair-bench-fg", "x": 50, "y": 98, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": false },
-        { "id": "l4", "kind": "prop", "asset": "dollar-bill", "x": 46, "y": 54, "scale": 0.95, "flipX": false, "rotation": -12, "shadow": false },
-        { "id": "l5", "kind": "prop", "asset": "bram-hand-grab", "x": 54, "y": 53, "scale": 0.85, "flipX": true, "rotation": -8, "shadow": false },
-        { "id": "l6", "kind": "character", "char": "biscuit", "pose": "head-tilt", "x": 50, "y": 96, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": true }
+        { "id": "l4", "kind": "prop", "asset": "dollar-bill", "x": 45, "y": 53, "scale": 0.92, "flipX": false, "rotation": -12, "shadow": false },
+        { "id": "l5", "kind": "prop", "asset": "bram-hand-grab", "x": 53, "y": 52, "scale": 0.85, "flipX": true, "rotation": -8, "shadow": false },
+        { "id": "l6", "kind": "character", "char": "biscuit", "pose": "head-tilt", "x": 56, "y": 96, "scale": 0.92, "flipX": false, "rotation": 0, "shadow": true }
       ],
       "bubbles": [
-        { "id": "b1", "speaker": "bram", "style": "speech", "text": "Don't stop — we need to save the economy!", "x": 56, "y": 14, "w": 56, "tailX": 73, "tailY": 30, "beat": 1 }
+        { "id": "b1", "speaker": "bram", "style": "speech", "text": "Don't stop — we need to save the economy!", "x": 54, "y": 14, "w": 56, "tailX": 73, "tailY": 29, "beat": 1 }
       ]
     },
     {
@@ -57,12 +57,12 @@
       "scene": "minimal-cream",
       "camera": { "zoom": 1.0, "panX": 50, "panY": 50, "flipX": false },
       "layers": [
-        { "id": "l1", "kind": "character", "char": "zora", "pose": "tea-smirk", "x": 32, "y": 92, "scale": 1.02, "flipX": false, "rotation": 0, "shadow": true },
-        { "id": "l2", "kind": "character", "char": "biscuit", "pose": "head-tilt", "x": 70, "y": 91, "scale": 1.08, "flipX": true, "rotation": 0, "shadow": true },
-        { "id": "l3", "kind": "prop", "asset": "tennis-ball", "x": 59, "y": 92, "scale": 0.85, "flipX": false, "rotation": 18, "shadow": true }
+        { "id": "l1", "kind": "character", "char": "zora", "pose": "tea-smirk", "x": 31, "y": 93, "scale": 1.02, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l2", "kind": "character", "char": "biscuit", "pose": "shocked", "x": 70, "y": 93, "scale": 1.06, "flipX": false, "rotation": 0, "shadow": true },
+        { "id": "l3", "kind": "prop", "asset": "tennis-ball", "x": 56, "y": 93, "scale": 0.85, "flipX": false, "rotation": 18, "shadow": true }
       ],
       "bubbles": [
-        { "id": "b1", "speaker": "zora", "style": "speech", "text": "They also counted oil spills as economic growth.", "x": 45, "y": 14, "w": 60, "tailX": 33, "tailY": 29, "beat": 1 }
+        { "id": "b1", "speaker": "zora", "style": "speech", "text": "They also counted oil spills as economic growth.", "x": 45, "y": 14, "w": 60, "tailX": 32, "tailY": 28, "beat": 1 }
       ]
     }
   ]
