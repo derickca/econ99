@@ -1,6 +1,7 @@
 // Production read-back check after a deploy (Test, Build and Release Standard §4).
 // Usage: node scripts/smoke.mjs [base-url]
 import { retryFetch } from './retry.mjs';
+import { smoke as kitSmoke } from '../vendor/app-kit/services/smoke.js';
 
 const base = (process.argv[2] || 'https://econ99.certifiable.media').replace(/\/$/, '');
 const checks = [
@@ -35,10 +36,41 @@ const report = (ok, text) => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${text}`);
 };
 
+// Retry briefly if a newly deployed Worker route has not flipped on the edge PoP yet.
+async function fetchExpecting(url, expectedStatus, needle) {
+  let out = { res: null, body: '', error: 'no response' };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    out = await retryFetch(url);
+    const matched = Boolean(out.res && out.res.status === expectedStatus && (!needle || out.body.includes(needle)));
+    if (matched || attempt === 2) return out;
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  return out;
+}
+
 for (const [p, status, needle] of checks) {
-  const { res, body, error } = await retryFetch(base + p);
+  const { res, body, error } = await fetchExpecting(base + p, status, needle);
   const ok = Boolean(res && res.status === status && (!needle || body.includes(needle)));
   report(ok, `${p} expected ${status}, got ${res ? res.status : error || 'no response'}`);
+}
+
+// Run app-kit adoption smoke: verifies live /auth/memberspark/complete.js, /auth/memberspark/sign-in (302),
+// and honeypot POST /feedback (stores nothing, proves sender key & Feedback service reach).
+const kitFetch = async (url, init = {}) => {
+  const { res, body, error } = await retryFetch(String(url), init);
+  if (!res) throw new Error(error || 'fetch failed');
+  return new Response(res.status === 204 || res.status === 304 ? null : body, {
+    status: res.status,
+    headers: res.headers,
+  });
+};
+const appKitResult = await kitSmoke({
+  base,
+  roads: { signin: true, feedback: '/feedback' },
+  fetch: kitFetch,
+});
+for (const r of appKitResult.results) {
+  report(r.ok, `app-kit smoke [${r.road}]${r.status ? ` (HTTP ${r.status})` : ''}${r.said ? `: ${r.said}` : ''}`);
 }
 
 const home = await retryFetch(base + '/');

@@ -60,6 +60,7 @@ function httpsFetchViaIp(urlStr, ip, opts = {}) {
     });
     req.on('error', reject);
     req.setTimeout(15000, () => req.destroy(new Error('https request timeout')));
+    if (opts.body != null) req.write(opts.body);
     req.end();
   });
 }

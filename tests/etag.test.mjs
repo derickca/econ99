@@ -38,7 +38,7 @@ test('wrangler run_worker_first covers page routes and counter, never /assets/*'
   const t = fs.readFileSync(path.join(repo, 'wrangler.toml'), 'utf8');
   const list = JSON.parse(t.match(/^run_worker_first\s*=\s*(\[.*\])$/m)[1]);
   assert.ok(!list.some(p => p.startsWith('/assets')), 'static assets must bypass Worker');
-  for (const p of ['/', '/models/*', '/c/c.js', '/c/count', '/family/*', '/model/*', '/cases/*', '/case/*', '/debates/*', '/map/*', '/about/*']) {
+  for (const p of ['/', '/explore/*', '/cases/*', '/case/*', '/comics/*', '/studio/*', '/account/*', '/quiz/*', '/family/*', '/model/*', '/citations/*', '/citation/*', '/about/*', '/c/c.js', '/c/count', '/auth/memberspark/*', '/api/studio/*', '/feedback']) {
     assert.ok(list.includes(p), `missing ${p} in run_worker_first`);
   }
 });
