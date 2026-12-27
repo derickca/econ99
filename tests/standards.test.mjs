@@ -132,7 +132,12 @@ test('first paint: theme script precedes stylesheet, self-hosted fonts only, no 
 });
 
 test('readable typography & 44px controls floor (EV-PAGE-59, EV-PAGE-60)', () => {
-  const css = fs.readFileSync(walk(path.join(site, 'assets')).find(f => f.endsWith('.css')), 'utf8');
+  const rawCss = fs.readFileSync(walk(path.join(site, 'assets')).find(f => f.endsWith('.css')), 'utf8');
+  // CM-LOOK-24 rules the footer's closing lines at 13.5px, under the 16px
+  // floor: that one block is excepted from the scan and pinned here instead.
+  const footLines = rawCss.match(/\.foot-lines\{[^}]*\}/);
+  assert.ok(footLines && /font-size:13\.5px/.test(footLines[0]), 'CM-LOOK-24: closing lines stand at 13.5px');
+  const css = rawCss.replace(/\.foot-lines\{[^}]*\}/, '');
   assert.match(css, /body\{[^}]*line-height:1\.5[;}]/);
   assert.match(css, /(^|[}\n])p\{margin:0 0 1em\}/);
   assert.match(css, /min-height:44px/);

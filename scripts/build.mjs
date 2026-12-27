@@ -173,6 +173,7 @@ const iconSvg = Buffer.from(
 );
 fs.writeFileSync(path.join(out, 'icon.svg'), iconSvg);
 const svgHref = writeHashed('icon', 'svg', iconSvg);
+const flagHref = writeHashed('flag-ca', 'svg', fs.readFileSync(path.join(repo, 'design-system/flag-ca.svg')));
 
 const manifestBuf = Buffer.from(JSON.stringify({
   id: '/',
@@ -193,6 +194,8 @@ const manifestHref = writeHashed('manifest', 'webmanifest', manifestBuf);
 
 fs.writeFileSync(path.join(out, 'og/splash.png'), splashPng());
 
+const CM_BAR = (cls) => `<div class="cm-bar ${cls}" aria-hidden="true">${'<span></span>'.repeat(7)}</div>`;
+const FOOT_YEAR = new Date().getFullYear();
 const HEADER_MARK = `<span class="mark"><span class="on-light">${markSvgString('light')}</span><span class="on-dark">${markSvgString('dark')}</span></span>`;
 const TABS = [
   ['/', 'Start'],
@@ -293,19 +296,27 @@ ${url ? `<meta property="og:type" content="website">
       <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">&#9680;</button>
     </div>
   </div>
+  <div class="top-bar">${CM_BAR('head-bar')}</div>
 </header>
 <main class="wrap${wrapClass ? ' ' + esc(wrapClass) : ''}">
 ${body}
 </main>
 <footer class="closing">
   <div class="closing-inner">
-    <p>${esc(data.siteName)} · As of ${esc(data.asOf)}</p>
     <nav aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="https://certifiable.media/terms">Terms</a>
+      <a href="/comics/#feedback">Feedback</a>
       <a href="/studio/">Comic Studio</a>
       <a href="/account/">Account</a>
-      <a href="/about/">About</a>
       <a href="/citations/">Citations</a>
     </nav>
+    ${CM_BAR('foot-bar')}
+    <div class="foot-lines">
+      <p class="foot-brand">${esc(data.siteName)} © ${FOOT_YEAR}</p>
+      <p class="foot-made">Made by Certifiable Media <img class="foot-flag" src="${flagHref}" width="24" height="12" alt="Canada"></p>
+      <p class="foot-tag">Certifiably creative.</p>
+    </div>
   </div>
 </footer>
 ${[headerAuthSrc, ...(scripts ? scripts : (script ? [script] : []))].map(s => `<script src="${s}"></script>`).join('\n')}
