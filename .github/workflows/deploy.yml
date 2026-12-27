@@ -18,6 +18,27 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      # Standards audit (fleet): read the tool from this machine's standing agents-policy clone, never a copy in this repo.
+      # No --range: change-only checks and their private list do not apply to a whole-repo deploy audit.
+      # A could-not-run answer is reported in the summary, never obeyed; only an audit FAIL (exit 1) stops the deploy.
+      - name: Standards audit (fleet)
+        run: |
+          AUDIT=/home/derickc/agents-policy/tools/standards-audit.mjs
+          if [ ! -f "$AUDIT" ]; then
+            echo "Standards audit: COULD NOT RUN (tool not present at $AUDIT)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          set +e
+          node "$AUDIT" --repo . --policy /home/derickc/agents-policy > /tmp/standards-audit.txt 2>&1
+          code=$?
+          set -e
+          if [ "$code" -eq 1 ]; then
+            grep -m1 "^FAIL" /tmp/standards-audit.txt >> "$GITHUB_STEP_SUMMARY" || true
+            cat /tmp/standards-audit.txt
+            exit 1
+          fi
+          echo "Standards audit: Result: $(grep -E '^Result:' /tmp/standards-audit.txt | tail -1)" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
       - run: npm run build
       - run: npm test
       - name: Check app-kit pin (AK-4)

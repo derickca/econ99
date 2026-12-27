@@ -4,6 +4,10 @@ Testing record under `agents-policy/standards/engineering/test-build-release.htm
 
 ## Commands
 
+## How the gate runs
+
+For a change in flight, the gate runs only the tests for what changed — the named files for the surfaces the change touches, by their own commands — and the full suite once on the finished branch before it lands.
+
 - **Build static site and refresh build records:**
   ```bash
   npm run build
