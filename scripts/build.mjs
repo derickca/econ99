@@ -314,7 +314,7 @@ ${body}
     ${CM_BAR('foot-bar')}
     <div class="foot-lines">
       <p class="foot-brand">${esc(data.siteName)} © ${FOOT_YEAR}</p>
-      <p class="foot-made">Made by Certifiable Media <img class="foot-flag" src="${flagHref}" width="24" height="12" alt="Canada"></p>
+      <p class="foot-made">Made by <a href="https://certifiable.media">Certifiable Media</a> <img class="foot-flag" src="${flagHref}" width="24" height="12" alt="Canada"></p>
       <p class="foot-tag">Certifiably creative.</p>
     </div>
   </div>

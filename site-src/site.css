@@ -298,6 +298,7 @@ table.data th{background:var(--surface-sunk);font-weight:600}
 .closing nav{display:flex;flex-wrap:wrap;gap:0.5rem}
 .closing a{display:inline-flex;align-items:center;min-height:44px;padding:0 0.5rem}
 .foot-lines{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--muted)}
+.foot-lines a{display:inline;min-height:0;padding:0;color:inherit;text-decoration:none}
 .foot-lines p{margin:0}
 .foot-brand{color:var(--ink);font-weight:700}
 .foot-tag{font-style:italic}
