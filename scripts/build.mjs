@@ -305,7 +305,6 @@ ${body}
   <div class="closing-inner">
     <nav aria-label="Footer">
       <a href="/about/">About</a>
-      <a href="https://certifiable.media/terms">Terms</a>
       <a href="/comics/#feedback">Feedback</a>
       <a href="/studio/">Comic Studio</a>
       <a href="/account/">Account</a>
